@@ -438,6 +438,26 @@ export default function ReplicasPage() {
     return SCOREBOARD_DATA.filter((p) => p.isMoneyPrompt);
   }, []);
 
+  const citedCount = useMemo(() => {
+    return SCOREBOARD_DATA.filter((r) =>
+      ["google", "claude", "grok", "perplexity", "chatgpt"].some(
+        (k) => r[k].includes("Cited") || r[k].includes("Mentioned")
+      )
+    ).length;
+  }, []);
+  const missingCount = SCOREBOARD_DATA.length - citedCount;
+
+  const renderEngineStatus = (val) => {
+    if (val && (val.includes("Mentioned") || val.includes("Cited"))) {
+      return (
+        <span className="inline-block px-1.5 py-0.5 rounded font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 whitespace-nowrap">
+          {val}
+        </span>
+      );
+    }
+    return <span className="text-neutral-400 italic whitespace-nowrap">{val || "Not present"}</span>;
+  };
+
   const filteredFullList = useMemo(() => {
     let list = SCOREBOARD_DATA;
     if (scoreboardFilter === "cited") {
@@ -701,7 +721,7 @@ export default function ReplicasPage() {
                         </td>
                         <td className="py-3 px-3 font-mono">
                           {row.google.includes("Mentioned") ? (
-                            <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-semibold border border-emerald-200">
+                            <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-bold border border-emerald-200">
                               {row.google}
                             </span>
                           ) : (
@@ -759,14 +779,14 @@ export default function ReplicasPage() {
                           onClick={() => setScoreboardFilter("cited")}
                           className={`px-2 py-1 rounded cursor-pointer ${scoreboardFilter === "cited" ? "bg-white font-bold text-emerald-800 border border-emerald-300" : "text-neutral-500"}`}
                         >
-                          Cited (9)
+                          Cited ({citedCount})
                         </button>
                         <button
                           type="button"
                           onClick={() => setScoreboardFilter("missing")}
                           className={`px-2 py-1 rounded cursor-pointer ${scoreboardFilter === "missing" ? "bg-white font-bold text-rose-800 border border-rose-300" : "text-neutral-500"}`}
                         >
-                          Missing (13)
+                          Missing ({missingCount})
                         </button>
                       </div>
 
@@ -797,11 +817,11 @@ export default function ReplicasPage() {
                             <tr key={row.id} className="hover:bg-neutral-50/70 transition-colors">
                               <td className="py-2 px-3 font-mono text-neutral-400 font-bold">{row.id}</td>
                               <td className="py-2 px-3 font-medium text-neutral-900">{row.prompt}</td>
-                              <td className="py-2 px-2 font-mono text-[11px]">{row.google}</td>
-                              <td className="py-2 px-2 font-mono text-[11px]">{row.claude}</td>
-                              <td className="py-2 px-2 font-mono text-[11px]">{row.grok}</td>
-                              <td className="py-2 px-2 font-mono text-[11px]">{row.perplexity}</td>
-                              <td className="py-2 px-2 font-mono text-[11px]">{row.chatgpt}</td>
+                              <td className="py-2 px-2 font-mono text-[11px]">{renderEngineStatus(row.google)}</td>
+                              <td className="py-2 px-2 font-mono text-[11px]">{renderEngineStatus(row.claude)}</td>
+                              <td className="py-2 px-2 font-mono text-[11px]">{renderEngineStatus(row.grok)}</td>
+                              <td className="py-2 px-2 font-mono text-[11px]">{renderEngineStatus(row.perplexity)}</td>
+                              <td className="py-2 px-2 font-mono text-[11px]">{renderEngineStatus(row.chatgpt)}</td>
                             </tr>
                           ))}
                         </tbody>
