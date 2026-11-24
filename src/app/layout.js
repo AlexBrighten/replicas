@@ -1,6 +1,5 @@
 import { Inter, JetBrains_Mono, Bodoni_Moda, Oswald } from "next/font/google";
 import "./replicas.css";
-import Clarity from "@/components/analytics/clarity";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteConfig } from "./siteConfig";
@@ -89,7 +88,6 @@ export default function ReplicasRootLayout({ children }) {
         suppressHydrationWarning
         className="min-h-screen bg-[#0d0d0d] text-[#ededed] antialiased selection:bg-[#3eeba3]/25 selection:text-[#3eeba3]"
       >
-        <Clarity />
         <Analytics />
         <SpeedInsights />
         {children}
