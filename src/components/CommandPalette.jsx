@@ -1,0 +1,363 @@
+"use client";
+
+import { useState, useEffect, useRef, useMemo } from "react";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+
+export const SHEETS_DATA = [
+  {
+    code: "SHT-00",
+    title: "Cover Sheet",
+    desc: "Sprint Top",
+    keywords: ["home", "hero", "top", "intro", "cover", "alex", "replicas"],
+    action: { type: "scroll", target: "body" },
+  },
+  {
+    code: "SHT-01",
+    title: "What I'd Own",
+    desc: "5 Operating Areas",
+    keywords: ["own", "ownership", "areas", "scope", "responsibilities", "operating"],
+    action: { type: "scroll", target: "#what-i-would-own" },
+  },
+  {
+    code: "SHT-02",
+    title: "AI Search Scoreboard",
+    desc: "22 Prompts Audited",
+    keywords: ["search", "ai", "discovery", "seo", "audit", "google", "chatgpt", "claude", "perplexity"],
+    action: { type: "scroll", target: "#search-and-ai-discovery" },
+  },
+  {
+    code: "SHT-03",
+    title: "Launches & Distribution",
+    desc: "Developer Playbooks",
+    keywords: ["launches", "distribution", "playbooks", "reddit", "twitter", "x", "claude code"],
+    action: { type: "scroll", target: "#launches" },
+  },
+  {
+    code: "SHT-04",
+    title: "Onboarding Funnel",
+    desc: "Drop-Off Audit",
+    keywords: ["onboarding", "funnel", "drop-off", "signup", "vm", "pr", "first pull request"],
+    action: { type: "scroll", target: "#onboarding-funnel" },
+  },
+  {
+    code: "SHT-05",
+    title: "Community & Experiments",
+    desc: "Discord & Backlog",
+    keywords: ["community", "experiments", "backlog", "discord", "events", "sf"],
+    action: { type: "scroll", target: "#community-and-experiments" },
+  },
+  {
+    code: "SHT-06",
+    title: "10-Day Sprint Offer",
+    desc: "No Base Salary Required",
+    keywords: ["offer", "sprint", "contract", "terms", "10-day", "guarantee"],
+    action: { type: "scroll", target: "#offer" },
+  },
+  {
+    code: "ACT-01",
+    title: "Replicas Official Website",
+    desc: "replicas.dev",
+    keywords: ["replicas", "dev", "official", "external"],
+    action: { type: "link", href: "https://replicas.dev" },
+  },
+  {
+    code: "ACT-02",
+    title: "Copy Email",
+    desc: "alexjoba.dev@gmail.com",
+    keywords: ["copy", "email", "mail", "address", "contact"],
+    action: { type: "copy", text: "alexjoba.dev@gmail.com" },
+  },
+  {
+    code: "ACT-03",
+    title: "GitHub Repository / Profile",
+    desc: "github.com/AlexBrighten",
+    keywords: ["github", "code", "git", "repo", "source"],
+    action: { type: "link", href: "https://github.com/AlexBrighten" },
+  },
+  {
+    code: "ACT-04",
+    title: "LinkedIn Profile",
+    desc: "linkedin.com/in/alexjob3606",
+    keywords: ["linkedin", "profile", "connect", "social"],
+    action: { type: "link", href: "https://linkedin.com/in/alexjob3606" },
+  },
+  {
+    code: "ACT-05",
+    title: "X (Twitter) Profile",
+    desc: "x.com/alex_brighten",
+    keywords: ["x", "twitter", "tweet", "social"],
+    action: { type: "link", href: "https://x.com/alex_brighten" },
+  },
+  {
+    code: "ACT-06",
+    title: "Alex Job A Portfolio",
+    desc: "alexjobbrighten.vercel.app",
+    keywords: ["portfolio", "alex", "website", "main"],
+    action: { type: "link", href: "https://alexjobbrighten.vercel.app" },
+  },
+];
+
+export default function CommandPalette({ isOpen, onClose }) {
+  const [query, setQuery] = useState("");
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [copyFeedback, setCopyFeedback] = useState(false);
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+  const inputRef = useRef(null);
+  const itemRefs = useRef([]);
+  const router = useRouter();
+
+  // Reset search and selection when palette opens without cascading effects
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
+    if (isOpen) {
+      setQuery("");
+      setSelectedIndex(0);
+    }
+  }
+
+  // Filter sheets by query
+  const filteredSheets = useMemo(() => {
+    if (!query.trim()) return SHEETS_DATA;
+    const q = query.toLowerCase().trim();
+    return SHEETS_DATA.filter((item) => {
+      return (
+        item.code.toLowerCase().includes(q) ||
+        item.title.toLowerCase().includes(q) ||
+        item.desc.toLowerCase().includes(q) ||
+        item.keywords.some((k) => k.includes(q))
+      );
+    });
+  }, [query]);
+
+  // Focus input and lock body scroll when opened
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+      const timer = setTimeout(() => {
+        inputRef.current?.focus();
+      }, 50);
+      return () => {
+        clearTimeout(timer);
+        document.body.style.overflow = "";
+      };
+    } else {
+      document.body.style.overflow = "";
+    }
+  }, [isOpen]);
+
+  // Auto scroll list item into view when navigating via arrow keys
+  useEffect(() => {
+    if (itemRefs.current[selectedIndex]) {
+      itemRefs.current[selectedIndex]?.scrollIntoView({
+        block: "nearest",
+        behavior: "smooth",
+      });
+    }
+  }, [selectedIndex]);
+
+  const executeAction = (sheet) => {
+    if (!sheet) return;
+
+    if (sheet.action.type === "scroll") {
+      onClose();
+      setTimeout(() => {
+        const el = document.querySelector(sheet.action.target);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }, 100);
+    } else if (sheet.action.type === "navigate") {
+      onClose();
+      router.push(sheet.action.href);
+    } else if (sheet.action.type === "copy") {
+      if (typeof navigator !== "undefined" && navigator.clipboard) {
+        navigator.clipboard.writeText(sheet.action.text);
+        setCopyFeedback(true);
+        setTimeout(() => {
+          setCopyFeedback(false);
+          onClose();
+        }, 1200);
+      }
+    } else if (sheet.action.type === "link") {
+      onClose();
+      window.open(sheet.action.href, "_blank", "noopener,noreferrer");
+    }
+  };
+
+  // Keyboard navigation inside modal
+  const handleKeyDown = (e) => {
+    if (e.key === "Escape") {
+      onClose();
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setSelectedIndex((prev) => (prev + 1) % filteredSheets.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setSelectedIndex((prev) => (prev - 1 + filteredSheets.length) % filteredSheets.length);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (filteredSheets[selectedIndex]) {
+        executeAction(filteredSheets[selectedIndex]);
+      }
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+        >
+          {/* Dimmed Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black/75 backdrop-blur-[2px] z-50 cursor-pointer"
+          />
+
+          {/* Architectural Drawing Set Document Index Window */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 14 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 10 }}
+            transition={{ type: "spring", damping: 28, stiffness: 340 }}
+            data-lenis-prevent="true"
+            onWheel={(e) => e.stopPropagation()}
+            className="relative w-full max-w-[580px] bg-[#141414] text-[#ededed] rounded-[4px] shadow-[0_25px_70px_rgba(0,0,0,0.8)] border border-[#262626] z-50 overflow-hidden flex flex-col font-mono overscroll-contain"
+            onKeyDown={handleKeyDown}
+          >
+            {/* 1. Header Bar: DOCUMENT INDEX | ESC */}
+            <div className="px-6 py-4 flex items-center justify-between border-b border-[#222222] bg-[#111111] select-none">
+              <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#3eeba3] uppercase">
+                DOCUMENT INDEX
+              </span>
+              <button
+                type="button"
+                onClick={onClose}
+                className="font-mono text-xs text-[#888888] hover:text-white tracking-widest transition-colors cursor-pointer uppercase font-medium"
+              >
+                ESC
+              </button>
+            </div>
+
+            {/* 2. Search Input */}
+            <div className="px-6 pt-5 pb-3.5 bg-[#141414]">
+              <div className="border border-[#3eeba3]/50 bg-[#0d0d0d] rounded-xs px-4 py-2.5 flex items-center shadow-xs">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setSelectedIndex(0);
+                  }}
+                  placeholder="Search sections & actions..."
+                  className="font-mono text-xs sm:text-[13px] text-white placeholder:text-neutral-500 bg-transparent outline-none w-full"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery("");
+                      setSelectedIndex(0);
+                    }}
+                    className="text-neutral-400 hover:text-white text-[11px] font-mono pl-2 uppercase tracking-wider cursor-pointer"
+                  >
+                    CLEAR
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Copy Feedback Toast inside modal */}
+            {copyFeedback && (
+              <div className="bg-[#3eeba3]/20 text-[#3eeba3] border-y border-[#3eeba3]/40 text-xs font-mono text-center py-1.5 font-bold tracking-wider uppercase">
+                ✓ Email copied to clipboard!
+              </div>
+            )}
+
+            {/* 3. Sheet Items List */}
+            <div className="relative">
+              <div className="max-h-[350px] overflow-y-auto py-0 scrollbar-thin scrollbar-thumb-neutral-700 scrollbar-track-transparent">
+                {filteredSheets.length === 0 ? (
+                  <div className="py-12 text-center text-xs font-mono text-neutral-500">
+                    No sections or actions found for &quot;{query}&quot;
+                  </div>
+                ) : (
+                  filteredSheets.map((sheet, idx) => {
+                    const isSelected = idx === selectedIndex;
+                    return (
+                      <div
+                        key={sheet.code}
+                        ref={(el) => (itemRefs.current[idx] = el)}
+                        onClick={() => executeAction(sheet)}
+                        onMouseEnter={() => setSelectedIndex(idx)}
+                        className={`px-6 py-3.5 flex items-center justify-between transition-colors cursor-pointer select-none ${
+                          isSelected
+                            ? "bg-[#222222] text-[#3eeba3]"
+                            : "bg-transparent text-neutral-200 hover:bg-[#1a1a1a]"
+                        }`}
+                      >
+                        {/* Left: SHT Code */}
+                        <span
+                          className={`font-mono text-xs tracking-wider w-24 shrink-0 ${
+                            isSelected
+                              ? "text-[#3eeba3] font-bold"
+                              : "text-neutral-500 font-medium"
+                          }`}
+                        >
+                          {sheet.code}
+                        </span>
+
+                        {/* Center: Title */}
+                        <span
+                          className={`font-sans font-bold text-sm sm:text-[15px] flex-1 text-left ${
+                            isSelected ? "text-white" : "text-neutral-200"
+                          }`}
+                        >
+                          {sheet.title}
+                        </span>
+
+                        {/* Right: Description / Target */}
+                        <span
+                          className={`font-mono text-xs text-right shrink-0 ${
+                            isSelected ? "text-[#3eeba3]" : "text-neutral-500"
+                          }`}
+                        >
+                          {sheet.desc}
+                        </span>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+
+              {/* Down Arrow Indicator at bottom right */}
+              <div className="pointer-events-none absolute bottom-1 right-3 text-neutral-600 text-[10px]">
+                ▼
+              </div>
+            </div>
+
+            {/* 4. Footer Bar */}
+            <div className="px-6 py-3 bg-[#0d0d0d] border-t border-[#222222] flex items-center justify-between font-mono text-[11px] text-neutral-400 tracking-wider select-none">
+              <div className="flex items-center gap-6">
+                <span>↑↓ NAVIGATE</span>
+                <span>↵ SELECT</span>
+              </div>
+              <span className="uppercase text-[#3eeba3] font-semibold tracking-widest text-[10px] sm:text-[11px]">
+                REPLICAS SPRINT 2026
+              </span>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+}

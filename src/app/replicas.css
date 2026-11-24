@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --landing-brand-dark: #0d0d0d;
+  --landing-brand-panel: #141414;
+  --landing-brand-border: #222222;
+  --landing-brand-green: #3eeba3;
+  --landing-brand-green-hover: #34d399;
+  --background: #0d0d0d;
+  --foreground: #ededed;
+  --muted: #a3a3a3;
+  --accent: #3eeba3;
+}
+
+@theme {
+  --font-inter: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-serif: var(--font-serif), "Bodoni Moda", Didot, "Bodoni MT", Garamond, "Times New Roman", serif;
+  --font-display: var(--font-display), "Oswald", "Impact", -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0d0d0d;
+}
+
+/* Lenis smooth scrolling rules */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: #0d0d0d;
+  color: #ededed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(62, 235, 163, 0.25);
+  color: #3eeba3;
+}
+
+/* Crisp developer scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3eeba3;
+}
+
+:focus-visible {
+  outline: 2px solid #3eeba3;
+  outline-offset: 2px;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-sans {
+  font-family: var(--font-inter);
+}
+
+/* Replicas Agent Grid Matrix Animations */
+@keyframes agentBreathe {
+  0%, 100% {
+    opacity: 0.6;
+    border-color: rgba(62, 235, 163, 0.35);
+    background-color: rgba(62, 235, 163, 0.06);
+    box-shadow: inset 0 0 10px rgba(62, 235, 163, 0.1), 0 0 8px rgba(62, 235, 163, 0.06);
+  }
+  50% {
+    opacity: 0.95;
+    border-color: rgba(62, 235, 163, 0.65);
+    background-color: rgba(62, 235, 163, 0.14);
+    box-shadow: inset 0 0 20px rgba(62, 235, 163, 0.25), 0 0 15px rgba(62, 235, 163, 0.18);
+  }
+}
+
+.agent-glow-tile-0 {
+  animation: agentBreathe 4.5s ease-in-out infinite;
+}
+
+.agent-glow-tile-1 {
+  animation: agentBreathe 5.2s ease-in-out 1.1s infinite;
+}
+
+.agent-glow-tile-2 {
+  animation: agentBreathe 4.2s ease-in-out 2.3s infinite;
+}
+
+.agent-glow-tile-3 {
+  animation: agentBreathe 6s ease-in-out 0.7s infinite;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
