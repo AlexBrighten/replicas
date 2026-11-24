@@ -43,6 +43,33 @@ import {
 } from "lucide-react";
 
 /* =============================================================================
+   TOTAL HERO BACKGROUND MATRIX TILES (12 columns x 7 rows)
+   ============================================================================= */
+const TOTAL_TILES = 84;
+
+/* Strategic active agent tiles placed around outer perimeter (clean center for headline) */
+const ACTIVE_AGENT_TILES = {
+  0: { name: "AGENT-01", task: "REFACTORING", delay: 0 },
+  1: { name: "AGENT-03", task: "DEPLOYING", delay: 1 },
+  5: { name: "AGENT-08", task: "CODING", delay: 2 },
+  10: { name: "AGENT-12", task: "LINTING", delay: 3 },
+  11: { name: "AGENT-16", task: "RUNNING TESTS", delay: 0 },
+  12: { name: "AGENT-19", task: "WAITING", delay: 2 },
+  23: { name: "AGENT-23", task: "GREEN", delay: 1 },
+  24: { name: "AGENT-27", task: "DOCKER RUN", delay: 3 },
+  35: { name: "AGENT-34", task: "CODING", delay: 0 },
+  48: { name: "AGENT-43", task: "PERSISTENT VM", delay: 1 },
+  59: { name: "AGENT-47", task: "ANALYZING DIFF", delay: 2 },
+  60: { name: "AGENT-50", task: "CODING", delay: 3 },
+  61: { name: "AGENT-71", task: "DEPLOYED", delay: 0 },
+  70: { name: "AGENT-75", task: "REFACTORING", delay: 1 },
+  71: { name: "AGENT-78", task: "RUNNING TESTS", delay: 2 },
+  72: { name: "AGENT-84", task: "CODING", delay: 3 },
+  82: { name: "AGENT-91", task: "GREEN", delay: 0 },
+  83: { name: "AGENT-99", task: "BUILDING VM", delay: 1 },
+};
+
+/* =============================================================================
    SECTION 2: WHAT I'D OWN DATA (5 Operating Areas)
    ============================================================================= */
 const OWNERSHIP_AREAS = [
@@ -414,6 +441,26 @@ const EXPERIMENTS_DATA = [
   },
 ];
 
+/* Stagger Animation Variants */
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 16 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: "easeOut" },
+  },
+};
+
 export default function ReplicasPage() {
   const [scoreboardSearch, setScoreboardSearch] = useState("");
   const [scoreboardFilter, setScoreboardFilter] = useState("all"); // "all" | "cited" | "missing"
@@ -514,24 +561,65 @@ export default function ReplicasPage() {
         {/* 1. TOP NAVBAR */}
         <ReplicasNav />
 
-        {/* 2. HERO SECTION */}
-        <section className="relative flex flex-col justify-center items-center text-center px-4 sm:px-6 py-16 sm:py-24 bg-[#0d0d0d] border-b border-[#222222]">
-          <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center justify-center space-y-6 sm:space-y-8">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#181818] border border-[#2a2a2a] text-xs font-mono text-[#3eeba3]"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#3eeba3] animate-pulse" />
-              <span>UNPROMPTED FOUNDER PITCH · REPLICAS (YC S24)</span>
-            </motion.div>
+        {/* ============================================================ */}
+        {/* 2. HERO SECTION                                              */}
+        {/* ============================================================ */}
+        <section className="relative flex-1 min-h-[calc(100vh-56px)] flex flex-col justify-between items-center text-center px-4 sm:px-6 py-12 sm:py-20 bg-[#0d0d0d] overflow-hidden">
+          {/* Subtle Replicas Agent Grid Matrix */}
+          <div
+            className="absolute inset-0 grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-12 auto-rows-[64px] sm:auto-rows-[76px] select-none pointer-events-none opacity-80"
+            aria-hidden="true"
+          >
+            {Array.from({ length: TOTAL_TILES }).map((_, i) => {
+              const tile = ACTIVE_AGENT_TILES[i];
+              const isActive = Boolean(tile);
+              const delayClass = isActive ? `agent-glow-tile-${tile.delay}` : "";
 
+              return (
+                <div
+                  key={i}
+                  className={`relative p-1.5 sm:p-2 flex flex-col justify-between transition-colors ${
+                    isActive
+                      ? `border border-[#3eeba3]/50 bg-[#3eeba3]/[0.08] ${delayClass}`
+                      : "border border-white/[0.055] bg-transparent"
+                  }`}
+                >
+                  {isActive && (
+                    <>
+                      <span className="font-mono text-[8px] sm:text-[9.5px] font-bold text-[#3eeba3] tracking-tight">
+                        {tile.name}
+                      </span>
+                      <span className="font-mono text-[7px] sm:text-[8px] text-[#3eeba3] uppercase tracking-wider truncate font-semibold">
+                        {tile.task}
+                      </span>
+                    </>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Ambient Radial Vignette */}
+          <div
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,13,13,0.85)_0%,rgba(13,13,13,0.6)_55%,rgba(13,13,13,0.85)_100%)] pointer-events-none"
+            aria-hidden="true"
+          />
+
+          {/* Spacer top for perfect vertical optical balance */}
+          <div className="relative z-10 w-full h-4 sm:h-10" aria-hidden="true" />
+
+          {/* Center Content Block */}
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center justify-center space-y-8 sm:space-y-10"
+          >
             <motion.h1
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-white leading-[1.08] text-balance"
+              transition={{ duration: 0.65, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+              className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[80px] font-normal tracking-tight text-white leading-[1.08] text-balance"
             >
               An unprompted growth sprint{" "}
               <span className="italic font-normal text-white/90 block sm:inline">
@@ -539,108 +627,121 @@ export default function ReplicasPage() {
               </span>
             </motion.h1>
 
-            <motion.div
+            <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" }}
-              className="p-5 sm:p-6 rounded-lg bg-[#141414] border border-[#262626] max-w-3xl mx-auto text-left space-y-3"
+              transition={{ duration: 0.6, delay: 0.18, ease: "easeOut" }}
+              className="text-base sm:text-lg md:text-[19px] text-neutral-400 font-sans leading-relaxed max-w-2xl mx-auto font-normal text-balance"
             >
-              <div className="flex items-center gap-2 text-white font-semibold text-base sm:text-lg">
-                <span>Hi Connor and Saai, I’m Alex.</span>
-              </div>
-              <p className="text-sm sm:text-[15px] text-neutral-300 font-sans leading-relaxed m-0">
-                You’re building the best cloud execution harness for autonomous coding agents. But right now, when tech leads and AI answer engines search for <em>&ldquo;how to run Claude Code in the cloud&rdquo;</em>, Replicas is missing from the top answers—and when engineers sign up, requiring a funded API key upfront creates an immediate drop-off wall.
-              </p>
-              <p className="text-xs sm:text-sm text-neutral-400 font-mono m-0 pt-1 border-t border-[#222222]">
-                Below is a targeted, fluff-free growth plan: an AI discovery audit with copy-ready redlines, a competitor teardown block, a real technical distribution strategy, and a zero-risk 10-day sprint proposal.
-              </p>
-            </motion.div>
+              <strong className="font-semibold italic text-white">Hi Connor and Saai, I’m Alex.</strong> This is an unrequested look at how I’d grow Replicas across onboarding, search and AI discovery, launches, community and experiments, with real work on the parts I could test without an API key.
+            </motion.p>
+          </motion.div>
 
-            <motion.a
-              href="#what-i-would-own"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.25 }}
-              className="text-neutral-500 hover:text-[#3eeba3] transition-colors select-none pt-4 flex items-center gap-1.5 text-xs font-mono no-underline"
-            >
-              <span>Explore what I would own</span>
-              <ChevronDown className="w-4 h-4 animate-bounce" />
-            </motion.a>
-          </div>
+          {/* Bottom subtle scroll chevron indicator */}
+          <motion.a
+            href="#what-i-would-own"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.35 }}
+            className="relative z-10 text-neutral-500 hover:text-neutral-300 transition-colors select-none pt-8 pb-2 flex flex-col items-center gap-1 no-underline"
+            aria-label="Scroll to What I'd Own section"
+          >
+            <ChevronDown className="w-5 h-5 animate-bounce opacity-70" />
+          </motion.a>
         </section>
 
-        {/* 2. SECTION 02: WHAT I'D OWN */}
+        {/* ============================================================ */}
+        {/* 2. SECTION 02: WHAT I'D OWN (5 Cards with Icons)             */}
+        {/* ============================================================ */}
         <section
           id="what-i-would-own"
-          className="w-full bg-[#111111] text-white border-b border-[#222222] py-16 sm:py-24 scroll-mt-14 font-sans"
+          className="w-full bg-[#fafaf9] text-neutral-900 border-t border-neutral-200 py-16 sm:py-24 scroll-mt-14"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Eyebrow & Header with Scroll-reveal */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#3eeba3] font-semibold mb-3">
+              <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
                 <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
-                <span>02 · WHAT I WOULD OWN</span>
+                <span>02 · WHAT I’D OWN</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight mb-3">
-                Five Operating Areas
-              </h2>
-              <p className="text-sm sm:text-base text-neutral-400 max-w-3xl leading-relaxed m-0 font-normal">
-                An engineering-first growth scope designed around developer intent, technical content distribution, and funnel activation.
-              </p>
+
+              <div className="max-w-3xl mb-12 sm:mb-16">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-950 leading-tight mb-3 font-sans">
+                  This is the map.
+                </h2>
+                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-sans">
+                  Five operating areas mapped from onboarding to weekly distribution — each paired with its immediate first-day action.
+                </p>
+              </div>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {/* 5 Cards Staggered Grid */}
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-60px" }}
+              variants={containerVariants}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+            >
               {OWNERSHIP_AREAS.map((area, index) => {
                 const Icon = area.icon;
                 return (
                   <motion.div
                     key={area.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-40px" }}
-                    transition={{ duration: 0.45, delay: index * 0.08, ease: "easeOut" }}
-                    whileHover={{ y: -3, transition: { duration: 0.2 } }}
-                    className="p-6 rounded-md bg-[#161616] border border-[#262626] flex flex-col justify-between hover:border-[#3eeba3]/50 transition-colors shadow-2xs"
+                    variants={itemVariants}
+                    whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                    className="flex flex-col justify-between group cursor-default"
                   >
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] tracking-wider text-[#3eeba3] bg-[#3eeba3]/10 px-2.5 py-1 rounded-xs border border-[#3eeba3]/25 font-semibold">
-                          {area.tag}
-                        </span>
-                        <div className="w-8 h-8 rounded-xs bg-[#222222] flex items-center justify-center text-neutral-300">
-                          <Icon className="w-4 h-4 text-[#3eeba3]" />
+                    <div className="mb-4">
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <div className="w-7 h-7 rounded-sm bg-neutral-200/80 border border-neutral-300 flex items-center justify-center text-neutral-900 shrink-0 transition-colors group-hover:border-[#3eeba3]">
+                          <Icon className="w-4 h-4 text-neutral-900 group-hover:text-emerald-700 transition-colors" />
                         </div>
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <h3 className="text-lg font-bold text-white tracking-tight m-0">
+                        <h3 className="text-base sm:text-lg font-bold text-neutral-900 font-sans tracking-tight">
                           {area.title}
                         </h3>
-                        <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed m-0">
-                          {area.approach}
-                        </p>
                       </div>
+                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-sans min-h-[38px]">
+                        {area.approach}
+                      </p>
                     </div>
 
-                    <div className="pt-5 mt-5 border-t border-[#262626] space-y-2">
-                      <div className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider">
-                        First Thing I&apos;d Do:
-                      </div>
-                      <p className="text-xs font-semibold text-neutral-200 m-0 leading-normal">
-                        {area.firstThing}
-                      </p>
-                      <div className="pt-1 text-[11px] font-mono text-[#3eeba3]">
-                        {area.metric}
+                    {/* Card Visual Preview Container */}
+                    <div className="bg-[#f4f4f2] border border-[#e5e5e3] rounded-xs p-5 sm:p-6 min-h-[195px] flex items-center justify-center transition-all group-hover:border-neutral-400 group-hover:shadow-xs">
+                      <div className="bg-white rounded border border-[#e5e5e3] shadow-xs p-4 w-full space-y-3">
+                        <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
+                          <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold text-neutral-800 tracking-wider uppercase">
+                            <Icon className="w-3.5 h-3.5 text-[#059669]" />
+                            <span>{area.tag}</span>
+                          </div>
+                          <span className="font-mono text-[10px] text-neutral-400">
+                            0{index + 1}
+                          </span>
+                        </div>
+
+                        <div className="space-y-1">
+                          <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 font-semibold">
+                            First thing I&apos;d do
+                          </div>
+                          <div className="text-xs sm:text-[13px] font-mono text-neutral-900 font-medium leading-snug">
+                            {area.firstThing}
+                          </div>
+                        </div>
+
+                        <div className="pt-1.5 border-t border-neutral-100 flex items-center justify-between text-[10px] font-mono text-neutral-500">
+                          <span className="truncate">{area.metric}</span>
+                        </div>
                       </div>
                     </div>
                   </motion.div>
                 );
               })}
-            </div>
+            </motion.div>
           </div>
         </section>
 
