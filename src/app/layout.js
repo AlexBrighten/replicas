@@ -51,6 +51,9 @@ export const metadata = {
   title: "An unprompted growth sprint for Replicas | Alex Job A.",
   description:
     "An unprompted look at how I'd grow Replicas across onboarding, search and AI discovery, launches, community and experiments, with real work on the parts I could test without an API key.",
+  verification: {
+    google: siteConfig.googleVerification || "google67eaf5de69c6d68f",
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
