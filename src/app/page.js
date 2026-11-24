@@ -659,18 +659,18 @@ export default function ReplicasPage() {
                   This is the map.
                 </h2>
                 <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-sans">
-                  Five operating areas mapped from onboarding to weekly distribution — each paired with its immediate first-day action.
+                  Five operating areas mapped from onboarding to weekly distribution.
                 </p>
               </div>
             </motion.div>
 
-            {/* 5 Cards Staggered Grid */}
+            {/* 5 Cards in One Row */}
             <motion.div
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, margin: "-60px" }}
               variants={containerVariants}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"
             >
               {OWNERSHIP_AREAS.map((area, index) => {
                 const Icon = area.icon;
@@ -679,48 +679,39 @@ export default function ReplicasPage() {
                     key={area.id}
                     variants={itemVariants}
                     whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                    className="flex flex-col justify-between group cursor-default"
+                    className="bg-white border border-[#e5e5e3] rounded-sm p-4 sm:p-5 shadow-2xs hover:border-[#3eeba3] hover:shadow-xs transition-all flex flex-col justify-between group cursor-default"
                   >
-                    <div className="mb-4">
-                      <div className="flex items-center gap-2 mb-1.5">
-                        <div className="w-7 h-7 rounded-sm bg-neutral-200/80 border border-neutral-300 flex items-center justify-center text-neutral-900 shrink-0 transition-colors group-hover:border-[#3eeba3]">
+                    <div className="space-y-3">
+                      {/* Top: Icon + Number */}
+                      <div className="flex items-center justify-between border-b border-neutral-100 pb-2.5">
+                        <div className="w-8 h-8 rounded-sm bg-neutral-100 border border-neutral-300 flex items-center justify-center text-neutral-900 shrink-0 transition-colors group-hover:border-[#3eeba3]">
                           <Icon className="w-4 h-4 text-neutral-900 group-hover:text-emerald-700 transition-colors" />
                         </div>
-                        <h3 className="text-base sm:text-lg font-bold text-neutral-900 font-sans tracking-tight">
-                          {area.title}
-                        </h3>
+                        <span className="font-mono text-xs text-neutral-400 font-bold">
+                          0{index + 1}
+                        </span>
                       </div>
-                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-sans min-h-[38px]">
-                        {area.approach}
-                      </p>
-                    </div>
 
-                    {/* Card Visual Preview Container */}
-                    <div className="bg-[#f4f4f2] border border-[#e5e5e3] rounded-xs p-5 sm:p-6 min-h-[195px] flex items-center justify-center transition-all group-hover:border-neutral-400 group-hover:shadow-xs">
-                      <div className="bg-white rounded border border-[#e5e5e3] shadow-xs p-4 w-full space-y-3">
-                        <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
-                          <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-neutral-800 tracking-wider uppercase">
-                            <Icon className="w-3.5 h-3.5 text-[#059669]" />
-                            <span>{area.tag}</span>
-                          </div>
-                          <span className="font-mono text-xs text-neutral-400">
-                            0{index + 1}
+                      <div className="space-y-1.5">
+                        <div>
+                          <span className="font-mono text-xs font-semibold text-neutral-800 tracking-wider uppercase">
+                            {area.tag}
                           </span>
                         </div>
-
-                        <div className="space-y-1">
-                          <div className="text-xs font-mono uppercase tracking-wider text-neutral-500 font-semibold">
-                            First thing I&apos;d do
-                          </div>
-                          <div className="text-xs sm:text-[13px] font-mono text-neutral-900 font-medium leading-snug">
-                            {area.firstThing}
-                          </div>
-                        </div>
-
-                        <div className="pt-1.5 border-t border-neutral-100 flex items-center justify-between text-xs font-mono text-neutral-500">
-                          <span className="truncate">{area.metric}</span>
-                        </div>
+                        <h3 className="text-sm sm:text-base font-bold text-neutral-900 font-sans tracking-tight m-0 leading-snug">
+                          {area.title}
+                        </h3>
+                        <p className="text-xs text-neutral-600 leading-relaxed font-sans m-0">
+                          {area.approach}
+                        </p>
                       </div>
+                    </div>
+
+                    {/* Bottom Metric */}
+                    <div className="pt-3 mt-4 border-t border-neutral-100">
+                      <span className="font-mono text-xs text-neutral-500 bg-[#f4f4f2] px-2 py-1 rounded-xs border border-[#e5e5e3] block leading-tight">
+                        {area.metric}
+                      </span>
                     </div>
                   </motion.div>
                 );
