@@ -1,8 +1,8 @@
 import { Inter, JetBrains_Mono, Bodoni_Moda, Oswald } from "next/font/google";
 import "./replicas.css";
 import Clarity from "@/components/analytics/clarity";
-import GoogleAnalytics from "@/components/analytics/google-analytics";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteConfig } from "./siteConfig";
 
 const inter = Inter({
@@ -51,9 +51,6 @@ export const metadata = {
   title: "An unprompted growth sprint for Replicas | Alex Job A.",
   description:
     "An unprompted look at how I'd grow Replicas across onboarding, search and AI discovery, launches, community and experiments, with real work on the parts I could test without an API key.",
-  verification: {
-    google: siteConfig.googleVerification || "google67eaf5de69c6d68f",
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -93,8 +90,8 @@ export default function ReplicasRootLayout({ children }) {
         className="min-h-screen bg-[#0d0d0d] text-[#ededed] antialiased selection:bg-[#3eeba3]/25 selection:text-[#3eeba3]"
       >
         <Clarity />
-        <GoogleAnalytics />
         <Analytics />
+        <SpeedInsights />
         {children}
       </body>
     </html>
