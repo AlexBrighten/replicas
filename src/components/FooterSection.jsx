@@ -52,7 +52,7 @@ export default function FooterSection({ onOpenCommandPalette }) {
           <span className="w-2 h-2 rounded-full bg-[#3eeba3] animate-pulse shadow-[0_0_8px_#3eeba3]" />
           <span className="text-white font-bold tracking-[0.2em] uppercase">DOCUMENT INDEX</span>
           <span className="text-neutral-500 hidden sm:inline">|</span>
-          <span className="text-neutral-400 hidden sm:inline text-[11px] tracking-wider">
+          <span className="text-neutral-400 hidden sm:inline text-xs tracking-wider">
             REPLICAS SPRINT DOSSIER
           </span>
         </div>
@@ -68,7 +68,7 @@ export default function FooterSection({ onOpenCommandPalette }) {
             ⌘K
           </kbd>
           <span className="font-bold text-white tracking-wider text-xs">TO NAVIGATE</span>
-          <span className="hidden sm:inline-block text-[10px] text-neutral-500 font-mono tracking-widest pl-1.5 border-l border-white/20 ml-0.5">
+          <span className="hidden sm:inline-block text-xs text-neutral-500 font-mono tracking-widest pl-1.5 border-l border-white/20 ml-0.5">
             [INDEX]
           </span>
         </button>
@@ -85,14 +85,14 @@ export default function FooterSection({ onOpenCommandPalette }) {
                 <span className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white uppercase">
                   ALEX JOB A.
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#3eeba3]/20 text-[#3eeba3] border border-[#3eeba3]/40 font-bold uppercase tracking-wider">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-[#3eeba3]/20 text-[#3eeba3] border border-[#3eeba3]/40 font-bold uppercase tracking-wider">
                   GROWTH SPRINT
                 </span>
               </div>
               <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed max-w-md font-normal m-0">
                 An unprompted sprint exploring onboarding, AI search discovery, technical developer distribution, and growth experiments for Replicas.
               </p>
-              <div className="flex items-center gap-2 mt-4 font-mono text-[11px] text-neutral-400">
+              <div className="flex items-center gap-2 mt-4 font-mono text-xs text-neutral-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Open to Founder&apos;s Office &amp; Early Growth Roles</span>
               </div>
@@ -106,7 +106,7 @@ export default function FooterSection({ onOpenCommandPalette }) {
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-colors cursor-pointer"
               >
                 <span>Document Index</span>
-                <kbd className="px-1.5 py-0.5 rounded bg-black/50 text-[10px]">⌘K</kbd>
+                <kbd className="px-1.5 py-0.5 rounded bg-black/50 text-xs">⌘K</kbd>
               </button>
               <a
                 href="https://alexjobbrighten.vercel.app"
@@ -124,7 +124,7 @@ export default function FooterSection({ onOpenCommandPalette }) {
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-6">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title} className="flex flex-col gap-3">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#3eeba3]">
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-[#3eeba3]">
                   {col.title}
                 </span>
                 <ul className="flex flex-col gap-2 p-0 m-0 list-none text-xs sm:text-[13px]">
@@ -160,7 +160,7 @@ export default function FooterSection({ onOpenCommandPalette }) {
         </div>
 
         {/* Bottom Bar: Copyright & Dedication */}
-        <div className="pt-8 mt-10 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-neutral-500">
+        <div className="pt-8 mt-10 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-neutral-500">
           <div>
             <span className="text-neutral-400">© 2026 Alex Job A. (AlexBrighten)</span> ·{" "}
             <span>All honor and glory to God forever and ever!</span>

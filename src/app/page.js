@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import SmoothScroll from "@/components/SmoothScroll";
 import ReplicasNav from "@/components/ReplicasNav";
@@ -12,33 +11,18 @@ import {
   ChevronDown,
   GitPullRequest,
   Search,
-  Share2,
   Users,
   FlaskConical,
-  ExternalLink,
   CheckCircle2,
   XCircle,
-  HelpCircle,
-  Sparkles,
   Rocket,
   MessageSquare,
   Calendar,
-  Mail,
-  ArrowUpRight,
-  ShieldAlert,
-  Sliders,
-  Send,
-  FileText,
   Building2,
-  Terminal,
   Target,
   TrendingUp,
-  Layers,
-  Bot,
   Clock,
-  Globe,
   Laptop,
-  Code2,
   Check,
 } from "lucide-react";
 
@@ -665,7 +649,7 @@ export default function ReplicasPage() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
                 <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
                 <span>02 · WHAT I’D OWN</span>
               </div>
@@ -715,17 +699,17 @@ export default function ReplicasPage() {
                     <div className="bg-[#f4f4f2] border border-[#e5e5e3] rounded-xs p-5 sm:p-6 min-h-[195px] flex items-center justify-center transition-all group-hover:border-neutral-400 group-hover:shadow-xs">
                       <div className="bg-white rounded border border-[#e5e5e3] shadow-xs p-4 w-full space-y-3">
                         <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
-                          <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold text-neutral-800 tracking-wider uppercase">
+                          <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-neutral-800 tracking-wider uppercase">
                             <Icon className="w-3.5 h-3.5 text-[#059669]" />
                             <span>{area.tag}</span>
                           </div>
-                          <span className="font-mono text-[10px] text-neutral-400">
+                          <span className="font-mono text-xs text-neutral-400">
                             0{index + 1}
                           </span>
                         </div>
 
                         <div className="space-y-1">
-                          <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 font-semibold">
+                          <div className="text-xs font-mono uppercase tracking-wider text-neutral-500 font-semibold">
                             First thing I&apos;d do
                           </div>
                           <div className="text-xs sm:text-[13px] font-mono text-neutral-900 font-medium leading-snug">
@@ -733,7 +717,7 @@ export default function ReplicasPage() {
                           </div>
                         </div>
 
-                        <div className="pt-1.5 border-t border-neutral-100 flex items-center justify-between text-[10px] font-mono text-neutral-500">
+                        <div className="pt-1.5 border-t border-neutral-100 flex items-center justify-between text-xs font-mono text-neutral-500">
                           <span className="truncate">{area.metric}</span>
                         </div>
                       </div>
@@ -758,7 +742,7 @@ export default function ReplicasPage() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#3eeba3] font-semibold mb-3">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#3eeba3] font-semibold mb-3">
                 <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
                 <span>03 · SEARCH AND AI DISCOVERY</span>
               </div>
@@ -805,7 +789,7 @@ export default function ReplicasPage() {
 
               <div data-lenis-prevent="true" className="border border-[#262626] rounded-md overflow-x-auto bg-[#161616] shadow-2xs">
                 <table className="w-full text-left text-xs border-collapse font-sans min-w-[760px]">
-                  <thead className="bg-[#1c1c1c] border-b border-[#262626] font-mono text-[11px] uppercase tracking-wider text-neutral-400">
+                  <thead className="bg-[#1c1c1c] border-b border-[#262626] font-mono text-xs uppercase tracking-wider text-neutral-400">
                     <tr>
                       <th className="py-2.5 px-3 font-semibold text-neutral-200 w-[35%]">Target High-Intent Query</th>
                       <th className="py-2.5 px-3 font-semibold text-neutral-400 w-[15%]">Google</th>
@@ -835,8 +819,8 @@ export default function ReplicasPage() {
                           </span>
                         </td>
                         <td className="py-3 px-3 text-neutral-400">
-                          <div className="font-semibold text-neutral-200 text-[11px]">{row.competitors}</div>
-                          <div className="text-[10px] font-mono text-neutral-500 mt-0.5">Sources: {row.sources}</div>
+                          <div className="font-semibold text-neutral-200 text-xs">{row.competitors}</div>
+                          <div className="text-xs font-mono text-neutral-400 mt-0.5">Sources: {row.sources}</div>
                         </td>
                       </tr>
                     ))}
@@ -902,7 +886,7 @@ export default function ReplicasPage() {
 
                     <div data-lenis-prevent="true" className="border border-[#262626] rounded-md overflow-x-auto bg-[#161616] shadow-2xs">
                       <table className="w-full text-left text-xs border-collapse font-sans min-w-[760px]">
-                        <thead className="bg-[#1c1c1c] border-b border-[#262626] font-mono text-[11px] uppercase tracking-wider text-neutral-400">
+                        <thead className="bg-[#1c1c1c] border-b border-[#262626] font-mono text-xs uppercase tracking-wider text-neutral-400">
                           <tr>
                             <th className="py-2.5 px-3 font-semibold text-neutral-200 w-12">#</th>
                             <th className="py-2.5 px-3 font-semibold text-neutral-200 w-2/5">Prompt</th>
@@ -918,11 +902,11 @@ export default function ReplicasPage() {
                             <tr key={row.id} className="hover:bg-[#1f1f1f]/70 transition-colors">
                               <td className="py-2 px-3 font-mono text-neutral-500 font-bold">{row.id}</td>
                               <td className="py-2 px-3 font-medium text-white">{row.prompt}</td>
-                              <td className="py-2 px-2 font-mono text-[11px]">{renderEngineStatus(row.google)}</td>
-                              <td className="py-2 px-2 font-mono text-[11px]">{renderEngineStatus(row.claude)}</td>
-                              <td className="py-2 px-2 font-mono text-[11px]">{renderEngineStatus(row.grok)}</td>
-                              <td className="py-2 px-2 font-mono text-[11px]">{renderEngineStatus(row.perplexity)}</td>
-                              <td className="py-2 px-2 font-mono text-[11px]">{renderEngineStatus(row.chatgpt)}</td>
+                              <td className="py-2 px-2 font-mono text-xs">{renderEngineStatus(row.google)}</td>
+                              <td className="py-2 px-2 font-mono text-xs">{renderEngineStatus(row.claude)}</td>
+                              <td className="py-2 px-2 font-mono text-xs">{renderEngineStatus(row.grok)}</td>
+                              <td className="py-2 px-2 font-mono text-xs">{renderEngineStatus(row.perplexity)}</td>
+                              <td className="py-2 px-2 font-mono text-xs">{renderEngineStatus(row.chatgpt)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -955,21 +939,21 @@ export default function ReplicasPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 <div className="p-4 rounded bg-[#1c1c1c] border border-[#2a2a2a] space-y-1.5 shadow-2xs">
-                  <div className="font-bold text-white font-mono text-[12px]">1. Missing Comparison Pages</div>
+                  <div className="font-bold text-white font-mono text-xs">1. Missing Comparison Pages</div>
                   <p className="text-neutral-300 m-0 leading-relaxed">
                     AI models ingest dedicated comparison URLs (e.g., <code>/vs-devin</code>, <code>/claude-code-in-the-cloud</code>). Without dedicated comparison content, LLMs crawl competitor sites that explicitly mention Claude Code in their H1 and meta tags.
                   </p>
                 </div>
 
                 <div className="p-4 rounded bg-[#1c1c1c] border border-[#2a2a2a] space-y-1.5 shadow-2xs">
-                  <div className="font-bold text-white font-mono text-[12px]">2. Lack of JSON-LD Schema</div>
+                  <div className="font-bold text-white font-mono text-xs">2. Lack of JSON-LD Schema</div>
                   <p className="text-neutral-300 m-0 leading-relaxed">
                     Perplexity and ChatGPT extract feature tables directly from structured <code>SoftwareApplication</code> and <code>FAQPage</code> schema. Replicas currently serves unannotated HTML.
                   </p>
                 </div>
 
                 <div className="p-4 rounded bg-[#1c1c1c] border border-[#2a2a2a] space-y-1.5 shadow-2xs">
-                  <div className="font-bold text-white font-mono text-[12px]">3. Technical Specs Omission</div>
+                  <div className="font-bold text-white font-mono text-xs">3. Technical Specs Omission</div>
                   <p className="text-neutral-300 m-0 leading-relaxed">
                     When answering &ldquo;what is the best VM for agents&rdquo;, LLMs look for RAM, vCPU, and boot latency specs. Northflank publishes explicit benchmark tiers; Replicas keeps specs implicit.
                   </p>
@@ -1164,7 +1148,7 @@ Every Replicas workspace provisions an isolated Linux VM (2–8 vCPUs, up to 32 
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
                 <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
                 <span>04 · TECHNICAL DISTRIBUTION</span>
               </div>
@@ -1184,7 +1168,7 @@ Every Replicas workspace provisions an isolated Linux VM (2–8 vCPUs, up to 32 
                     <MessageSquare className="w-4 h-4 text-orange-600" />
                     <span>r/ClaudeAI &amp; r/LocalLLaMA Architecture Deep Dive</span>
                   </div>
-                  <span className="font-mono text-[11px] text-neutral-400">Technical Post</span>
+                  <span className="font-mono text-xs text-neutral-400">Technical Post</span>
                 </div>
 
                 <div className="space-y-2">
@@ -1230,7 +1214,7 @@ When scaling autonomous CLI agents (Claude Code, Cursor CLI, Codex) across our t
                     <TrendingUp className="w-4 h-4 text-neutral-700" />
                     <span>X Thread · The Anti-Lock-In Cloud Stance</span>
                   </div>
-                  <span className="font-mono text-[11px] text-neutral-400">Twitter / X</span>
+                  <span className="font-mono text-xs text-neutral-400">Twitter / X</span>
                 </div>
 
                 <div className="space-y-2">
@@ -1305,7 +1289,7 @@ Bring your own API keys. No lock-in. Real dev machines in the cloud.`}
                   <p className="text-xs text-neutral-600 m-0">
                     Target repos: <code>awesome-ai-agents</code>, <code>awesome-claude-code</code>, <code>awesome-devin-alternatives</code>.
                   </p>
-                  <pre className="p-2.5 bg-white border border-neutral-200 rounded font-mono text-[11px] text-neutral-800 whitespace-pre-wrap overflow-x-auto m-0">
+                  <pre className="p-2.5 bg-white border border-neutral-200 rounded font-mono text-xs text-neutral-800 whitespace-pre-wrap overflow-x-auto m-0">
 {`- [Replicas](https://replicas.dev) - Isolated, persistent cloud VM harness for running Claude Code, Codex, and Cursor agents in background workspaces from Slack and Linear.`}
                   </pre>
                 </div>
@@ -1324,7 +1308,7 @@ Bring your own API keys. No lock-in. Real dev machines in the cloud.`}
                   <p className="text-xs text-neutral-600 m-0">
                     Target audience: SF/Bay Area YC founders and heads of engineering.
                   </p>
-                  <pre className="p-2.5 bg-white border border-neutral-200 rounded font-mono text-[11px] text-neutral-800 whitespace-pre-wrap overflow-x-auto m-0">
+                  <pre className="p-2.5 bg-white border border-neutral-200 rounded font-mono text-xs text-neutral-800 whitespace-pre-wrap overflow-x-auto m-0">
 {`Hey [First Name], saw your team scaling autonomous PR workflows. We're hosting an off-the-record "Agent Architecture Night" in SF with 15 technical founders running coding agents in production. No pitches, just engineering teardowns on sandbox isolation, failure modes, and CI/CD integration. Would love to have you join us.`}
                   </pre>
                 </div>
@@ -1345,7 +1329,7 @@ Bring your own API keys. No lock-in. Real dev machines in the cloud.`}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#3eeba3] font-semibold mb-3">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#3eeba3] font-semibold mb-3">
                 <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
                 <span>05 · ONBOARDING FUNNEL CRITIQUE</span>
               </div>
@@ -1398,7 +1382,7 @@ Bring your own API keys. No lock-in. Real dev machines in the cloud.`}
               </h3>
               <div data-lenis-prevent="true" className="border border-[#262626] rounded-md overflow-x-auto bg-[#161616] shadow-2xs">
                 <table className="w-full text-left text-xs border-collapse font-sans min-w-[700px]">
-                  <thead className="bg-[#1c1c1c] border-b border-[#262626] font-mono text-[11px] uppercase tracking-wider text-neutral-400">
+                  <thead className="bg-[#1c1c1c] border-b border-[#262626] font-mono text-xs uppercase tracking-wider text-neutral-400">
                     <tr>
                       <th className="py-2.5 px-3 font-semibold text-neutral-200 w-1/4">Funnel Change</th>
                       <th className="py-2.5 px-3 font-semibold text-neutral-400 w-1/4">Target Metric</th>
@@ -1444,7 +1428,7 @@ Bring your own API keys. No lock-in. Real dev machines in the cloud.`}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
                 <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
                 <span>06 · EXPERIMENTS &amp; COMMUNITY</span>
               </div>
@@ -1459,7 +1443,7 @@ Bring your own API keys. No lock-in. Real dev machines in the cloud.`}
             {/* Backlog Table with Baseline & Target */}
             <div data-lenis-prevent="true" className="border border-neutral-200 rounded-md overflow-x-auto bg-white shadow-2xs">
               <table className="w-full text-left text-xs border-collapse font-sans min-w-[760px]">
-                <thead className="bg-neutral-50 border-b border-neutral-200 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                <thead className="bg-neutral-50 border-b border-neutral-200 font-mono text-xs uppercase tracking-wider text-neutral-500">
                   <tr>
                     <th className="py-2.5 px-3 font-semibold text-neutral-900 w-[28%]">Experiment</th>
                     <th className="py-2.5 px-3 font-semibold text-neutral-700 w-[22%]">Primary Metric</th>
@@ -1476,8 +1460,8 @@ Bring your own API keys. No lock-in. Real dev machines in the cloud.`}
                       <td className="py-3 px-3 text-neutral-700">{exp.metric}</td>
                       <td className="py-3 px-2 text-center font-mono">{exp.effort}/5</td>
                       <td className="py-3 px-2 text-center font-mono font-bold text-[#059669]">{exp.impact}/5</td>
-                      <td className="py-3 px-3 font-mono text-neutral-500 text-[11px]">{exp.baseline}</td>
-                      <td className="py-3 px-3 font-mono text-emerald-700 font-semibold text-[11px] bg-emerald-50/40">
+                      <td className="py-3 px-3 font-mono text-neutral-600 text-xs">{exp.baseline}</td>
+                      <td className="py-3 px-3 font-mono text-emerald-700 font-semibold text-xs bg-emerald-50/40">
                         {exp.target}
                       </td>
                     </tr>
@@ -1515,7 +1499,7 @@ Bring your own API keys. No lock-in. Real dev machines in the cloud.`}
         <section className="w-full bg-[#111111] text-white border-b border-[#222222] py-16 sm:py-24 font-sans">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div>
-              <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#3eeba3] font-semibold mb-3">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#3eeba3] font-semibold mb-3">
                 <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
                 <span>OPERATIONAL RIGOR · REMOTE EXECUTION</span>
               </div>
@@ -1583,7 +1567,7 @@ Bring your own API keys. No lock-in. Real dev machines in the cloud.`}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#3eeba3] font-semibold mb-3">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#3eeba3] font-semibold mb-3">
                 <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
                 <span>08 · 10-DAY PRO BONO SPRINT</span>
               </div>
@@ -1616,7 +1600,7 @@ Bring your own API keys. No lock-in. Real dev machines in the cloud.`}
                       {selectedDay1Option === "A" && <Check className="w-3.5 h-3.5 text-[#3eeba3]" />}
                     </div>
                     <div className="font-bold text-xs text-white mb-1">Comparison Teardown Page</div>
-                    <p className="text-[11px] text-emerald-200/90 m-0 leading-relaxed">
+                    <p className="text-xs text-emerald-100 m-0 leading-relaxed">
                       Publish the Replicas vs. Northflank &amp; Claude Code Cloud comparison page + JSON-LD schema.
                     </p>
                   </button>
@@ -1635,7 +1619,7 @@ Bring your own API keys. No lock-in. Real dev machines in the cloud.`}
                       {selectedDay1Option === "B" && <Check className="w-3.5 h-3.5 text-[#3eeba3]" />}
                     </div>
                     <div className="font-bold text-xs text-white mb-1">Demo Sandbox Architecture</div>
-                    <p className="text-[11px] text-emerald-200/90 m-0 leading-relaxed">
+                    <p className="text-xs text-emerald-100 m-0 leading-relaxed">
                       Ship the Connect-Screen onboarding spec to bypass the API key drop-off wall.
                     </p>
                   </button>
@@ -1654,7 +1638,7 @@ Bring your own API keys. No lock-in. Real dev machines in the cloud.`}
                       {selectedDay1Option === "C" && <Check className="w-3.5 h-3.5 text-[#3eeba3]" />}
                     </div>
                     <div className="font-bold text-xs text-white mb-1">r/ClaudeAI Deep Dive</div>
-                    <p className="text-[11px] text-emerald-200/90 m-0 leading-relaxed">
+                    <p className="text-xs text-emerald-100 m-0 leading-relaxed">
                       Launch the persistent cloud VM vs ephemeral containers architectural teardown.
                     </p>
                   </button>
@@ -1663,12 +1647,12 @@ Bring your own API keys. No lock-in. Real dev machines in the cloud.`}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-emerald-800/80 text-xs sm:text-sm">
                 <div>
-                  <span className="font-mono text-emerald-300 text-[11px] uppercase tracking-wider block mb-0.5">Sprint Cost:</span>
+                  <span className="font-mono text-emerald-300 text-xs uppercase tracking-wider block mb-0.5">Sprint Cost:</span>
                   <span className="font-bold text-[#3eeba3] text-lg">$0 (Pro Bono)</span>
                   <p className="text-emerald-200/90 m-0 mt-0.5">I am doing this to earn the growth / founder&apos;s office role.</p>
                 </div>
                 <div>
-                  <span className="font-mono text-emerald-300 text-[11px] uppercase tracking-wider block mb-0.5">How to Kick Off:</span>
+                  <span className="font-mono text-emerald-300 text-xs uppercase tracking-wider block mb-0.5">How to Kick Off:</span>
                   <span className="font-bold text-white text-base">Click copy below &amp; send email.</span>
                   <p className="text-emerald-200/90 m-0 mt-0.5">I will begin on your chosen option within 2 hours.</p>
                 </div>

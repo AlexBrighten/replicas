@@ -268,7 +268,7 @@ export default function CommandPalette({ isOpen, onClose }) {
                       setQuery("");
                       setSelectedIndex(0);
                     }}
-                    className="text-neutral-400 hover:text-white text-[11px] font-mono pl-2 uppercase tracking-wider cursor-pointer"
+                    className="text-neutral-400 hover:text-white text-xs font-mono pl-2 uppercase tracking-wider cursor-pointer"
                   >
                     CLEAR
                   </button>
@@ -340,18 +340,18 @@ export default function CommandPalette({ isOpen, onClose }) {
               </div>
 
               {/* Down Arrow Indicator at bottom right */}
-              <div className="pointer-events-none absolute bottom-1 right-3 text-neutral-600 text-[10px]">
+              <div className="pointer-events-none absolute bottom-1 right-3 text-neutral-600 text-xs">
                 ▼
               </div>
             </div>
 
             {/* 4. Footer Bar */}
-            <div className="px-6 py-3 bg-[#0d0d0d] border-t border-[#222222] flex items-center justify-between font-mono text-[11px] text-neutral-400 tracking-wider select-none">
+            <div className="px-6 py-3 bg-[#0d0d0d] border-t border-[#222222] flex items-center justify-between font-mono text-xs text-neutral-400 tracking-wider select-none">
               <div className="flex items-center gap-6">
                 <span>↑↓ NAVIGATE</span>
                 <span>↵ SELECT</span>
               </div>
-              <span className="uppercase text-[#3eeba3] font-semibold tracking-widest text-[10px] sm:text-[11px]">
+              <span className="uppercase text-[#3eeba3] font-semibold tracking-widest text-xs">
                 REPLICAS SPRINT 2026
               </span>
             </div>

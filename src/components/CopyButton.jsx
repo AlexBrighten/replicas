@@ -31,7 +31,7 @@ export default function CopyButton({
       transition={{ duration: 0.15 }}
       className={
         className ||
-        `inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono rounded-xs transition-colors cursor-pointer shrink-0 select-none ${
+        `inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded-xs transition-colors cursor-pointer shrink-0 select-none ${
           copied
             ? "bg-[#3eeba3]/15 text-[#059669] border border-[#3eeba3]/40 font-semibold"
             : "bg-white hover:bg-neutral-50 text-neutral-700 hover:text-black border border-neutral-300"

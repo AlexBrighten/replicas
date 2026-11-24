@@ -149,7 +149,7 @@ export default function ReplicasNav() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             transition={{ duration: 0.15 }}
-            className="hidden sm:inline-flex items-center justify-center border border-[#383838] hover:border-[#3eeba3]/50 bg-transparent hover:bg-white/[0.04] text-[#ededed] hover:text-white text-[11px] font-mono tracking-wider font-semibold px-3 py-1.5 uppercase transition-colors whitespace-nowrap no-underline cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center border border-[#383838] hover:border-[#3eeba3]/50 bg-transparent hover:bg-white/[0.04] text-[#ededed] hover:text-white text-xs font-mono tracking-wider font-semibold px-3 py-1.5 uppercase transition-colors whitespace-nowrap no-underline cursor-pointer"
           >
             PRO BONO
           </motion.a>
@@ -160,7 +160,7 @@ export default function ReplicasNav() {
             whileHover={{ scale: 1.03, backgroundColor: "#34d399" }}
             whileTap={{ scale: 0.96 }}
             transition={{ duration: 0.15 }}
-            className="inline-flex items-center justify-center gap-1.5 bg-[#3eeba3] text-[#0d0d0d] text-[11px] font-mono tracking-wider font-bold px-3.5 py-1.5 uppercase whitespace-nowrap no-underline shadow-xs cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#3eeba3] text-[#0d0d0d] text-xs font-mono tracking-wider font-bold px-3.5 py-1.5 uppercase whitespace-nowrap no-underline shadow-xs cursor-pointer"
             title="Email Alex Job A."
           >
             <Mail className="w-3.5 h-3.5" />
@@ -235,14 +235,14 @@ export default function ReplicasNav() {
               <a
                 href="#offer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 inline-flex items-center justify-center border border-[#383838] hover:border-neutral-400 bg-transparent text-[#ededed] text-[11px] font-mono tracking-wider font-semibold py-2 uppercase transition-colors no-underline text-center"
+                className="flex-1 inline-flex items-center justify-center border border-[#383838] hover:border-neutral-400 bg-transparent text-[#ededed] text-xs font-mono tracking-wider font-semibold py-2 uppercase transition-colors no-underline text-center"
               >
                 PRO BONO
               </a>
               <a
                 href="mailto:alexjoba.dev@gmail.com?subject=Replicas%20Growth%20Sprint%20-%20Alex%20Job%20A"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#3eeba3] hover:bg-[#34d399] text-[#0d0d0d] text-[11px] font-mono tracking-wider font-bold py-2 uppercase transition-all no-underline text-center shadow-xs"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#3eeba3] hover:bg-[#34d399] text-[#0d0d0d] text-xs font-mono tracking-wider font-bold py-2 uppercase transition-all no-underline text-center shadow-xs"
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>EMAIL</span>
