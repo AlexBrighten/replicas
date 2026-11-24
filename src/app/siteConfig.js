@@ -1,10 +1,11 @@
+// Centralized site configuration for SEO, metadata, and structured data
 export const siteConfig = {
   name: "Alex Job A",
   fullName: "Alex Job A",
-  title: "An unprompted growth sprint for Replicas | Alex Job A.",
-  shortTitle: "Replicas Growth Sprint | Alex Job A.",
+  title: "Alex Job A | Aspiring Founder's Office Associate & Technical Generalist",
+  shortTitle: "Alex Job A | Founder's Office Associate",
   description:
-    "An unprompted look at how I'd grow Replicas across onboarding, search and AI discovery, launches, community and experiments, with real work on the parts I could test without an API key.",
+    "Official portfolio of Alex Job A - an aspiring Founder's Office Associate with a technical core in product strategy, data-driven execution, and rapid prototyping.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -12,7 +13,7 @@ export const siteConfig = {
       : process.env.VERCEL_URL
         ? `https://${process.env.VERCEL_URL}`
         : "https://alexjobbrighten.vercel.app"),
-  ogImage: "/image.png",
+  ogImage: "/avatar.jpg",
   author: {
     name: "Alex Job A",
     email: "alexjoba.dev@gmail.com",
@@ -21,15 +22,36 @@ export const siteConfig = {
     twitter: "https://x.com/alex_brighten",
   },
   keywords: [
-    "Replicas",
-    "Replicas Dev",
-    "Cloud Coding Agents",
     "Alex Job A",
-    "Growth Sprint",
-    "Onboarding Funnel",
-    "AI Discovery",
-    "Technical Distribution",
+    "Alex Job",
+    "Alex Brighten",
+    "Alex Job portfolio",
+    "Founder's Office Associate",
+    "Founder's Office Intern",
     "Founder's Office",
+    "Chief of Staff",
+    "Technical Generalist",
+    "Product Strategy",
+    "Startup Operations",
+    "Growth & Operations",
+    "Full Stack Developer",
+    "Next.js Developer",
+    "Hope AI Agent",
+    "FastMCP",
+    "Autonomous Executive Agent",
+    "Dual-Brain Architecture",
+    "Ollama",
+    "Gemini API",
+    "Puppeteer Automation",
+    "JobPulse",
+    "Spidey Tracker",
+    "Portman VS Code",
+    "SRM Institute",
+    "Livewires Vice President",
+    "Hackhive Co-Founder",
+    "Curious Bees Product Designer",
+    "Symposium SDG 04",
+    "Hackfinity",
   ],
   googleVerification: "google67eaf5de69c6d68f",
 };

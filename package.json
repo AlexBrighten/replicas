@@ -21,6 +21,8 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
     "postcss": "^8.4.49",
     "tailwindcss": "^4.3.3"
   }

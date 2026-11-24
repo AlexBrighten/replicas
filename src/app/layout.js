@@ -41,8 +41,13 @@ export const viewport = {
   initialScale: 1,
 };
 
+const baseUrl =
+  siteConfig.url?.startsWith("http")
+    ? siteConfig.url
+    : "https://alexjobbrighten.vercel.app";
+
 export const metadata = {
-  metadataBase: new URL(siteConfig.url || "https://alexjobbrighten.vercel.app"),
+  metadataBase: new URL(baseUrl),
   title: "An unprompted growth sprint for Replicas | Alex Job A.",
   description:
     "An unprompted look at how I'd grow Replicas across onboarding, search and AI discovery, launches, community and experiments, with real work on the parts I could test without an API key.",
@@ -58,7 +63,7 @@ export const metadata = {
     title: "An unprompted growth sprint for Replicas | Alex Job A.",
     description:
       "An unprompted look at how I'd grow Replicas across onboarding, search and AI discovery, launches, community and experiments, with real work on the parts I could test without an API key.",
-    url: "/",
+    url: "/replicas",
     type: "website",
   },
   twitter: {
@@ -68,8 +73,8 @@ export const metadata = {
       "An unprompted look at how I'd grow Replicas across onboarding, search and AI discovery, launches, community and experiments.",
   },
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
   },
 };
 
