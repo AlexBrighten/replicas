@@ -567,7 +567,7 @@ export default function ReplicasPage() {
         <section className="relative flex-1 min-h-[calc(100vh-56px)] flex flex-col justify-between items-center text-center px-4 sm:px-6 py-12 sm:py-20 bg-[#0d0d0d] overflow-hidden">
           {/* Subtle Replicas Agent Grid Matrix */}
           <div
-            className="absolute inset-0 grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-12 auto-rows-[64px] sm:auto-rows-[76px] select-none pointer-events-none opacity-80"
+            className="absolute inset-0 grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-12 auto-rows-[64px] sm:auto-rows-[76px] select-none pointer-events-none opacity-95"
             aria-hidden="true"
           >
             {Array.from({ length: TOTAL_TILES }).map((_, i) => {
@@ -580,13 +580,13 @@ export default function ReplicasPage() {
                   key={i}
                   className={`relative p-1.5 sm:p-2 flex flex-col justify-between transition-colors ${
                     isActive
-                      ? `border border-[#3eeba3]/50 bg-[#3eeba3]/[0.08] ${delayClass}`
-                      : "border border-white/[0.055] bg-transparent"
+                      ? `border border-[#3eeba3]/75 bg-[#3eeba3]/[0.12] shadow-[0_0_12px_rgba(62,235,163,0.18)] ${delayClass}`
+                      : "border border-white/[0.065] bg-transparent"
                   }`}
                 >
                   {isActive && (
                     <>
-                      <span className="font-mono text-[8px] sm:text-[9.5px] font-bold text-[#3eeba3] tracking-tight">
+                      <span className="font-mono text-[8px] sm:text-[9.5px] font-bold text-[#3eeba3] drop-shadow-[0_0_8px_rgba(62,235,163,0.45)] tracking-tight">
                         {tile.name}
                       </span>
                       <span className="font-mono text-[7px] sm:text-[8px] text-[#3eeba3] uppercase tracking-wider truncate font-semibold">
@@ -601,7 +601,7 @@ export default function ReplicasPage() {
 
           {/* Ambient Radial Vignette */}
           <div
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,13,13,0.85)_0%,rgba(13,13,13,0.6)_55%,rgba(13,13,13,0.85)_100%)] pointer-events-none"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,13,13,0.9)_0%,rgba(13,13,13,0.65)_45%,rgba(13,13,13,0.45)_100%)] pointer-events-none"
             aria-hidden="true"
           />
 
