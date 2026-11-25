@@ -5,24 +5,25 @@ import { ArrowUpRight } from "lucide-react";
 
 const FOOTER_COLUMNS = [
   {
-    title: "Sprint Sections",
+    title: "Sections",
     links: [
-      { label: "What I'd Own", href: "#what-i-would-own" },
-      { label: "AI Search Scoreboard", href: "#search-and-ai-discovery" },
-      { label: "Launches & Playbooks", href: "#launches" },
-      { label: "Onboarding Funnel", href: "#onboarding-funnel" },
-      { label: "Community & Experiments", href: "#community-and-experiments" },
-      { label: "10-Day Sprint Offer", href: "#offer" },
+      { label: "01 What I'd Own", href: "#what-i-would-own" },
+      { label: "02 AI Discovery (30 Prompts)", href: "#search-and-ai-discovery" },
+      { label: "03 Launches, Voice & Channels", href: "#launches" },
+      { label: "04 Experiments & SF Fit", href: "#experiments" },
+      { label: "05 Pro Bono Trial Task", href: "#offer" },
     ],
   },
   {
-    title: "Replicas Topics",
+    title: "Replicas Links",
     links: [
       { label: "Replicas.dev", href: "https://replicas.dev", external: true },
-      { label: "Claude Code Cloud VM", href: "#launches" },
-      { label: "Drop-Off Audit", href: "#onboarding-funnel" },
-      { label: "AI Discovery Benchmarks", href: "#search-and-ai-discovery" },
-      { label: "Growth Experiment Log", href: "#community-and-experiments" },
+      { label: "Gemini (Antigravity) Docs", href: "https://docs.replicas.dev/features/coding-agents/gemini", external: true },
+      { label: "Replicas on X (@replicasdev)", href: "https://x.com/replicasdev", external: true },
+      { label: "Connor Loi, CEO (@connortbot)", href: "https://x.com/connortbot", external: true },
+      { label: "Saai Arora, CTO (@SaaiArora)", href: "https://x.com/SaaiArora", external: true },
+      { label: "Replicas LinkedIn", href: "https://www.linkedin.com/company/replicas/", external: true },
+      { label: "YC Founding Growth Role", href: "https://www.ycombinator.com/companies/replicas/jobs/fmrVgOj-founding-growth", external: true },
     ],
   },
   {
@@ -53,7 +54,7 @@ export default function FooterSection({ onOpenCommandPalette }) {
           <span className="text-white font-bold tracking-[0.2em] uppercase">DOCUMENT INDEX</span>
           <span className="text-neutral-500 hidden sm:inline">|</span>
           <span className="text-neutral-400 hidden sm:inline text-xs tracking-wider">
-            REPLICAS SPRINT DOSSIER
+            FOUNDING GROWTH · REPLICAS
           </span>
         </div>
 
@@ -86,15 +87,15 @@ export default function FooterSection({ onOpenCommandPalette }) {
                   ALEX JOB A.
                 </span>
                 <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-[#3eeba3]/20 text-[#3eeba3] border border-[#3eeba3]/40 font-bold uppercase tracking-wider">
-                  GROWTH SPRINT
+                  FOUNDING GROWTH
                 </span>
               </div>
               <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed max-w-md font-normal m-0">
-                An unprompted sprint exploring onboarding, AI search discovery, technical developer distribution, and growth experiments for Replicas.
+                An unprompted Founding Growth application for Replicas covering GEO vs. Cursor, Devin, OpenHands &amp; Boxes.dev/Northflank, Gemini (Antigravity CLI) capture, X/LinkedIn/Reddit distribution, and voice-first positioning.
               </p>
               <div className="flex items-center gap-2 mt-4 font-mono text-xs text-neutral-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Open to Founder&apos;s Office &amp; Early Growth Roles</span>
+                <span>Applying for Founding Growth · San Francisco (Relocation / Visa Ready)</span>
               </div>
             </div>
 
@@ -159,15 +160,36 @@ export default function FooterSection({ onOpenCommandPalette }) {
 
         </div>
 
+        {/* Verification Metadata & Method Strip */}
+        <div className="pt-6 mt-8 border-t border-white/10 text-xs text-neutral-400 font-mono flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#3eeba3]" />
+            <span>Last Checked: <strong className="text-white">November 26, 2026</strong></span>
+            <span className="text-neutral-600">·</span>
+            <span>30 live Google prompts (240 unique URLs) + 10-prompt Notion baseline</span>
+          </div>
+          <div className="text-neutral-500 text-[11px]">
+            Synced to live docs: /llm-info, Gemini (agy) Nov 24, Mobile v2 Nov 12, Texting Nov 18, Jules Dec 31 sunset
+          </div>
+        </div>
+
+        {/* Unofficial Site Disclaimer */}
+        <div className="mt-5 px-4 py-3 rounded bg-[#0d0d0d] border border-white/10 text-xs text-neutral-400 font-sans leading-relaxed">
+          <strong className="text-neutral-200 font-mono uppercase text-[11px] tracking-wider mr-2">
+            Unofficial Site Disclaimer:
+          </strong>
+          This is an unprompted Founding Growth application site created independently by Alex Job A. for Replicas. It is not an official website of Replicas and is not affiliated with or endorsed by Replicas, Inc.
+        </div>
+
         {/* Bottom Bar: Copyright & Dedication */}
-        <div className="pt-8 mt-10 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-neutral-500">
+        <div className="pt-8 mt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-neutral-500">
           <div>
             <span className="text-neutral-400">© 2026 Alex Job A. (AlexBrighten)</span> ·{" "}
             <span>All honor and glory to God forever and ever!</span>
           </div>
           <div className="flex items-center gap-4">
             <a href="https://replicas.dev" target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:text-neutral-300 transition-colors no-underline">
-              Replicas.dev
+              Official Replicas.dev ↗
             </a>
             <a href="#" className="text-neutral-400 hover:text-white transition-colors no-underline">
               Back to Top ↑

@@ -8,50 +8,43 @@ export const SHEETS_DATA = [
   {
     code: "SHT-00",
     title: "Cover Sheet",
-    desc: "Sprint Top",
+    desc: "Hero Matrix",
     keywords: ["home", "hero", "top", "intro", "cover", "alex", "replicas"],
-    action: { type: "scroll", target: "body" },
+    action: { type: "scroll", target: "#hero" },
   },
   {
     code: "SHT-01",
     title: "What I'd Own",
-    desc: "5 Operating Areas",
-    keywords: ["own", "ownership", "areas", "scope", "responsibilities", "operating"],
+    desc: "5 Founding Growth Priorities",
+    keywords: ["own", "ownership", "priorities", "founding growth", "gemini", "jules", "summary"],
     action: { type: "scroll", target: "#what-i-would-own" },
   },
   {
     code: "SHT-02",
-    title: "AI Search Scoreboard",
-    desc: "22 Prompts Audited",
-    keywords: ["search", "ai", "discovery", "seo", "audit", "google", "chatgpt", "claude", "perplexity"],
+    title: "Search & AI Discovery",
+    desc: "30 Live Google Prompts + Notion Baseline",
+    keywords: ["search", "ai", "discovery", "seo", "geo", "audit", "devin", "cursor", "boxes", "northflank", "murmur", "openhands", "google", "chatgpt", "claude", "perplexity", "scoreboard"],
     action: { type: "scroll", target: "#search-and-ai-discovery" },
   },
   {
     code: "SHT-03",
-    title: "Launches & Distribution",
-    desc: "Developer Playbooks",
-    keywords: ["launches", "distribution", "playbooks", "reddit", "twitter", "x", "claude code"],
+    title: "Launches, Voice & Channels",
+    desc: "Voice-First, Gemini (agy), X, LinkedIn & Reddit",
+    keywords: ["launches", "distribution", "playbooks", "reddit", "twitter", "x", "linkedin", "gemini", "voice", "chores", "commute", "transit", "jules", "replicasdev", "connortbot", "saaiarora"],
     action: { type: "scroll", target: "#launches" },
   },
   {
     code: "SHT-04",
-    title: "Onboarding Funnel",
-    desc: "Drop-Off Audit",
-    keywords: ["onboarding", "funnel", "drop-off", "signup", "vm", "pr", "first pull request"],
-    action: { type: "scroll", target: "#onboarding-funnel" },
+    title: "Experiments & SF Fit",
+    desc: "Kill Rules, SF Dinners & Relocation",
+    keywords: ["experiments", "events", "sf", "relocation", "visa", "dinner", "architecture night"],
+    action: { type: "scroll", target: "#experiments" },
   },
   {
     code: "SHT-05",
-    title: "Community & Experiments",
-    desc: "Discord & Backlog",
-    keywords: ["community", "experiments", "backlog", "discord", "events", "sf"],
-    action: { type: "scroll", target: "#community-and-experiments" },
-  },
-  {
-    code: "SHT-06",
-    title: "10-Day Sprint Offer",
-    desc: "No Base Salary Required",
-    keywords: ["offer", "sprint", "contract", "terms", "10-day", "guarantee"],
+    title: "Pro Bono Trial Task",
+    desc: "Option A/B/C & Trial Email",
+    keywords: ["offer", "pro bono", "trial", "task", "founding growth", "kickoff", "email"],
     action: { type: "scroll", target: "#offer" },
   },
   {
@@ -299,37 +292,33 @@ export default function CommandPalette({ isOpen, onClose }) {
                         ref={(el) => (itemRefs.current[idx] = el)}
                         onClick={() => executeAction(sheet)}
                         onMouseEnter={() => setSelectedIndex(idx)}
-                        className={`px-6 py-3.5 flex items-center justify-between transition-colors cursor-pointer select-none ${
-                          isSelected
-                            ? "bg-[#222222] text-[#3eeba3]"
-                            : "bg-transparent text-neutral-200 hover:bg-[#1a1a1a]"
-                        }`}
+                        className={`px-6 py-3.5 flex items-center justify-between transition-colors cursor-pointer select-none ${isSelected
+                          ? "bg-[#222222] text-[#3eeba3]"
+                          : "bg-transparent text-neutral-200 hover:bg-[#1a1a1a]"
+                          }`}
                       >
                         {/* Left: SHT Code */}
                         <span
-                          className={`font-mono text-xs tracking-wider w-24 shrink-0 ${
-                            isSelected
-                              ? "text-[#3eeba3] font-bold"
-                              : "text-neutral-500 font-medium"
-                          }`}
+                          className={`font-mono text-xs tracking-wider w-24 shrink-0 ${isSelected
+                            ? "text-[#3eeba3] font-bold"
+                            : "text-neutral-500 font-medium"
+                            }`}
                         >
                           {sheet.code}
                         </span>
 
                         {/* Center: Title */}
                         <span
-                          className={`font-sans font-bold text-sm sm:text-[15px] flex-1 text-left ${
-                            isSelected ? "text-white" : "text-neutral-200"
-                          }`}
+                          className={`font-sans font-bold text-sm sm:text-[15px] flex-1 text-left ${isSelected ? "text-white" : "text-neutral-200"
+                            }`}
                         >
                           {sheet.title}
                         </span>
 
                         {/* Right: Description / Target */}
                         <span
-                          className={`font-mono text-xs text-right shrink-0 ${
-                            isSelected ? "text-[#3eeba3]" : "text-neutral-500"
-                          }`}
+                          className={`font-mono text-xs text-right shrink-0 ${isSelected ? "text-[#3eeba3]" : "text-neutral-500"
+                            }`}
                         >
                           {sheet.desc}
                         </span>
@@ -352,7 +341,7 @@ export default function CommandPalette({ isOpen, onClose }) {
                 <span>↵ SELECT</span>
               </div>
               <span className="uppercase text-[#3eeba3] font-semibold tracking-widest text-xs">
-                REPLICAS SPRINT 2026
+                REPLICAS · FOUNDING GROWTH
               </span>
             </div>
           </motion.div>

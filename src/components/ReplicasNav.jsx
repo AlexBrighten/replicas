@@ -7,10 +7,8 @@ import {
   LayoutGrid,
   Search,
   Rocket,
-  GitPullRequest,
   Users,
   Sparkles,
-  ArrowRight,
   Menu,
   X,
   Mail,
@@ -50,22 +48,17 @@ const NAV_ITEMS = [
     icon: Search,
   },
   {
-    label: "Launches",
+    label: "Launches & Voice",
     href: "#launches",
     icon: Rocket,
   },
   {
-    label: "Onboarding",
-    href: "#onboarding-funnel",
-    icon: GitPullRequest,
-  },
-  {
-    label: "Community & Experiments",
-    href: "#community-and-experiments",
+    label: "Experiments & SF",
+    href: "#experiments",
     icon: Users,
   },
   {
-    label: "10-Day Offer",
+    label: "Pro Bono Trial",
     href: "#offer",
     icon: Sparkles,
   },
@@ -143,20 +136,23 @@ export default function ReplicasNav() {
 
         {/* Right: Action Buttons */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          {/* PRO BONO */}
+          {/* FOUNDING GROWTH -> Portfolio */}
           <motion.a
-            href="#offer"
+            href="https://alexjobbrighten.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Alex Job A. Portfolio"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             transition={{ duration: 0.15 }}
             className="hidden sm:inline-flex items-center justify-center border border-[#383838] hover:border-[#3eeba3]/50 bg-transparent hover:bg-white/[0.04] text-[#ededed] hover:text-white text-xs font-mono tracking-wider font-semibold px-3 py-1.5 uppercase transition-colors whitespace-nowrap no-underline cursor-pointer"
           >
-            PRO BONO
+            FOUNDING GROWTH
           </motion.a>
 
           {/* EMAIL -> (Signature Replicas Green Button) */}
           <motion.a
-            href="mailto:alexjoba.dev@gmail.com?subject=Replicas%20Growth%20Sprint%20-%20Alex%20Job%20A"
+            href="mailto:alexjoba.dev@gmail.com?subject=Replicas%20Founding%20Growth%20-%20Alex%20Job%20A"
             whileHover={{ scale: 1.03, backgroundColor: "#34d399" }}
             whileTap={{ scale: 0.96 }}
             transition={{ duration: 0.15 }}
@@ -233,14 +229,17 @@ export default function ReplicasNav() {
 
             <div className="pt-3 border-t border-[#222222] flex items-center gap-2">
               <a
-                href="#offer"
+                href="https://alexjobbrighten.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Alex Job A. Portfolio"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex-1 inline-flex items-center justify-center border border-[#383838] hover:border-neutral-400 bg-transparent text-[#ededed] text-xs font-mono tracking-wider font-semibold py-2 uppercase transition-colors no-underline text-center"
               >
-                PRO BONO
+                FOUNDING GROWTH
               </a>
               <a
-                href="mailto:alexjoba.dev@gmail.com?subject=Replicas%20Growth%20Sprint%20-%20Alex%20Job%20A"
+                href="mailto:alexjoba.dev@gmail.com?subject=Replicas%20Founding%20Growth%20-%20Alex%20Job%20A"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#3eeba3] hover:bg-[#34d399] text-[#0d0d0d] text-xs font-mono tracking-wider font-bold py-2 uppercase transition-all no-underline text-center shadow-xs"
               >
