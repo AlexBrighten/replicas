@@ -47,9 +47,9 @@ const baseUrl =
 
 export const metadata = {
   metadataBase: new URL(baseUrl),
-  title: "An unprompted growth sprint for Replicas | Alex Job A.",
+  title: "Founding Growth for Replicas | Alex Job A.",
   description:
-    "An unprompted look at how I'd grow Replicas across onboarding, search and AI discovery, launches, community and experiments, with real work on the parts I could test without an API key.",
+    "An unprompted Founding Growth teardown for Replicas: Gemini (Antigravity CLI) & Jules capture, GEO vs. Cursor, Devin, OpenHands & Boxes.dev/Northflank, X/LinkedIn/Reddit distribution, and voice-first mobile positioning.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -59,17 +59,17 @@ export const metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "An unprompted growth sprint for Replicas | Alex Job A.",
+    title: "Founding Growth for Replicas | Alex Job A.",
     description:
-      "An unprompted look at how I'd grow Replicas across onboarding, search and AI discovery, launches, community and experiments, with real work on the parts I could test without an API key.",
+      "An unprompted Founding Growth teardown for Replicas: Gemini (Antigravity CLI) & Jules capture, GEO vs. Cursor, Devin, OpenHands & Boxes.dev/Northflank, X/LinkedIn/Reddit distribution, and voice-first mobile positioning.",
     url: "/replicas",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "An unprompted growth sprint for Replicas | Alex Job A.",
+    title: "Founding Growth for Replicas | Alex Job A.",
     description:
-      "An unprompted look at how I'd grow Replicas across onboarding, search and AI discovery, launches, community and experiments.",
+      "Unprompted Founding Growth plan for Replicas: GEO vs. Cursor, Devin & Boxes.dev/Northflank, Gemini launch capture, X/LinkedIn/Reddit playbooks, and voice-first positioning.",
   },
   robots: {
     index: false,
