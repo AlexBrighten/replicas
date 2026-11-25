@@ -147,7 +147,7 @@ export default function ReplicasNav() {
             transition={{ duration: 0.15 }}
             className="hidden sm:inline-flex items-center justify-center border border-[#383838] hover:border-[#3eeba3]/50 bg-transparent hover:bg-white/[0.04] text-[#ededed] hover:text-white text-xs font-mono tracking-wider font-semibold px-3 py-1.5 uppercase transition-colors whitespace-nowrap no-underline cursor-pointer"
           >
-            FOUNDING GROWTH
+            PORTFOLIO
           </motion.a>
 
           {/* EMAIL -> (Signature Replicas Green Button) */}
