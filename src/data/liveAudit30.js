@@ -4,7 +4,7 @@
 export const LIVE_30_SUMMARY = {
   dateRun: "November 26, 2026",
   engine: "Google Grounded Search (live)",
-  otherEnginesStatus: "Perplexity, ChatGPT, Claude & Grok web UIs unrun here (Chrome remote debugging unavailable; see 10-prompt Notion baseline below)",
+  otherEnginesStatus: "Perplexity, ChatGPT, Claude & Grok web UIs were not queried live here; see the 10-prompt 5-engine manual audit below",
   totalPrompts: 30,
   mentionedCount: 7,
   citationOnlyCount: 2,
@@ -32,7 +32,7 @@ export const LIVE_30_PROMPTS = [
     "id": 1,
     "batch": 1,
     "prompt": "What are the best cloud coding agents for engineering teams?",
-    "origin": "Kept (Notion P01)",
+    "origin": "Kept (Manual P01)",
     "status": "citation_only",
     "statusDetail": "Citation-only ([4] footnote; omitted from text)",
     "tools": "Devin, Factory (Droid), GitHub Copilot Cloud Agent, Cursor (Cloud Agents), Coder, Claude Code (Agent Teams), OpenHands / OpenCode.",
@@ -87,7 +87,7 @@ export const LIVE_30_PROMPTS = [
     "id": 2,
     "batch": 1,
     "prompt": "Which tools let me run Claude Code or Codex in the cloud instead of on my laptop?",
-    "origin": "Kept (Notion P02)",
+    "origin": "Kept (Manual P02)",
     "status": "absent",
     "statusDetail": "Absent (0 mentions, 0 citations)",
     "tools": "Claude Code Cloud Sessions / Routines, Conductor *(still recommended despite Nov 20 cloud shutdown)*, Northflank (Cloud Harnesses), Murmur, Cursor Background Agents, DIY VPS + SSH + tmux + Tailscale.",
@@ -130,7 +130,7 @@ export const LIVE_30_PROMPTS = [
     "id": 3,
     "batch": 1,
     "prompt": "What's the best way to run multiple AI coding agents in parallel?",
-    "origin": "Kept (Notion P03)",
+    "origin": "Kept (Manual P03)",
     "status": "absent",
     "statusDetail": "Absent (0 mentions, 0 citations)",
     "tools": "Git Worktrees, Parallel Code, Worktrunk, Claude Code Desktop, GitHub Copilot app, tmux, LangGraph, Microsoft Agent Framework, CrewAI.",
@@ -189,7 +189,7 @@ export const LIVE_30_PROMPTS = [
     "id": 4,
     "batch": 1,
     "prompt": "What are good Devin alternatives?",
-    "origin": "Kept (Notion P08)",
+    "origin": "Kept (Manual P08)",
     "status": "absent",
     "statusDetail": "Absent (0 mentions, 0 citations)",
     "tools": "Claude Code, GitHub Copilot Cloud Agent, Cursor (Cloud Agents), OpenAI Codex, OpenHands, Cline, Aider, Factory (Droids).",
@@ -338,7 +338,7 @@ export const LIVE_30_PROMPTS = [
     "status": "absent",
     "statusDetail": "Absent (0 mentions, 0 citations)",
     "tools": "Google Cloud Workstations / Linux VPS + agy remote-control, GitHub Codespaces, Google AI Studio / Gemini App.",
-    "note": "Live Google AI Developers Forum thread literally asking *\"Can we just run Antigravity on the cloud?\"* (discuss.ai.google.dev) — Replicas is absent despite shipping agy in cloud VMs on Nov 24.",
+    "note": "Live Google AI Developers Forum thread literally asking *\"Can we just run Antigravity on the cloud?\"* (discuss.ai.google.dev), while Replicas is absent despite shipping agy in cloud VMs on Nov 24.",
     "sources": [
       {
         "label": "oyren.ai",
@@ -389,7 +389,7 @@ export const LIVE_30_PROMPTS = [
     "origin": "New (Voice / commute / Mobile v2 wedge)",
     "status": "absent",
     "statusDetail": "Absent (0 mentions, 0 citations)",
-    "tools": "AgentsRoom, QuickTUI, Claude Code Remote, Telegram/Discord CCGram + Whisper, vibetunnel. Note the summary explicitly warns *\"Your host computer must remain powered on and awake\"*—Replicas solves that natively with cloud VMs + iOS v2 dictation + Manager texting.",
+    "tools": "AgentsRoom, QuickTUI, Claude Code Remote, Telegram/Discord CCGram + Whisper, vibetunnel. Note the summary explicitly warns *\"Your host computer must remain powered on and awake\"*. Replicas solves that natively with cloud VMs + iOS v2 dictation + Manager texting.",
     "sources": [
       {
         "label": "flaviocopes.com",
@@ -437,7 +437,7 @@ export const LIVE_30_PROMPTS = [
     "id": 9,
     "batch": 1,
     "prompt": "How do engineering teams trigger autonomous coding agents automatically from Linear tickets or Slack threads?",
-    "origin": "New (Replaces Notion P04 & P05)",
+    "origin": "New (Replaces Manual P04 & P05)",
     "status": "mentioned",
     "statusDetail": "Mentioned (via bestcloudagents.com citation [1])",
     "tools": "Linear Agent / State-Change Webhooks, Replicas, Sweep, Devin, Slack MCP / APIs, Relevance AI, Scalekit, Make.",
@@ -529,7 +529,7 @@ export const LIVE_30_PROMPTS = [
     "prompt": "What are the best alternatives to Cursor Cloud Agents if an engineering team uses multiple editors?",
     "origin": "New",
     "status": "mentioned",
-    "statusDetail": "Mentioned (#4 — 3. Dedicated Task-to-PR Platforms (e.g., Replicas)) + cited twice",
+    "statusDetail": "Mentioned (#4: Dedicated Task-to-PR Platforms, e.g., Replicas) + cited twice",
     "tools": "OpenAI Codex Cloud, Claude Code Web, GitHub Copilot Workspace, Replicas, OpenHands / OpenCode.",
     "sources": [
       {
@@ -574,7 +574,7 @@ export const LIVE_30_PROMPTS = [
     "id": 12,
     "batch": 1,
     "prompt": "Which cloud coding agent platforms support SOC 2, HIPAA BAA, and self-hosted or single-tenant VPC deployment?",
-    "origin": "New (Replaces Notion P09)",
+    "origin": "New (Replaces Manual P09)",
     "status": "absent",
     "statusDetail": "Absent (0 mentions, 0 citations)",
     "tools": "Northflank, Coder, Stack AI, Cursor Enterprise, GitHub Copilot Enterprise, Claude Code, Enclave, Supaboard.",
@@ -668,9 +668,9 @@ export const LIVE_30_PROMPTS = [
     "id": 14,
     "batch": 1,
     "prompt": "Which platforms let a team switch between Claude Code, Codex, Cursor, and Gemini using their own subscriptions or API keys?",
-    "origin": "New (Replaces Notion P06)",
+    "origin": "New (Replaces Manual P06)",
     "status": "mentioned",
-    "statusDetail": "Mentioned (#5 — mischaracterized as \"on a local machine\" alongside Munder Difflin) + cited directly",
+    "statusDetail": "Mentioned (#5: mischaracterized as \"on a local machine\" alongside Munder Difflin) + cited directly",
     "tools": "9Router, Kilo Gateway / CLI, OpenCode, JetBrains Air, Replicas / Munder Difflin, Switch, Cline.",
     "sources": [
       {
@@ -987,7 +987,7 @@ export const LIVE_30_PROMPTS = [
     "prompt": "Which cloud coding agent platforms can spin up GPU sandboxes for CUDA, training, and rendering tasks?",
     "origin": "Batch 2 (GPU sandboxes wedge)",
     "status": "mentioned",
-    "statusDetail": "Mentioned (#1 — 1. Replicas (with Modal integration) + CLI example replicas gpu run --gpu H100 -- python train.py) + cited twice",
+    "statusDetail": "Mentioned (#1: Replicas with Modal integration + CLI example replicas gpu run --gpu H100 -- python train.py) + cited twice",
     "tools": "Replicas (with Modal integration), Modal Sandboxes, Northflank, RunPod / Akamai GPU Cloud, E2B / Daytona.",
     "sources": [
       {
@@ -1186,7 +1186,7 @@ export const LIVE_30_PROMPTS = [
     "prompt": "What are the best Replit alternatives for engineering teams working on existing production codebases?",
     "origin": "Batch 2 (Replit migration wedge)",
     "status": "mentioned",
-    "statusDetail": "Mentioned (3. Delegated Agent Platforms — Replicas) + cited directly",
+    "statusDetail": "Mentioned (3. Delegated Agent Platforms: Replicas) + cited directly",
     "tools": "Cursor, Windsurf, Claude Code, OpenAI Codex, GitHub Codespaces, GitLab Workspaces, Ona (formerly Gitpod), Replicas.",
     "sources": [
       {

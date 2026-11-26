@@ -3,7 +3,7 @@ export const siteConfig = {
   name: "Alex Job A",
   fullName: "Alex Job A",
   title: "Alex Job A | Founding Growth Application for Replicas",
-  shortTitle: "Alex Job A | Founding Growth — Replicas",
+  shortTitle: "Alex Job A | Founding Growth (Replicas)",
   description:
     "Unprompted Founding Growth teardown for Replicas (YC P26): GEO against Cursor, Devin, OpenHands & cloud-VM peers (Boxes.dev, Northflank, Murmur), Gemini (Antigravity CLI) & Jules capture, X/LinkedIn/Reddit distribution, and voice-first positioning.",
   url:

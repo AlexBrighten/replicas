@@ -22,7 +22,7 @@ export const SHEETS_DATA = [
   {
     code: "SHT-02",
     title: "Search & AI Discovery",
-    desc: "30 Live Google Prompts + Notion Baseline",
+    desc: "30 Live Google Prompts + 5-Engine Manual Audit",
     keywords: ["search", "ai", "discovery", "seo", "geo", "audit", "devin", "cursor", "boxes", "northflank", "murmur", "openhands", "google", "chatgpt", "claude", "perplexity", "scoreboard"],
     action: { type: "scroll", target: "#search-and-ai-discovery" },
   },

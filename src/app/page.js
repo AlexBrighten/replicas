@@ -136,7 +136,7 @@ const OWNERSHIP_AREAS = [
       "Google shuts down Jules on Dec 31 and pushes teams to local Antigravity. Replicas launched cloud agy on Nov 24, yet /resources/jules-alternatives still omits Gemini and docs lack a migration guide.",
     pill: "Dec 31 window",
     observedProblem:
-      "Replicas shipped Google Antigravity CLI (agy) in cloud VMs on Nov 24, but your Nov 7 /resources/jules-alternatives page still says Antigravity is local-only and omits Gemini—and docs.replicas.dev has a Conductor guide with no Jules guide yet.",
+      "Replicas shipped Google Antigravity CLI (agy) in cloud VMs on Nov 24, but your Nov 7 /resources/jules-alternatives page still says Antigravity is local-only and omits Gemini. docs.replicas.dev also has a Conductor migration guide with no Jules guide yet.",
     firstBet:
       "Update /resources/jules-alternatives for cloud agy + Gemini 4 Neon, ship docs/migrate/jules before Dec 31, amplify the Nov 25 T3Code 'bring your Google subs' X thread (@connortbot), and pitch roundups already answering P5 & P7.",
     metric: "Roundup inclusion + Jules-to-Replicas migration signups before Dec 31",
@@ -150,12 +150,12 @@ const OWNERSHIP_AREAS = [
     id: "geo-competitors",
     rank: 2,
     tag: "GEO & CONSENSUS",
-    title: "Win AI Discovery Beyond Google (30 Live Prompts + Notion Baseline)",
+    title: "Win AI Discovery Beyond Google (30 Live Prompts + 5-Engine Audit)",
     summary:
       "Replicas appears in answer text on 7 of 30 live Google prompts (missing 21/30) and 0 of 18 commercial slots on Claude & ChatGPT, losing seats to Cursor, Devin, OpenHands, Boxes.dev & Northflank.",
     pill: "7/30 Google · 0/18 Claude & GPT",
     observedProblem:
-      "Google Grounded Search names Replicas in just 7/30 buyer prompts (missing workflow queries like iMessage texting, GitLab MRs, OpenCode/Pi cloud VMs, CI auto-fix, and API/MCP). In the 10-prompt Notion audit (45 commercial slots), Replicas sits at 6/45 slots vs. Cursor (30), Devin (21), OpenHands (12), Murmur (7), Boxes.dev (6), and Northflank (6).",
+      "Google Grounded Search names Replicas in 7/30 buyer prompts (missing workflow queries like iMessage texting, GitLab MRs, OpenCode/Pi cloud VMs, CI auto-fix, and API/MCP). In a manual 10-prompt check across 5 AI engines (45 commercial slots), Replicas gets 6/45 slots vs. Cursor (30), Devin (21), OpenHands (12), Murmur (7), Boxes.dev (6), and Northflank (6).",
     firstBet:
       "Ship missing comparison pages (/resources/replicas-vs-boxes-dev, vs-northflank, vs-murmur) and place Replicas in the third-party domains LLMs cite most (GitHub awesome lists, Dev.to, Northflank, Macroscope, Paradev).",
     metric: "Lift Google text mentions above 7/30 and break 0/18 across Claude & ChatGPT",
@@ -171,7 +171,7 @@ const OWNERSHIP_AREAS = [
     tag: "NARRATIVE WEDGE",
     title: "Own 'Ship While Doing Chores or On Your Commute' via Voice + Mobile v2",
     summary:
-      "Code-aware dictation (up to 20 min, symbol-accurate), iMessage Manager texting (Nov 18), and 1-tap Face ID merges (Nov 12) already ship—almost nobody knows Replicas turns commute, transit, or chore time into merged PRs.",
+      "Code-aware dictation (up to 20 min, symbol-accurate), iMessage Manager texting (Nov 18), and 1-tap Face ID merges (Nov 12) are already live, yet most developers still don't know you can ship PRs during chores or a commute.",
     pill: "Mobile v2 + Nov 18 Texting",
     observedProblem:
       "Live Google results for phone/voice control (`P8`) explicitly warn developers 'your host computer must remain powered on and awake,' and iMessage queries (`P16`) return DIY SMS APIs like Sendblue with zero mention of Replicas.",
@@ -188,14 +188,14 @@ const OWNERSHIP_AREAS = [
     id: "channels",
     rank: 4,
     tag: "CHANNEL EXPANSION",
-    title: "Protect X's Low-Ego Voice; Wake Up LinkedIn & Reddit",
+    title: "Keep X Casual & Direct; Wake Up LinkedIn & Reddit",
     summary:
-      "@replicasdev, @connortbot (CEO) & @SaaiArora (CTO) crush X with honest builder notes, while LinkedIn is quiet for $200+ Team/Enterprise buyers and Reddit (5/30 Google citations) lacks active Replicas answers.",
+      "@replicasdev, @connortbot (CEO) & @SaaiArora (CTO) crush X with honest product updates, while LinkedIn stays quiet for $200+ Team buyers and Reddit (5/30 Google citations) lacks active Replicas answers.",
     pill: "X + LinkedIn + Reddit",
     observedProblem:
-      "Reddit appears in 5 of 30 live Google searches (r/ClaudeAI, r/AI_Agents, r/conductorbuild, r/cursor) with zero Replicas participation, and LinkedIn has yet to turn Knowunity, Moda, Parrot, and Vela proof into CTO pipeline.",
+      "Reddit appears in 5 of 30 live Google searches (r/ClaudeAI, r/AI_Agents, r/conductorbuild, r/cursor) with zero Replicas participation, and LinkedIn has yet to convert Knowunity, Moda, Parrot, and Vela customer proof into CTO demos.",
     firstBet:
-      "Keep X unpolished and release-led; run weekly CTO case-study posts on LinkedIn; answer dev questions transparently across existing threads while structuring r/replicas as an indexable FAQ hub.",
+      "Keep X unpolished and release-led; post weekly customer results on LinkedIn for CTOs; answer dev questions directly in existing Reddit threads while structuring r/replicas as a searchable FAQ hub.",
     metric: "LinkedIn enterprise demos + organic Reddit referral signups",
     week1Deliverable: "2 LinkedIn customer posts + 5 technical non-promotional Reddit replies.",
     accessNeeded: "Alignment on founder voice guardrails across X/LinkedIn/Reddit.",
@@ -207,14 +207,14 @@ const OWNERSHIP_AREAS = [
     id: "sf-events",
     rank: 5,
     tag: "SF ICP & EVENTS",
-    title: "Run Curated SF Founder Dinners for Enterprise Pipeline",
+    title: "Run Monthly SF Founder Dinners for Enterprise Pipeline",
     summary:
-      "Replicas proved SF developer pull with June's 220-dev hackathon. Turn that momentum into repeatable enterprise pipeline with monthly curated 25-engineer SF dinners.",
+      "Replicas drew 220 registered developers to June's SF hackathon. Pair that interest with monthly 25-engineer SF dinners to build repeatable enterprise pipeline.",
     pill: "220-dev SF proof · Monthly dinners",
     observedProblem:
-      "Replicas proved strong SF pull in June (220 registered developers), but doesn't yet run a monthly curated founder/CTO dinner loop to turn technical interest into Team/Enterprise pilots.",
+      "Replicas proved strong SF pull in June (220 registered developers), but doesn't yet run a monthly curated founder/CTO dinner loop to convert technical interest into Team and Enterprise pilots.",
     firstBet:
-      "Launch monthly 25-person SF Agent Architecture Night dinners anchored on real production failure modes and live multi-harness workflow teardowns.",
+      "Run monthly 25-person SF Agent Architecture Night dinners focused on real production failure modes and live multi-harness workflow demos.",
     metric: "Qualified SF enterprise pilots per dinner",
     week1Deliverable: "SF Agent Night Luma template, vetting prompt & run-of-show.",
     accessNeeded: "Founder sign-off on SF co-host date & guest criteria.",
@@ -225,9 +225,9 @@ const OWNERSHIP_AREAS = [
 ];
 
 /* =============================================================================
-   SECTION 02B: NOTION 10-PROMPT 5-ENGINE BASELINE + COMPETITORS
+   SECTION 02B: MANUAL 10-PROMPT 5-ENGINE AUDIT + COMPETITORS
    ============================================================================= */
-const NOTION_BASELINE_DATA = [
+const MANUAL_AUDIT_DATA = [
   { id: 1, intent: "category", prompt: "What are the best cloud coding agents for engineering teams?", google: "Mentioned", claude: "Not present", grok: "Not present", perplexity: "Not present", chatgpt: "Not present", peers: "Cursor, Devin, Claude Code, Codex, Copilot, OpenHands, Boxes.dev, Murmur" },
   { id: 2, intent: "comparison", prompt: "Which tools let me run Claude Code or Codex in the cloud instead of on my laptop?", google: "Mentioned", claude: "Not present", grok: "Mentioned", perplexity: "Not present", chatgpt: "Not present", peers: "Claude Code, Codex, Boxes.dev, Northflank, Coder, Cloudroom, Daytona, Murmur" },
   { id: 3, intent: "comparison", prompt: "What's the best way to run multiple AI coding agents in parallel?", google: "Mentioned", claude: "Not present", grok: "Not present", perplexity: "Not present", chatgpt: "Not present", peers: "Cursor, Claude Code, Codex, Devin, Boxes.dev, Northflank, Murmur, OpenCode" },
@@ -237,7 +237,7 @@ const NOTION_BASELINE_DATA = [
   { id: 7, intent: "how-to", prompt: "How do I run Claude Code in the cloud so it keeps working when my laptop is closed?", google: "Not present", claude: "Not present", grok: "Not present", perplexity: "Not present", chatgpt: "Not present", peers: "Claude Code Web, DIY VPS (Hetzner / DigitalOcean / Tailscale)" },
   { id: 8, intent: "comparison", prompt: "What are good Devin alternatives?", google: "Not present", claude: "Not present", grok: "Not present", perplexity: "Not present", chatgpt: "Not present", peers: "OpenHands, Factory, Cursor, Claude Code, Codex, Copilot, Jules, Cline, Replit" },
   { id: 9, intent: "category", prompt: "Can I run cloud coding agents through AWS Bedrock, Vertex AI or Azure?", google: "Mentioned", claude: "Not present", grok: "Not present", perplexity: "Mentioned", chatgpt: "Not present", peers: "Claude Code, Codex, Cursor, Devin, Northflank, Coder, Gemini, OpenCode" },
-  { id: 10, intent: "brand", prompt: "What is Replicas (replicas.dev), the cloud coding agent platform?", google: "Mentioned", claude: "Mentioned", grok: "Mentioned", perplexity: "Mentioned", chatgpt: "Mentioned", peers: "Brand control — 5/5 engines accurate" },
+  { id: 10, intent: "brand", prompt: "What is Replicas (replicas.dev), the cloud coding agent platform?", google: "Mentioned", claude: "Mentioned", grok: "Mentioned", perplexity: "Mentioned", chatgpt: "Mentioned", peers: "Brand control: 5/5 engines accurate" },
 ];
 
 const COMPETITOR_FREQUENCY = [
@@ -257,10 +257,10 @@ const COMPETITOR_FREQUENCY = [
 
 const OUTREACH_TARGETS = [
   { surface: "Google AI Forum (Live P7 Discovery)", url: "discuss.ai.google.dev/t/can-we-just-run-antigravity-on-the-cloud/186485", action: "Reply with cloud agy walkthrough + replicas gemini-auth workflow." },
-  { surface: "Macroscope (Cited in Notion P01, P02, P03)", url: "macroscope.com/content/best-cloud-ai-coding-agents-2026", action: "Send updated spec (7 harnesses incl. Gemini agy, Mobile v2, SOC 2 Type I)." },
-  { surface: "Reddit Active Threads (5/30 Live Google Hits)", url: "r/ClaudeAI · r/AI_Agents · r/conductorbuild · r/cursor", action: "Answer cloud-VM, Conductor migration & multi-agent questions transparently." },
-  { surface: "Dev.to & Northflank (6/30 Live Google Hits Each)", url: "dev.to · northflank.com · paradev.com · capy.ai", action: "Publish/contribute persistent VM vs. sandbox benchmarks and MCP workflows." },
-  { surface: "GitHub Awesome Lists (11/30 Live Google Hits)", url: "github.com/uhub/awesome-agent · machinae/awesome-claws", action: "Submit clean PRs adding Replicas where background cloud agents are indexed." },
+  { surface: "Macroscope (Cited in P01, P02, P03)", url: "macroscope.com/content/best-cloud-ai-coding-agents-2026", action: "Send updated spec (7 harnesses incl. Gemini agy, Mobile v2, SOC 2 Type I)." },
+  { surface: "Reddit Active Threads (5/30 Live Google Hits)", url: "r/ClaudeAI · r/AI_Agents · r/conductorbuild · r/cursor", action: "Answer cloud-VM, Conductor migration & multi-agent questions directly." },
+  { surface: "Dev.to & Northflank (6/30 Live Google Hits Each)", url: "dev.to · northflank.com · paradev.com · capy.ai", action: "Publish or contribute persistent VM vs. sandbox benchmarks and MCP workflows." },
+  { surface: "GitHub Awesome Lists (11/30 Live Google Hits)", url: "github.com/uhub/awesome-agent · machinae/awesome-claws", action: "Submit clean PRs adding Replicas where background cloud agents are listed." },
 ];
 
 /* =============================================================================
@@ -269,16 +269,16 @@ const OUTREACH_TARGETS = [
 const CHANNEL_STRATEGY = [
   {
     channel: "X (@replicasdev)",
-    role: "Primary momentum & honest builder tone",
-    cadence: "3–4 clips / wk",
-    playbook: "Protect low-ego builder honesty—riding live dev threads (like @connortbot's Nov 25 Gemini 4 Neon + 'bring your Google subs!' T3Code post), candid postmortems, and 30s chores, dog-walk & coffee-run voice-to-PR clips.",
+    role: "Main distribution & release velocity",
+    cadence: "3-4 clips / wk",
+    playbook: "Match Connor and Saai's direct style on X: jump into live dev threads (like @connortbot's Nov 25 Gemini 4 Neon + 'bring your Google subs!' T3Code post), share honest postmortems, and post 30s chores, dog-walk, and coffee-run voice clips.",
     identity: "@replicasdev · @connortbot (CEO) & @SaaiArora (CTO)",
   },
   {
     channel: "LinkedIn",
     role: "B2B pipeline ($200+ Team & Enterprise)",
-    cadence: "2–3 posts / wk",
-    playbook: "Turn verified customer outcomes (Knowunity 50% PRs, Moda 100% adoption, Parrot 270k+ mins, Vela 3x reviews) + SOC 2 into CTO-focused posts.",
+    cadence: "2-3 posts / wk",
+    playbook: "Share verified customer numbers CTOs care about (Knowunity 50% PRs, Moda 100% team adoption, Parrot 270k+ mins, Vela 3x reviews) alongside SOC 2 Type I.",
     identity: "linkedin.com/company/replicas",
   },
   {
@@ -433,9 +433,9 @@ export default function ReplicasPage() {
   };
 
   const day1KickoffNotes = {
-    A: "Hi Alex — let's run Option A as a pro bono trial task. Send over the updated /resources/jules-alternatives copy for Antigravity CLI (agy), docs/migrate/jules draft, and /resources/replicas-vs-boxes-dev + your Macroscope, Cloudroom, and Dev.to outreach list.",
-    B: "Hi Alex — let's run Option B as a pro bono trial task. Send over the 3 hands-free voice/mobile v2 + Gemini 4 Neon clip scripts for @replicasdev, the LinkedIn CTO drafts, and the first Reddit threads to weigh in on.",
-    C: "Hi Alex — let's run Option C as a pro bono trial task. Send over the SF Agent Architecture Night Luma kit (25 vetted engineering leaders, table discussion prompts, and run-of-show).",
+    A: "Hi Alex, let's do Option A as a pro bono trial task. Send over the updated /resources/jules-alternatives copy for Antigravity CLI (agy), docs/migrate/jules draft, and /resources/replicas-vs-boxes-dev plus your Macroscope, Cloudroom, and Dev.to outreach list.",
+    B: "Hi Alex, let's do Option B as a pro bono trial task. Send over the 3 hands-free voice/mobile v2 + Gemini 4 Neon clip scripts for @replicasdev, the LinkedIn CTO drafts, and the first Reddit threads to answer.",
+    C: "Hi Alex, let's do Option C as a pro bono trial task. Send over the SF Agent Architecture Night Luma kit (25 vetted engineering leaders, table discussion prompts, and run-of-show).",
   };
 
   const emailHref = useMemo(() => {
@@ -448,7 +448,7 @@ export default function ReplicasPage() {
 
   const voiceXThreadText = `Most coding agents still chain you to a laptop lid.\n\nWith Replicas mobile v2 + Antigravity CLI (Gemini 4 Neon) in the cloud:\n\n1. Dictate a task hands-free while doing chores, walking the dog, grabbing coffee, or on your commute/transit (dictation knows your repo's symbol names).\n2. Your isolated Linux VM runs tests, hits a browser, and opens the PR.\n3. Text your Manager over iMessage or use 1-tap Face ID to merge.\n\n$100 free credit, no card: replicas.dev`;
 
-  const linkedinPostText = `Engineering teams are quietly moving past single-agent demos to parallel cloud coding harnesses.\n\nOn Replicas:\n• Knowunity ships 50% of its pull requests through cloud agents (2x engineering velocity)\n• Moda moved 100% of its engineering team off local IDEs (500k+ agent minutes in a single month)\n• Parrot ran 23.5k automated cloud-agent jobs in July\n\nNow with Google's Antigravity CLI (Gemini 4 Neon) alongside Claude Code, Codex, and Cursor—plus SOC 2 Type I and self-hosted enterprise options—teams keep their existing models and subscriptions without laptop lock-in.\n\nIf you run an engineering org evaluating cloud agents: replicas.dev`;
+  const linkedinPostText = `Teams are moving off local IDE lock-in to parallel cloud coding harnesses.\n\nOn Replicas:\n• Knowunity ships 50% of its pull requests through cloud agents (2x engineering velocity)\n• Moda moved 100% of its engineering team off local IDEs (500k+ agent minutes in a single month)\n• Parrot ran 23.5k automated cloud-agent jobs in July\n\nWith Google's Antigravity CLI (Gemini 4 Neon) alongside Claude Code, Codex, and Cursor, plus SOC 2 Type I and self-hosted enterprise options, teams keep their existing models and subscriptions.\n\nIf you run an engineering org looking at cloud agents: replicas.dev`;
 
   const geminiJulesText = `# Run Gemini (Antigravity CLI) in cloud VMs before Jules sunsets (Dec 31)\n\nreplicas login\nreplicas gemini-auth\n\n# Start a workspace with Gemini from CLI, Slack, Linear, or Mobile\nreplicas create fix-tests -e backend -a gemini -m "Fix the failing tests"\n# Supports Gemini 3.8 Flash + Gemini 4 Neon/Carbon/Argon/Hydrogen & auto-fallback`;
 
@@ -474,7 +474,7 @@ export default function ReplicasPage() {
     );
   };
 
-  const renderNotionStatus = (val) => {
+  const renderEngineStatus = (val) => {
     if (!val || val.toLowerCase().includes("not present")) {
       return <span className="text-neutral-600 italic text-xs">Not present</span>;
     }
@@ -575,7 +575,7 @@ export default function ReplicasPage() {
               className="text-sm sm:text-base md:text-[17.5px] lg:text-[18.5px] text-neutral-400 font-sans leading-relaxed max-w-lg sm:max-w-xl md:max-w-2xl mx-auto font-normal text-balance"
             >
               <strong className="font-semibold italic text-white">Hi Connor and Saai, I&rsquo;m Alex.</strong>{" "}
-              Replicas is absent from 21 of 30 buyer prompts, and Google&rsquo;s Dec 31 Jules shutdown is a free window. Here is how I&rsquo;d capture both as Founding Growth.
+              Replicas is absent from 21 of 30 buyer prompts, and Google&rsquo;s Dec 31 Jules shutdown is a free window. Here is the Founding Growth plan to win both.
             </motion.p>
           </motion.div>
 
@@ -607,10 +607,10 @@ export default function ReplicasPage() {
                 <span>01 · WHAT I&rsquo;D OWN</span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-950 leading-tight m-0">
-                Five Founding Growth Bets
+                Five Growth Priorities
               </h2>
               <p className="text-sm sm:text-base text-neutral-600 max-w-2xl mt-2 leading-relaxed m-0">
-                The 30-second view. Click any row only if you want week-1 deliverables and ownership specs.
+                The short version. Click any row for week-1 deliverables.
               </p>
             </div>
 
@@ -715,7 +715,7 @@ export default function ReplicasPage() {
                     <span>What I Won&rsquo;t Touch</span>
                   </div>
                   <p className="text-neutral-700 leading-relaxed m-0">
-                    No agency fluff over Connor &amp; Saai&apos;s builder tone, no credit-card wall over the $100 free trial, and no invented metrics. Internal funnel metrics wait for Day-1 analytics access.
+                    Won&apos;t add corporate spin over Connor &amp; Saai&apos;s writing, won&apos;t gate the $100 free trial behind a credit card, and won&apos;t invent metrics. Internal funnel numbers wait for analytics access.
                   </p>
                 </div>
               </div>
@@ -739,7 +739,7 @@ export default function ReplicasPage() {
                 Missing in 70% of Buyer Searches
               </h2>
               <p className="text-neutral-400 text-sm sm:text-base max-w-2xl mt-2 leading-relaxed m-0">
-                Tested across <strong className="text-white">30 brand-neutral prompts</strong> live on Google Grounded Search (240 unique URLs, Nov 26) alongside your 10-prompt 5-engine Notion baseline.
+                Tested across <strong className="text-white">30 brand-neutral prompts</strong> live on Google Grounded Search (240 unique URLs, Nov 26), plus a manual 10-prompt check across Claude, ChatGPT, Grok, Perplexity, and Google.
               </p>
             </div>
 
@@ -756,7 +756,7 @@ export default function ReplicasPage() {
               </div>
 
               <div className="bg-[#141414] border border-neutral-800 rounded-lg p-5">
-                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">Claude &amp; ChatGPT (Notion)</div>
+                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">Claude &amp; ChatGPT (10-Prompt Check)</div>
                 <div className="text-3xl font-bold text-rose-400 font-mono mt-2">
                   0 <span className="text-sm font-normal text-neutral-500">/ 18 slots</span>
                 </div>
@@ -830,9 +830,9 @@ export default function ReplicasPage() {
 
                     <div className="flex items-center gap-1.5">
                       {[
-                        { key: "all", label: "P1–P30" },
-                        { key: "1", label: "Batch 1 (P1–15)" },
-                        { key: "2", label: "Batch 2 (P16–30)" },
+                        { key: "all", label: "P1-P30" },
+                        { key: "1", label: "Batch 1 (P1-15)" },
+                        { key: "2", label: "Batch 2 (P16-30)" },
                       ].map((tab) => (
                         <button
                           key={tab.key}
@@ -905,12 +905,12 @@ export default function ReplicasPage() {
                 </div>
               </DisclosurePanel>
 
-              {/* Drawer B: 10-Prompt Notion Baseline & Competitors */}
+              {/* Drawer B: 10-Prompt 5-Engine Manual Audit & Competitors */}
               <DisclosurePanel
                 theme="dark"
-                title="Inspect 10-prompt 5-engine Notion baseline & frequent competitors"
-                badge="Claude · ChatGPT · Grok · Perplexity · Google"
-                subtitle="45 commercial slots analyzed from your Notion export (Cursor, Devin, OpenHands, Boxes.dev & Northflank)."
+                title="Inspect 10-prompt 5-engine AI audit (Claude, ChatGPT, Grok, Perplexity, Google)"
+                badge="Manual 5-Engine Check"
+                subtitle="45 commercial slots checked across 5 engines (Cursor, Devin, OpenHands, Boxes.dev, Northflank)."
               >
                 <div className="space-y-5 text-xs">
                   <div className="px-3 py-2 rounded bg-neutral-900 border border-neutral-800 font-mono text-[11px] text-neutral-400">
@@ -919,7 +919,7 @@ export default function ReplicasPage() {
 
                   <div>
                     <div className="font-mono text-[11px] text-neutral-400 uppercase font-bold mb-2">
-                      Appearances Across 45 Commercial Slots (Notion P01–P09)
+                      Appearances Across 45 Commercial Slots (Manual P01-P09)
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono">
                       {COMPETITOR_FREQUENCY.map((c) => (
@@ -951,18 +951,18 @@ export default function ReplicasPage() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-neutral-800/70">
-                        {NOTION_BASELINE_DATA.map((r) => (
+                        {MANUAL_AUDIT_DATA.map((r) => (
                           <tr key={r.id} className="align-top hover:bg-neutral-900/50">
                             <td className="py-2.5 px-3 font-mono text-neutral-500">{r.id}</td>
                             <td className="py-2.5 px-3 text-neutral-200">
                               <div>&ldquo;{r.prompt}&rdquo;</div>
                               <div className="text-[10.5px] font-mono text-neutral-500 mt-0.5">{r.peers}</div>
                             </td>
-                            <td className="py-2.5 px-2">{renderNotionStatus(r.google)}</td>
-                            <td className="py-2.5 px-2">{renderNotionStatus(r.claude)}</td>
-                            <td className="py-2.5 px-2">{renderNotionStatus(r.grok)}</td>
-                            <td className="py-2.5 px-2">{renderNotionStatus(r.perplexity)}</td>
-                            <td className="py-2.5 px-2">{renderNotionStatus(r.chatgpt)}</td>
+                            <td className="py-2.5 px-2">{renderEngineStatus(r.google)}</td>
+                            <td className="py-2.5 px-2">{renderEngineStatus(r.claude)}</td>
+                            <td className="py-2.5 px-2">{renderEngineStatus(r.grok)}</td>
+                            <td className="py-2.5 px-2">{renderEngineStatus(r.perplexity)}</td>
+                            <td className="py-2.5 px-2">{renderEngineStatus(r.chatgpt)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1029,10 +1029,10 @@ export default function ReplicasPage() {
                 03 · POSITIONING, GEMINI &amp; CHANNELS
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 m-0">
-                Voice-First Mobile + Cloud Gemini + High-Signal Channels
+                Voice Positioning, Gemini &amp; Channels
               </h2>
               <p className="text-neutral-600 text-sm sm:text-base max-w-2xl mt-2 leading-relaxed m-0">
-                Two product wedges ready to headline now, paired with channel discipline across X, LinkedIn, and Reddit.
+                Two product angles to lead with right now, plus playbooks for X, LinkedIn, and Reddit.
               </p>
             </div>
 
@@ -1049,14 +1049,14 @@ export default function ReplicasPage() {
                   Ship While Doing Chores, Walking the Dog, or on Commute / Transit
                 </h3>
                 <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
-                  Symbol-accurate hands-free voice dictation (20 min, knows repo identifiers like <code className="text-neutral-900">useBillingPeriod</code>), iMessage/RCS Manager texting (Nov 18), and 1-tap Face ID PR merges (Nov 12) already ship—frame social demos safely around doing chores, walking the dog, or grabbing coffee.
+                  Symbol-accurate hands-free voice dictation (20 min, knows repo identifiers like <code className="text-neutral-900">useBillingPeriod</code>), iMessage/RCS Manager texting (Nov 18), and 1-tap Face ID PR merges (Nov 12) already ship. Frame video demos safely around doing chores, walking the dog, or grabbing coffee while keeping commute and transit in the copy.
                 </p>
               </div>
 
               <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] font-bold uppercase text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                    Nov 24–25 Launch · Dec 31 Hook
+                    Nov 24-25 Launch · Dec 31 Hook
                   </span>
                   <Sparkles className="w-4 h-4 text-emerald-700" />
                 </div>
@@ -1064,7 +1064,7 @@ export default function ReplicasPage() {
                   Antigravity CLI (agy) in Cloud VMs + Jules Capture
                 </h3>
                 <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
-                  <code className="text-neutral-900">replicas gemini-auth</code> runs Google&apos;s <code className="text-neutral-900">agy</code> (<code className="text-neutral-900">Gemini 3.8 Flash</code> &amp; <code className="text-neutral-900">Gemini 4 Neon/Carbon/Argon/Hydrogen</code>) on your existing Google subs—as{" "}
+                  <code className="text-neutral-900">replicas gemini-auth</code> runs Google&apos;s <code className="text-neutral-900">agy</code> (<code className="text-neutral-900">Gemini 3.8 Flash</code> &amp; <code className="text-neutral-900">Gemini 4 Neon/Carbon/Argon/Hydrogen</code>) on your existing Google subs, as{" "}
                   <a
                     href="https://x.com/connortbot/status/2125462881215070292"
                     target="_blank"
@@ -1175,10 +1175,10 @@ export default function ReplicasPage() {
                 04 · EXPERIMENTS, SF MEETS &amp; LOCATION FIT
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white m-0">
-                Kill-Rule Experiments, SF Dinners &amp; Location Fit
+                Experiments, SF Dinners &amp; Location Fit
               </h2>
               <p className="text-neutral-400 text-sm sm:text-base max-w-2xl mt-2 leading-relaxed m-0">
-                Disciplined weekly tests, curated Bay Area community meets, and a clear path from remote start to full-time SF relocation.
+                Weekly tests with cutoff rules, Bay Area community meets, and remote-first logistics before relocating.
               </p>
             </div>
 
@@ -1188,7 +1188,7 @@ export default function ReplicasPage() {
                 <div className="font-mono text-[#3eeba3] uppercase font-bold text-[11px]">Experiments &amp; SF Events</div>
                 <h3 className="text-base font-bold text-white m-0">Kill Rules + 25-Dev Dinners</h3>
                 <p className="text-neutral-300 leading-relaxed m-0">
-                  Every bet carries an explicit stopping rule. Pair online sprints with monthly curated 25-engineer SF dinners (building on June&apos;s 220-dev hackathon).
+                  Every test has a cutoff rule before launch. Run weekly online experiments alongside monthly 25-engineer SF dinners (building on June&apos;s 220-dev hackathon).
                 </p>
               </div>
 
@@ -1196,7 +1196,7 @@ export default function ReplicasPage() {
                 <div className="font-mono text-[#3eeba3] uppercase font-bold text-[11px]">Remote First · SF Visits + Relocation Ready</div>
                 <h3 className="text-base font-bold text-white m-0">Location &amp; Visa Ask</h3>
                 <p className="text-neutral-300 leading-relaxed m-0">
-                  Asking to start remote first while visa logistics settle, I can fly into San Francisco for community meets as of now, and I&apos;m ready and happy to relocate full-time in the future with visa sponsorship.
+                  Asking to start remote first while visa logistics settle. I can fly into San Francisco for community meets as of now, and I&apos;m ready and happy to relocate full-time in the future with visa sponsorship.
                 </p>
               </div>
             </div>
@@ -1262,7 +1262,7 @@ export default function ReplicasPage() {
                       />
                     </div>
                     <p className="text-neutral-300 m-0 leading-relaxed">
-                      &ldquo;SF Agent Architecture Night: Production Sandboxes &amp; Failure Modes&rdquo; — capped at 25 vetted engineers &amp; CTOs.
+                      &ldquo;SF Agent Architecture Night: Production Sandboxes &amp; Failure Modes&rdquo; (capped at 25 vetted engineers &amp; CTOs).
                     </p>
                   </div>
                 </div>
@@ -1287,7 +1287,7 @@ export default function ReplicasPage() {
                 Give Me a Pro Bono Trial Task
               </h2>
               <p className="text-emerald-100/85 text-sm sm:text-base max-w-2xl mt-2 leading-relaxed m-0">
-                Before any formal loop or commitment, pick one of these three pro bono trial tasks—or reply with your own. I&apos;ll ship the finished draft PRs, scripts, or event kit free so you can judge execution firsthand.
+                Before any formal interview loop, pick one of these three pro bono trial tasks, or reply with your own. I&apos;ll send the finished draft PRs, scripts, or event kit free.
               </p>
             </div>
 
@@ -1400,7 +1400,7 @@ export default function ReplicasPage() {
               </div>
               <div className="mt-4 pt-3 border-t border-emerald-800/60 text-xs text-emerald-200/85 italic leading-relaxed">
                 <span className="not-italic font-mono text-[#3eeba3] font-bold uppercase text-[10px] mr-2">P.S. on Shipping Speed:</span>
-                Every time I thought this page was ready to ship, you dropped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity & Gemini (Nov 25) and turned my drafts into yesterday&rsquo;s news. Trying to keep distribution ahead of a moving target like that is the exact fast-moving startup chaos I want to join.
+                Every time I thought this page was done, you dropped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity &amp; Gemini (Nov 24) and dated half my drafts. Trying to market for a team that ships this fast is the exact kind of startup I want to join.
               </div>
             </DisclosurePanel>
           </div>

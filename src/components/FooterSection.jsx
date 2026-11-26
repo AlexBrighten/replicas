@@ -164,7 +164,7 @@ export default function FooterSection({ onOpenCommandPalette }) {
             <span className="w-2 h-2 rounded-full bg-[#3eeba3]" />
             <span>Last Checked: <strong className="text-white">November 26, 2026</strong></span>
             <span className="text-neutral-600">·</span>
-            <span>30 live Google prompts (240 unique URLs) + 10-prompt Notion baseline</span>
+            <span>30 live Google prompts (240 unique URLs) + 10-prompt 5-engine manual audit</span>
           </div>
           <div className="text-neutral-500 text-[11px]">
             Synced to live docs: /llm-info, Gemini (agy) Nov 24, Mobile v2 Nov 12, Texting Nov 18, Jules Dec 31 sunset
