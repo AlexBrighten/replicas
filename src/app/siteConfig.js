@@ -13,7 +13,7 @@ export const siteConfig = {
       : process.env.VERCEL_URL
         ? `https://${process.env.VERCEL_URL}`
         : "https://alexjobbrighten.vercel.app"),
-  ogImage: "/avatar.jpg",
+  ogImage: "/og-image.png",
   author: {
     name: "Alex Job A",
     email: "alexjoba.dev@gmail.com",

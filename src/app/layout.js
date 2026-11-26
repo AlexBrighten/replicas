@@ -62,14 +62,30 @@ export const metadata = {
     title: "Founding Growth for Replicas | Alex Job A.",
     description:
       "An unprompted Founding Growth teardown for Replicas: Gemini (Antigravity CLI) & Jules capture, GEO vs. Cursor, Devin, OpenHands & Boxes.dev/Northflank, X/LinkedIn/Reddit distribution, and voice-first mobile positioning.",
-    url: "/replicas",
+    url: "/",
     type: "website",
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Founding Growth for Replicas | Alex Job A.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Founding Growth for Replicas | Alex Job A.",
     description:
       "Unprompted Founding Growth plan for Replicas: GEO vs. Cursor, Devin & Boxes.dev/Northflank, Gemini launch capture, X/LinkedIn/Reddit playbooks, and voice-first positioning.",
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Founding Growth for Replicas | Alex Job A.",
+      },
+    ],
   },
   robots: {
     index: false,
