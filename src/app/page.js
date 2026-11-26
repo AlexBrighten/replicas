@@ -53,16 +53,54 @@ const HERO_TILE_POOL = [
   { name: "AGENT-99", task: "BUILDING VM", delay: 1 },
 ];
 
-// Outer border and corner indices of the 12x7 grid so center hero copy stays unobstructed
-const SAFE_PERIMETER_SLOTS = [
-  0, 1, 2, 4, 7, 9, 10, 11,
-  12, 13, 22, 23,
-  24, 25, 34, 35,
-  36, 37, 46, 47,
-  48, 49, 58, 59,
-  60, 61, 70, 71,
-  72, 73, 74, 81, 82, 83,
-];
+// Breakpoint-aligned outer perimeter slots so active tiles never overlap centered hero copy or bottom chevron
+const PERIMETER_BY_BREAKPOINT = {
+  // 4 cols x 7 rows (0..27): top row + outer bottom corners
+  mobile: {
+    count: 5,
+    slots: [0, 1, 2, 3, 24, 25, 26, 27],
+  },
+  // 8 cols x 7 rows (0..55): outer border ring leaving center 6x5 clear
+  tablet: {
+    count: 10,
+    slots: [
+      0, 1, 2, 5, 6, 7,
+      8, 15, 16, 23, 24, 31, 32, 39, 40, 47,
+      48, 49, 54, 55,
+    ],
+  },
+  // 12 cols x 7 rows (0..83) on 1024-1279px: outermost 1-col border + corners
+  laptop: {
+    count: 12,
+    slots: [
+      0, 1, 2, 9, 10, 11,
+      12, 23, 24, 35, 36, 47, 48, 59, 60, 71,
+      72, 73, 74, 81, 82, 83,
+    ],
+  },
+  // 12 cols x 7 rows (0..83) on >=1280px: 2-col side margins + top/bottom corners
+  desktop: {
+    count: 18,
+    slots: [
+      0, 1, 2, 4, 7, 9, 10, 11,
+      12, 13, 22, 23,
+      24, 25, 34, 35,
+      36, 37, 46, 47,
+      48, 49, 58, 59,
+      60, 61, 70, 71,
+      72, 73, 74, 81, 82, 83,
+    ],
+  },
+};
+
+function getHeroGridConfig() {
+  if (typeof window === "undefined") return PERIMETER_BY_BREAKPOINT.desktop;
+  const w = window.innerWidth;
+  if (w < 640) return PERIMETER_BY_BREAKPOINT.mobile;
+  if (w < 1024) return PERIMETER_BY_BREAKPOINT.tablet;
+  if (w < 1280) return PERIMETER_BY_BREAKPOINT.laptop;
+  return PERIMETER_BY_BREAKPOINT.desktop;
+}
 
 const DEFAULT_ACTIVE_AGENT_TILES = {
   0: HERO_TILE_POOL[0],
@@ -306,18 +344,25 @@ export default function ReplicasPage() {
   const [selectedDay1Option, setSelectedDay1Option] = useState("A");
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
 
-  // Randomize on mount and gently rotate perimeter agent tiles without disturbing center hero copy
+  // Randomize and rotate perimeter tiles matched to the active responsive grid
   useEffect(() => {
     const shufflePerimeter = () => {
-      const slots = [...SAFE_PERIMETER_SLOTS];
+      const cfg = getHeroGridConfig();
+      const slots = [...cfg.slots];
       for (let i = slots.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [slots[i], slots[j]] = [slots[j], slots[i]];
       }
+      const pool = [...HERO_TILE_POOL];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
       const nextTiles = {};
-      HERO_TILE_POOL.forEach((tile, idx) => {
-        nextTiles[slots[idx]] = tile;
-      });
+      const limit = Math.min(cfg.count, slots.length, pool.length);
+      for (let idx = 0; idx < limit; idx++) {
+        nextTiles[slots[idx]] = pool[idx];
+      }
       return nextTiles;
     };
 
@@ -325,20 +370,33 @@ export default function ReplicasPage() {
       setHeroTiles(shufflePerimeter());
     });
 
+    const handleResize = () => {
+      setHeroTiles(shufflePerimeter());
+    };
+    window.addEventListener("resize", handleResize);
+
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
     if (reducedMotion) {
-      return () => cancelAnimationFrame(rafId);
+      return () => {
+        cancelAnimationFrame(rafId);
+        window.removeEventListener("resize", handleResize);
+      };
     }
 
     const intervalId = setInterval(() => {
       setHeroTiles((prev) => {
-        const next = { ...prev };
+        const cfg = getHeroGridConfig();
+        const allowedSet = new Set(cfg.slots);
+        const next = {};
+        for (const [k, v] of Object.entries(prev)) {
+          const slot = Number(k);
+          if (allowedSet.has(slot)) next[slot] = v;
+        }
         const occupied = Object.keys(next).map(Number);
-        const free = SAFE_PERIMETER_SLOTS.filter((slot) => !(slot in next));
-        if (occupied.length === 0 || free.length === 0) return prev;
+        const free = cfg.slots.filter((slot) => !(slot in next));
+        if (occupied.length === 0 || free.length === 0) return shufflePerimeter();
 
-        // Move 4 active squares into 4 unoccupied safe perimeter slots
-        const moves = Math.min(4, occupied.length, free.length);
+        const moves = Math.min(cfg.count <= 6 ? 2 : 4, occupied.length, free.length);
         for (let m = 0; m < moves; m++) {
           const fromIdx = Math.floor(Math.random() * occupied.length);
           const toIdx = Math.floor(Math.random() * free.length);
@@ -353,6 +411,7 @@ export default function ReplicasPage() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", handleResize);
       clearInterval(intervalId);
     };
   }, []);
@@ -436,19 +495,24 @@ export default function ReplicasPage() {
         {/* ============================================================ */}
         <section
           id="hero"
-          className="relative flex-1 min-h-[calc(100vh-56px)] flex flex-col justify-between items-center text-center px-4 sm:px-6 py-12 sm:py-20 bg-[#0d0d0d] overflow-hidden"
+          className="relative flex-1 min-h-[calc(100svh-56px)] flex flex-col justify-between items-center text-center px-5 sm:px-8 py-20 sm:py-24 lg:py-16 bg-[#0d0d0d] overflow-hidden"
         >
-          {/* Replicas Agent Grid Matrix */}
+          {/* Replicas Agent Grid Matrix (4x7 mobile, 8x7 tablet, 12x7 desktop filling full height) */}
           <div
-            className="absolute inset-0 grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-12 auto-rows-[64px] sm:auto-rows-[76px] select-none pointer-events-none opacity-95"
+            className="absolute inset-0 grid grid-cols-4 sm:grid-cols-8 lg:grid-cols-12 grid-rows-7 h-full select-none pointer-events-none opacity-95"
             aria-hidden="true"
           >
             {Array.from({ length: TOTAL_TILES }).map((_, i) => {
               const tile = heroTiles[i];
               const delayClass = tile ? `agent-glow-tile-${tile.delay}` : "";
+              const visibilityClass =
+                i < 28 ? "" : i < 56 ? "hidden sm:block" : "hidden lg:block";
 
               return (
-                <div key={i} className="relative border border-white/[0.065] bg-transparent">
+                <div
+                  key={i}
+                  className={`relative border border-white/[0.065] bg-transparent ${visibilityClass}`}
+                >
                   <AnimatePresence>
                     {tile && (
                       <motion.div
@@ -460,9 +524,9 @@ export default function ReplicasPage() {
                         className="absolute inset-0"
                       >
                         <div
-                          className={`w-full h-full p-1.5 sm:p-2 flex flex-col justify-between border border-[#3eeba3]/75 bg-[#3eeba3]/[0.12] shadow-[0_0_12px_rgba(62,235,163,0.18)] ${delayClass}`}
+                          className={`w-full h-full p-1.5 sm:p-2 flex flex-col justify-between overflow-hidden border border-[#3eeba3]/75 bg-[#3eeba3]/[0.12] shadow-[0_0_12px_rgba(62,235,163,0.18)] ${delayClass}`}
                         >
-                          <span className="font-mono text-[8px] sm:text-[9.5px] font-bold text-[#3eeba3] drop-shadow-[0_0_8px_rgba(62,235,163,0.45)] tracking-tight">
+                          <span className="font-mono text-[8px] sm:text-[9.5px] font-bold text-[#3eeba3] drop-shadow-[0_0_8px_rgba(62,235,163,0.45)] tracking-tight truncate">
                             {tile.name}
                           </span>
                           <span className="font-mono text-[7px] sm:text-[8px] text-[#3eeba3] uppercase tracking-wider truncate font-semibold">
@@ -479,24 +543,24 @@ export default function ReplicasPage() {
 
           {/* Ambient Radial Vignette */}
           <div
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,13,13,0.93)_0%,rgba(13,13,13,0.74)_45%,rgba(13,13,13,0.45)_100%)] pointer-events-none"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,13,13,0.95)_0%,rgba(13,13,13,0.78)_48%,rgba(13,13,13,0.45)_100%)] pointer-events-none"
             aria-hidden="true"
           />
 
-          <div className="relative z-10 w-full h-4 sm:h-10" aria-hidden="true" />
+          <div className="relative z-10 w-full h-2 sm:h-6" aria-hidden="true" />
 
           {/* Clean Center Content Block */}
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center justify-center space-y-8 sm:space-y-10"
+            className="relative z-10 w-full max-w-3xl xl:max-w-4xl mx-auto px-1 flex flex-col items-center justify-center space-y-6 sm:space-y-8 lg:space-y-10"
           >
             <motion.h1
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[80px] font-normal tracking-tight text-white leading-[1.08] text-balance"
+              className="font-serif text-[34px] sm:text-5xl md:text-6xl lg:text-[66px] xl:text-[80px] font-normal tracking-tight text-white leading-[1.08] text-balance"
             >
               An unprompted growth{" "}
               <span className="block">
@@ -508,10 +572,10 @@ export default function ReplicasPage() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.18, ease: "easeOut" }}
-              className="text-base sm:text-lg md:text-[18.5px] text-neutral-400 font-sans leading-relaxed max-w-2xl mx-auto font-normal text-balance"
+              className="text-sm sm:text-base md:text-[17.5px] lg:text-[18.5px] text-neutral-400 font-sans leading-relaxed max-w-lg sm:max-w-xl md:max-w-2xl mx-auto font-normal text-balance"
             >
               <strong className="font-semibold italic text-white">Hi Connor and Saai, I&rsquo;m Alex.</strong>{" "}
-              An unprompted Founding Growth plan for Replicas—though keeping it current through your back-to-back November drops turned into a moving target, which is the exact fast-moving startup I want to join.
+              An unprompted Founding Growth plan for Replicas, though keeping it current through your back-to-back November drops turned into a moving target, which is the exact fast-moving startup I want to join.
             </motion.p>
           </motion.div>
 
@@ -754,11 +818,10 @@ export default function ReplicasPage() {
                           key={tab.key}
                           type="button"
                           onClick={() => setLiveStatusFilter(tab.key)}
-                          className={`px-2.5 py-1 rounded text-[11px] font-mono cursor-pointer transition-colors ${
-                            liveStatusFilter === tab.key
+                          className={`px-2.5 py-1 rounded text-[11px] font-mono cursor-pointer transition-colors ${liveStatusFilter === tab.key
                               ? "bg-[#3eeba3] text-black font-bold"
                               : "bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800"
-                          }`}
+                            }`}
                         >
                           {tab.label}
                         </button>
@@ -775,11 +838,10 @@ export default function ReplicasPage() {
                           key={tab.key}
                           type="button"
                           onClick={() => setLiveBatchFilter(tab.key)}
-                          className={`px-2.5 py-1 rounded text-[11px] font-mono cursor-pointer transition-colors ${
-                            liveBatchFilter === tab.key
+                          className={`px-2.5 py-1 rounded text-[11px] font-mono cursor-pointer transition-colors ${liveBatchFilter === tab.key
                               ? "bg-white text-black font-bold"
                               : "bg-neutral-900 text-neutral-400 border border-neutral-800 hover:bg-neutral-800"
-                          }`}
+                            }`}
                         >
                           {tab.label}
                         </button>
@@ -863,11 +925,10 @@ export default function ReplicasPage() {
                       {COMPETITOR_FREQUENCY.map((c) => (
                         <div
                           key={c.name}
-                          className={`px-3 py-2 rounded border flex items-center justify-between ${
-                            c.isReplicas
+                          className={`px-3 py-2 rounded border flex items-center justify-between ${c.isReplicas
                               ? "bg-[#3eeba3]/10 border-[#3eeba3]/60 text-[#3eeba3]"
                               : "bg-neutral-900 border-neutral-800 text-neutral-200"
-                          }`}
+                            }`}
                         >
                           <span className="font-semibold truncate">{c.name}</span>
                           <span className="text-[11px] shrink-0">{c.slots}/45</span>
@@ -1246,18 +1307,16 @@ export default function ReplicasPage() {
                   key={opt.id}
                   type="button"
                   onClick={() => setSelectedDay1Option(opt.id)}
-                  className={`text-left cursor-pointer rounded-lg p-5 border transition-all ${
-                    selectedDay1Option === opt.id
+                  className={`text-left cursor-pointer rounded-lg p-5 border transition-all ${selectedDay1Option === opt.id
                       ? "bg-emerald-900/80 border-[#3eeba3] shadow-[0_0_20px_rgba(62,235,163,0.28)] ring-1 ring-[#3eeba3]"
                       : "bg-[#063e1e]/60 border-emerald-700/60 hover:border-emerald-500 hover:bg-[#063e1e]"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-mono text-xs text-[#3eeba3] font-bold uppercase">{opt.tag}</span>
                     <div
-                      className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                        selectedDay1Option === opt.id ? "border-[#3eeba3] bg-[#3eeba3]" : "border-emerald-600"
-                      }`}
+                      className={`w-4 h-4 rounded-full border flex items-center justify-center ${selectedDay1Option === opt.id ? "border-[#3eeba3] bg-[#3eeba3]" : "border-emerald-600"
+                        }`}
                     >
                       {selectedDay1Option === opt.id && <div className="w-1.5 h-1.5 rounded-full bg-black" />}
                     </div>

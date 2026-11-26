@@ -74,18 +74,18 @@ export default function ReplicasNav() {
       transition={{ duration: 0.35, ease: "easeOut" }}
       className="sticky top-0 z-50 w-full bg-[#0d0d0d]/95 backdrop-blur-md border-b border-[#222222] font-sans"
     >
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: Alex Job A X Replicas Logo */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 min-w-0">
           <Link
             href="/"
-            className="text-white hover:text-[#3eeba3] font-bold text-sm sm:text-[15px] tracking-tight transition-colors no-underline whitespace-nowrap"
+            className="text-white hover:text-[#3eeba3] font-bold text-xs sm:text-[15px] tracking-tight transition-colors no-underline whitespace-nowrap"
             title="Alex Job A - Portfolio"
           >
             Alex Job A
           </Link>
 
-          <span className="text-neutral-500 font-mono text-xs select-none">
+          <span className="text-neutral-500 font-mono text-[10px] sm:text-xs select-none">
             X
           </span>
 
@@ -93,23 +93,23 @@ export default function ReplicasNav() {
             href="https://replicas.dev"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 group no-underline whitespace-nowrap"
+            className="flex items-center gap-1.5 sm:gap-2 group no-underline whitespace-nowrap"
             title="Replicas Official Website"
           >
             <ReplicasLogo className="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0 transition-transform group-hover:scale-105" />
-            <span className="text-white group-hover:text-[#3eeba3] font-bold text-sm sm:text-[15px] tracking-tight transition-colors">
+            <span className="text-white group-hover:text-[#3eeba3] font-bold text-xs sm:text-[15px] tracking-tight transition-colors">
               Replicas
             </span>
           </a>
 
           {/* Vertical divider after brand */}
-          <div className="hidden xl:block h-4 w-[1px] bg-[#262626] ml-2" />
+          <div className="hidden lg:block h-4 w-[1px] bg-[#262626] ml-1 xl:ml-2" />
         </div>
 
         {/* Center: Desktop Navigation Links with subtle vertical hairlines */}
         <nav
           aria-label="Main Navigation"
-          className="hidden xl:flex items-center gap-0.5 text-xs text-neutral-300"
+          className="hidden lg:flex items-center gap-0.5 text-xs text-neutral-300"
         >
           {NAV_ITEMS.map((item, index) => {
             const Icon = item.icon;
@@ -119,9 +119,9 @@ export default function ReplicasNav() {
                   href={item.href}
                   whileHover={{ y: -1 }}
                   transition={{ duration: 0.15 }}
-                  className="group flex items-center gap-1.5 px-3 py-1.5 text-neutral-300 hover:text-white transition-colors no-underline whitespace-nowrap text-[12.5px]"
+                  className="group flex items-center gap-1.5 px-2 xl:px-3 py-1.5 text-neutral-300 hover:text-white transition-colors no-underline whitespace-nowrap text-[12px] xl:text-[12.5px]"
                 >
-                  <Icon className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#3eeba3] transition-colors shrink-0" />
+                  <Icon className="hidden xl:block w-3.5 h-3.5 text-neutral-400 group-hover:text-[#3eeba3] transition-colors shrink-0" />
                   <span>{item.label}</span>
                 </motion.a>
 
@@ -135,8 +135,8 @@ export default function ReplicasNav() {
         </nav>
 
         {/* Right: Action Buttons */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          {/* FOUNDING GROWTH -> Portfolio */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* PORTFOLIO */}
           <motion.a
             href="https://alexjobbrighten.vercel.app"
             target="_blank"
@@ -156,7 +156,7 @@ export default function ReplicasNav() {
             whileHover={{ scale: 1.03, backgroundColor: "#34d399" }}
             whileTap={{ scale: 0.96 }}
             transition={{ duration: 0.15 }}
-            className="inline-flex items-center justify-center gap-1.5 bg-[#3eeba3] text-[#0d0d0d] text-xs font-mono tracking-wider font-bold px-3.5 py-1.5 uppercase whitespace-nowrap no-underline shadow-xs cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 sm:gap-1.5 bg-[#3eeba3] text-[#0d0d0d] text-[11px] sm:text-xs font-mono tracking-wider font-bold px-2.5 sm:px-3.5 py-1.5 uppercase whitespace-nowrap no-underline shadow-xs cursor-pointer"
             title="Email Alex Job A."
           >
             <Mail className="w-3.5 h-3.5" />
@@ -169,7 +169,7 @@ export default function ReplicasNav() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             whileTap={{ scale: 0.92 }}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            className="xl:hidden p-1.5 text-neutral-400 hover:text-white border border-[#383838] bg-[#141414] transition-colors cursor-pointer"
+            className="lg:hidden p-1.5 text-neutral-400 hover:text-white border border-[#383838] bg-[#141414] transition-colors cursor-pointer"
           >
             <AnimatePresence mode="wait" initial={false}>
               {mobileMenuOpen ? (
@@ -208,7 +208,7 @@ export default function ReplicasNav() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="xl:hidden overflow-hidden border-t border-[#222222] bg-[#0d0d0d] px-4 py-4 space-y-3 font-sans"
+            className="lg:hidden overflow-hidden border-t border-[#222222] bg-[#0d0d0d] px-4 py-4 space-y-3 font-sans"
           >
             <div className="grid grid-cols-2 gap-2">
               {NAV_ITEMS.map((item) => {
@@ -236,7 +236,7 @@ export default function ReplicasNav() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex-1 inline-flex items-center justify-center border border-[#383838] hover:border-neutral-400 bg-transparent text-[#ededed] text-xs font-mono tracking-wider font-semibold py-2 uppercase transition-colors no-underline text-center"
               >
-                FOUNDING GROWTH
+                PORTFOLIO
               </a>
               <a
                 href="mailto:alexjoba.dev@gmail.com?subject=Replicas%20Founding%20Growth%20-%20Alex%20Job%20A"
