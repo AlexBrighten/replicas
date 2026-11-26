@@ -1170,10 +1170,10 @@ export default function ReplicasPage() {
               </div>
 
               <div className="bg-[#141414] border border-neutral-800 rounded-lg p-6 space-y-2">
-                <div className="font-mono text-[#3eeba3] uppercase font-bold text-[11px]">Remote First · SF Visits + Relocation Ready</div>
+                <div className="font-mono text-[#3eeba3] uppercase font-bold text-[11px]">Remote First · Full SF Hours · Relocation Ready</div>
                 <h3 className="text-base font-bold text-white m-0">Location &amp; Visa Ask</h3>
                 <p className="text-neutral-300 leading-relaxed m-0">
-                  Asking to start remote first while visa logistics settle. I can fly into San Francisco for community meets as of now, and I&apos;m ready and happy to relocate full-time in the future with visa sponsorship.
+                  Asking to start remote first with full SF hours overlap while visa logistics settle. I can fly into San Francisco for community meets as of now, and I&apos;m ready and happy to relocate full-time in the future with visa sponsorship.
                 </p>
               </div>
             </div>

@@ -93,7 +93,7 @@ export default function FooterSection({ onOpenCommandPalette }) {
               </p>
               <div className="flex items-center gap-2 mt-4 font-mono text-xs text-neutral-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Remote first, SF visits now, ready to relocate w/ visa sponsor</span>
+                <span>Remote first on full SF hours, SF visits now, ready to relocate w/ visa sponsor</span>
               </div>
             </div>
 
