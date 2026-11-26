@@ -42,6 +42,13 @@ export const SHEETS_DATA = [
   },
   {
     code: "SHT-05",
+    title: "Proof & Shipped Work",
+    desc: "Hope, Portman, JobPulse & Community Ops",
+    keywords: ["proof", "projects", "shipped", "hope", "fastmcp", "ollama", "portman", "vscode", "jobpulse", "chrome", "mv3", "hackhive", "livewires", "hackfinity", "srmist", "symposium", "community", "background"],
+    action: { type: "scroll", target: "#proof" },
+  },
+  {
+    code: "SHT-06",
     title: "Pro Bono Trial Task",
     desc: "Option A/B/C & Trial Email",
     keywords: ["offer", "pro bono", "trial", "task", "founding growth", "kickoff", "email"],

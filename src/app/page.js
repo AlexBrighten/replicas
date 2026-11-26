@@ -8,6 +8,7 @@ import DisclosurePanel from "@/components/DisclosurePanel";
 import CopyButton from "@/components/CopyButton";
 import FooterSection from "@/components/FooterSection";
 import CommandPalette from "@/components/CommandPalette";
+import ProofShowcase from "@/components/ProofShowcase";
 import {
   LIVE_30_SUMMARY,
   TOP_CITED_DOMAINS_30,
@@ -1247,6 +1248,8 @@ export default function ReplicasPage() {
             </div>
           </div>
         </section>
+
+        <ProofShowcase />
 
         {/* ============================================================ */}
         {/* 05. PRO BONO TRIAL TASK · FOUNDING GROWTH (Emerald CTA)      */}
