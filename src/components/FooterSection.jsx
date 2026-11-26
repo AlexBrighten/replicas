@@ -18,12 +18,10 @@ const FOOTER_COLUMNS = [
     title: "Replicas Links",
     links: [
       { label: "Replicas.dev", href: "https://replicas.dev", external: true },
-      { label: "Gemini (Antigravity) Docs", href: "https://docs.replicas.dev/features/coding-agents/gemini", external: true },
       { label: "Replicas on X (@replicasdev)", href: "https://x.com/replicasdev", external: true },
       { label: "Connor Loi, CEO (@connortbot)", href: "https://x.com/connortbot", external: true },
       { label: "Saai Arora, CTO (@SaaiArora)", href: "https://x.com/SaaiArora", external: true },
       { label: "Replicas LinkedIn", href: "https://www.linkedin.com/company/replicas/", external: true },
-      { label: "YC Founding Growth Role", href: "https://www.ycombinator.com/companies/replicas/jobs/fmrVgOj-founding-growth", external: true },
     ],
   },
   {
