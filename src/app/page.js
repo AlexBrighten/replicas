@@ -138,7 +138,7 @@ const OWNERSHIP_AREAS = [
     observedProblem:
       "Replicas shipped Google Antigravity CLI (agy) in cloud VMs on Nov 24, but your Nov 7 /resources/jules-alternatives page still says Antigravity is local-only and omits Gemini—and docs.replicas.dev has a Conductor guide with no Jules guide yet.",
     firstBet:
-      "Update /resources/jules-alternatives for cloud agy + Gemini 4 Neon, ship docs/migrate/jules before Dec 31, and pitch external roundups already answering P5 & P7 (plus discuss.ai.google.dev).",
+      "Update /resources/jules-alternatives for cloud agy + Gemini 4 Neon, ship docs/migrate/jules before Dec 31, amplify the Nov 25 T3Code 'bring your Google subs' X thread (@connortbot), and pitch roundups already answering P5 & P7.",
     metric: "Roundup inclusion + Jules-to-Replicas migration signups before Dec 31",
     week1Deliverable: "Updated Jules copy, migrate/jules spec, and pitches to cited roundup authors.",
     accessNeeded: "Docs PR access + sign-off on official Jules migration path.",
@@ -271,7 +271,7 @@ const CHANNEL_STRATEGY = [
     channel: "X (@replicasdev)",
     role: "Primary momentum & honest builder tone",
     cadence: "3–4 clips / wk",
-    playbook: "Protect low-ego builder honesty (candid postmortems, 30s chores, dog-walk & coffee-run voice-to-PR clips with Gemini 4 Neon for commute/transit workflows, and fast dev replies).",
+    playbook: "Protect low-ego builder honesty—riding live dev threads (like @connortbot's Nov 25 Gemini 4 Neon + 'bring your Google subs!' T3Code post), candid postmortems, and 30s chores, dog-walk & coffee-run voice-to-PR clips.",
     identity: "@replicasdev · @connortbot (CEO) & @SaaiArora (CTO)",
   },
   {
@@ -575,7 +575,7 @@ export default function ReplicasPage() {
               className="text-sm sm:text-base md:text-[17.5px] lg:text-[18.5px] text-neutral-400 font-sans leading-relaxed max-w-lg sm:max-w-xl md:max-w-2xl mx-auto font-normal text-balance"
             >
               <strong className="font-semibold italic text-white">Hi Connor and Saai, I&rsquo;m Alex.</strong>{" "}
-              An unprompted Founding Growth plan for Replicas, though keeping it current through your back-to-back November drops turned into a moving target, which is the exact fast-moving startup I want to join.
+              Replicas is absent from 21 of 30 buyer prompts, and Google&rsquo;s Dec 31 Jules shutdown is a free window. Here is how I&rsquo;d capture both as Founding Growth.
             </motion.p>
           </motion.div>
 
@@ -1056,7 +1056,7 @@ export default function ReplicasPage() {
               <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] font-bold uppercase text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                    Nov 24 Launch · Dec 31 Hook
+                    Nov 24–25 Launch · Dec 31 Hook
                   </span>
                   <Sparkles className="w-4 h-4 text-emerald-700" />
                 </div>
@@ -1064,7 +1064,16 @@ export default function ReplicasPage() {
                   Antigravity CLI (agy) in Cloud VMs + Jules Capture
                 </h3>
                 <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
-                  <code className="text-neutral-900">replicas gemini-auth</code> runs Google&apos;s <code className="text-neutral-900">agy</code> (<code className="text-neutral-900">Gemini 3.8 Flash</code> &amp; <code className="text-neutral-900">Gemini 4 Neon/Carbon/Argon/Hydrogen</code>) on existing AI Pro/Ultra plans. Update Nov 7 <code className="text-neutral-900">jules-alternatives</code> &amp; ship <code className="text-neutral-900">migrate/jules</code> before Dec 31.
+                  <code className="text-neutral-900">replicas gemini-auth</code> runs Google&apos;s <code className="text-neutral-900">agy</code> (<code className="text-neutral-900">Gemini 3.8 Flash</code> &amp; <code className="text-neutral-900">Gemini 4 Neon/Carbon/Argon/Hydrogen</code>) on your existing Google subs—as{" "}
+                  <a
+                    href="https://x.com/connortbot/status/2125462881215070292"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-800 underline hover:text-emerald-950"
+                  >
+                    @connortbot noted Nov 25
+                  </a>{" "}
+                  during the T3Code debate. Update Nov 7 <code className="text-neutral-900">jules-alternatives</code> &amp; ship <code className="text-neutral-900">migrate/jules</code> before Dec 31.
                 </p>
               </div>
             </div>
@@ -1373,17 +1382,33 @@ export default function ReplicasPage() {
             <DisclosurePanel
               theme="emerald"
               title="Applicant background & Day-1 access needed"
-              subtitle="Alex Job A · Hope AI Agent · 3,000+ hackathon attendees"
+              subtitle="Built Hope (43-tool FastMCP agent w/ lock-screen approvals), co-founded Hackhive, closed Hackfinity sponsors & co-led ops for 3,000+ SRMIST attendees."
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-emerald-100/90 leading-relaxed">
-                <div>
-                  <div className="font-mono text-[#3eeba3] uppercase text-[11px] font-bold mb-1">Builder + Community</div>
-                  Creator of Hope AI Agent; shipped this full-stack Next.js pitch myself; previously organized developer hackathons and conferences totaling 3,000+ attendees from zero.
+                <div className="space-y-1.5">
+                  <div className="font-mono text-[#3eeba3] uppercase text-[11px] font-bold">Builder + Community</div>
+                  <p className="m-0">
+                    Built <strong>Hope</strong> (Cloud Gemini + Edge Ollama executive agent operating 43 FastMCP tools with lock-screen approvals), <strong>Portman</strong> (VS Code port manager), and <strong>JobPulse</strong> (Chrome MV3 funnel extension). Co-founded <strong>Hackhive</strong>, served as Livewires VP (40+ members), closed 3 sponsors for Hackfinity 1.0, and co-managed 350+ volunteers for 3,000+ attendees at SRMIST Symposium.{" "}
+                    <a
+                      href="https://alexjobbrighten.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#3eeba3] underline hover:text-white"
+                    >
+                      View full portfolio ↗
+                    </a>
+                  </p>
                 </div>
                 <div>
                   <div className="font-mono text-[#3eeba3] uppercase text-[11px] font-bold mb-1">Minimal Day-1 Setup</div>
-                  Shared Slack, read-only Search Console &amp; PostHog, docs PR access, and a test org with Mobile v2 + Gemini enabled.
+                  <p className="m-0">
+                    Shared Slack, read-only Search Console &amp; PostHog, docs PR access, and a test org with Mobile v2 + Gemini enabled.
+                  </p>
                 </div>
+              </div>
+              <div className="mt-4 pt-3 border-t border-emerald-800/60 text-xs text-emerald-200/85 italic leading-relaxed">
+                <span className="not-italic font-mono text-[#3eeba3] font-bold uppercase text-[10px] mr-2">P.S. on Shipping Speed:</span>
+                Every time I thought this page was ready to ship, you dropped Mobile v2 (Nov 12), Manager texting (Nov 18), or cloud Gemini (Nov 24) and turned my drafts into yesterday&rsquo;s news. Trying to keep distribution ahead of a moving target like that is the exact fast-moving startup chaos I want to join.
               </div>
             </DisclosurePanel>
           </div>
