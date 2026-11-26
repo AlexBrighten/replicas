@@ -319,6 +319,34 @@ export default function ReplicasPage() {
   const [selectedDay1Option, setSelectedDay1Option] = useState("A");
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
 
+  // Global Cmd+K / Ctrl+K shortcut to toggle Document Index CommandPalette
+  useEffect(() => {
+    const handleGlobalKeyDown = (e) => {
+      if (
+        (e.metaKey || e.ctrlKey) &&
+        !e.altKey &&
+        !e.shiftKey &&
+        e.key.toLowerCase() === "k"
+      ) {
+        const target = e.target;
+        const isEditable =
+          target instanceof Element &&
+          (Boolean(target.closest("input, textarea, select")) ||
+            (target instanceof HTMLElement && target.isContentEditable));
+
+        if (isEditable && !commandPaletteOpen) {
+          return;
+        }
+
+        e.preventDefault();
+        setCommandPaletteOpen((prev) => !prev);
+      }
+    };
+
+    window.addEventListener("keydown", handleGlobalKeyDown);
+    return () => window.removeEventListener("keydown", handleGlobalKeyDown);
+  }, [commandPaletteOpen]);
+
   // Randomize and rotate perimeter tiles matched to the active responsive grid
   useEffect(() => {
     const shufflePerimeter = () => {
@@ -462,8 +490,8 @@ export default function ReplicasPage() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-[#0d0d0d] text-[#ededed] font-sans antialiased overflow-x-hidden selection:bg-[#3eeba3]/25 selection:text-[#3eeba3]">
-        <ReplicasNav />
+      <div className="relative min-h-screen bg-[#0d0d0d] text-[#ededed] font-sans antialiased overflow-x-clip selection:bg-[#3eeba3]/25 selection:text-[#3eeba3]">
+        <ReplicasNav onOpenCommandPalette={() => setCommandPaletteOpen(true)} />
 
         {/* ============================================================ */}
         {/* HERO SECTION (Clean editorial grid matching reference)       */}

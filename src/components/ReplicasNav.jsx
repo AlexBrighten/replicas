@@ -64,7 +64,7 @@ const NAV_ITEMS = [
   },
 ];
 
-export default function ReplicasNav() {
+export default function ReplicasNav({ onOpenCommandPalette }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -136,6 +136,23 @@ export default function ReplicasNav() {
 
         {/* Right: Action Buttons */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* Document Index (⌘K) */}
+          <motion.button
+            type="button"
+            onClick={() => onOpenCommandPalette?.()}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ duration: 0.15 }}
+            title="Open Document Index (⌘K or Ctrl+K)"
+            aria-label="Open Document Index"
+            className="hidden sm:inline-flex items-center justify-center gap-1.5 border border-[#383838] hover:border-[#3eeba3]/50 bg-[#141414] hover:bg-white/[0.04] text-[#ededed] hover:text-white text-xs font-mono tracking-wider font-semibold px-2.5 py-1.5 transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <kbd className="text-[#3eeba3] font-mono text-[11px] font-bold leading-none">
+              ⌘K
+            </kbd>
+            <span className="uppercase">INDEX</span>
+          </motion.button>
+
           {/* PORTFOLIO */}
           <motion.a
             href="https://alexjobbrighten.vercel.app"
@@ -227,25 +244,45 @@ export default function ReplicasNav() {
               })}
             </div>
 
-            <div className="pt-3 border-t border-[#222222] flex items-center gap-2">
-              <a
-                href="https://alexjobbrighten.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Alex Job A. Portfolio"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 inline-flex items-center justify-center border border-[#383838] hover:border-neutral-400 bg-transparent text-[#ededed] text-xs font-mono tracking-wider font-semibold py-2 uppercase transition-colors no-underline text-center"
+            <div className="pt-3 border-t border-[#222222] space-y-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenCommandPalette?.();
+                }}
+                aria-label="Open Document Index"
+                className="w-full flex items-center justify-between px-3 py-2 border border-[#383838] hover:border-[#3eeba3]/50 bg-[#141414] hover:bg-white/[0.04] text-[#ededed] hover:text-white text-xs font-mono tracking-wider font-semibold transition-colors cursor-pointer"
               >
-                PORTFOLIO
-              </a>
-              <a
-                href="mailto:alexjoba.dev@gmail.com?subject=Replicas%20Founding%20Growth%20-%20Alex%20Job%20A"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#3eeba3] hover:bg-[#34d399] text-[#0d0d0d] text-xs font-mono tracking-wider font-bold py-2 uppercase transition-all no-underline text-center shadow-xs"
-              >
-                <Mail className="w-3.5 h-3.5" />
-                <span>EMAIL</span>
-              </a>
+                <span className="flex items-center gap-2 uppercase">
+                  <Search className="w-3.5 h-3.5 text-[#3eeba3]" />
+                  <span>Document Index</span>
+                </span>
+                <kbd className="px-1.5 py-0.5 bg-[#0d0d0d] border border-[#383838] text-[#3eeba3] font-mono text-[11px] font-bold leading-none">
+                  ⌘K
+                </kbd>
+              </button>
+
+              <div className="flex items-center gap-2">
+                <a
+                  href="https://alexjobbrighten.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Alex Job A. Portfolio"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 inline-flex items-center justify-center border border-[#383838] hover:border-neutral-400 bg-transparent text-[#ededed] text-xs font-mono tracking-wider font-semibold py-2 uppercase transition-colors no-underline text-center"
+                >
+                  PORTFOLIO
+                </a>
+                <a
+                  href="mailto:alexjoba.dev@gmail.com?subject=Replicas%20Founding%20Growth%20-%20Alex%20Job%20A"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#3eeba3] hover:bg-[#34d399] text-[#0d0d0d] text-xs font-mono tracking-wider font-bold py-2 uppercase transition-all no-underline text-center shadow-xs"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>EMAIL</span>
+                </a>
+              </div>
             </div>
           </motion.div>
         )}
