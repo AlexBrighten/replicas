@@ -9,6 +9,11 @@ import CopyButton from "@/components/CopyButton";
 import FooterSection from "@/components/FooterSection";
 import CommandPalette from "@/components/CommandPalette";
 import {
+  CompetitorFrequencyChart,
+  TopCitedDomainsChart,
+} from "@/components/AuditCharts";
+import LivePromptExplorer from "@/components/LivePromptExplorer";
+import {
   LIVE_30_SUMMARY,
   TOP_CITED_DOMAINS_30,
   LIVE_30_PROMPTS,
@@ -23,7 +28,6 @@ import {
   Mic,
   Sparkles,
   MessageSquare,
-  ExternalLink,
 } from "lucide-react";
 
 /* =============================================================================
@@ -313,9 +317,6 @@ const EVENT_RUN_OF_SHOW = [
 export default function ReplicasPage() {
   const [heroTiles, setHeroTiles] = useState(DEFAULT_ACTIVE_AGENT_TILES);
   const [expandedPriority, setExpandedPriority] = useState(null);
-  const [liveStatusFilter, setLiveStatusFilter] = useState("all");
-  const [liveBatchFilter, setLiveBatchFilter] = useState("all");
-  const [expandedUrlIds, setExpandedUrlIds] = useState({});
   const [selectedDay1Option, setSelectedDay1Option] = useState("A");
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
 
@@ -391,22 +392,6 @@ export default function ReplicasPage() {
     };
   }, []);
 
-  const filteredLivePrompts = useMemo(() => {
-    return LIVE_30_PROMPTS.filter((item) => {
-      if (liveBatchFilter !== "all" && String(item.batch) !== liveBatchFilter) {
-        return false;
-      }
-      if (liveStatusFilter !== "all" && item.status !== liveStatusFilter) {
-        return false;
-      }
-      return true;
-    });
-  }, [liveStatusFilter, liveBatchFilter]);
-
-  const togglePromptUrls = (id) => {
-    setExpandedUrlIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
   const day1KickoffNotes = {
     A: "Hi Alex, let's do Option A as a pro bono trial task. Send over the updated /resources/jules-alternatives copy for Antigravity CLI (agy), docs/migrate/jules draft, and /resources/replicas-vs-boxes-dev plus your Macroscope, Cloudroom, and Dev.to outreach list.",
     B: "Hi Alex, let's do Option B as a pro bono trial task. Send over the 3 hands-free voice/mobile v2 + Gemini 4 Neon clip scripts for @replicasdev, the LinkedIn CTO drafts, and the first Reddit threads to answer.",
@@ -426,28 +411,6 @@ export default function ReplicasPage() {
   const linkedinPostText = `Teams are moving off local IDE lock-in to parallel cloud coding harnesses.\n\nKnowunity ships 50% of its pull requests through Replicas cloud agents (2x engineering velocity). Moda moved 100% of its engineering team off local IDEs (500k+ minutes, 4.7k jobs in July). Parrot ran 23.5k automated jobs in July.\n\nWith Google's Antigravity CLI (Gemini 3.8 Flash & Gemini 4 Neon) alongside Claude Code, Codex, and Cursor, plus SOC 2 Type I and HIPAA BAA options, teams keep their existing models and subscriptions.\n\nIf you run an engineering org looking at cloud agents: replicas.dev`;
 
   const geminiJulesText = `# Run Gemini (Antigravity / agy) in Replicas cloud VMs before Jules shuts down Dec 31\n\nreplicas login\nreplicas gemini-auth\n\n# Spin up a sandbox with Gemini from CLI, Slack, Linear, or Mobile\nreplicas create fix-tests -e backend -a gemini -m "Fix the failing tests"\n# Supports Gemini 3.8 Flash, Gemini 4 Neon, and the other Antigravity models`;
-
-  const renderStatusPill = (status) => {
-    if (status === "mentioned") {
-      return (
-        <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-950/90 text-[#3eeba3] border border-emerald-700/60">
-          Mentioned
-        </span>
-      );
-    }
-    if (status === "citation_only") {
-      return (
-        <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-950/70 text-amber-300 border border-amber-700/60">
-          Cited Only
-        </span>
-      );
-    }
-    return (
-      <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-neutral-900 text-neutral-500 border border-neutral-800">
-        Absent
-      </span>
-    );
-  };
 
   const renderEngineStatus = (val) => {
     if (!val || val.toLowerCase().includes("not present")) {
@@ -765,6 +728,17 @@ export default function ReplicasPage() {
               </div>
             </div>
 
+            {/* Visual Competitor & Citation Charts */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <CompetitorFrequencyChart data={COMPETITOR_FREQUENCY} />
+              <TopCitedDomainsChart
+                data={TOP_CITED_DOMAINS_30}
+                totalPrompts={LIVE_30_SUMMARY.totalPrompts}
+                uniqueUrls={LIVE_30_SUMMARY.uniqueUrls}
+                perPromptUrls={LIVE_30_SUMMARY.perPromptUrls}
+              />
+            </div>
+
             {/* Expandable Evidence Drawers */}
             <div className="space-y-3">
               {/* Drawer A: All 30 Live Google Prompts & 240 URLs */}
@@ -772,106 +746,9 @@ export default function ReplicasPage() {
                 theme="dark"
                 title="Inspect all 30 live Google prompts & 240 resolved citations"
                 badge="30 Prompts"
-                subtitle="Filter by status or batch and expand any row to inspect exact resolved source URLs."
+                subtitle="Search by keyword, domain, or tool, filter by status or batch, and expand any row to inspect exact resolved source URLs."
               >
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {[
-                        { key: "all", label: `All (${LIVE_30_PROMPTS.length})` },
-                        { key: "mentioned", label: `Mentioned (${LIVE_30_SUMMARY.mentionedCount})` },
-                        { key: "citation_only", label: `Cited Only (${LIVE_30_SUMMARY.citationOnlyCount})` },
-                        { key: "absent", label: `Absent (${LIVE_30_SUMMARY.absentCount})` },
-                      ].map((tab) => (
-                        <button
-                          key={tab.key}
-                          type="button"
-                          onClick={() => setLiveStatusFilter(tab.key)}
-                          className={`px-2.5 py-1 rounded text-[11px] font-mono cursor-pointer transition-colors ${liveStatusFilter === tab.key
-                            ? "bg-[#3eeba3] text-black font-bold"
-                            : "bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800"
-                            }`}
-                        >
-                          {tab.label}
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      {[
-                        { key: "all", label: "P1-P30" },
-                        { key: "1", label: "Batch 1 (P1-15)" },
-                        { key: "2", label: "Batch 2 (P16-30)" },
-                      ].map((tab) => (
-                        <button
-                          key={tab.key}
-                          type="button"
-                          onClick={() => setLiveBatchFilter(tab.key)}
-                          className={`px-2.5 py-1 rounded text-[11px] font-mono cursor-pointer transition-colors ${liveBatchFilter === tab.key
-                            ? "bg-white text-black font-bold"
-                            : "bg-neutral-900 text-neutral-400 border border-neutral-800 hover:bg-neutral-800"
-                            }`}
-                        >
-                          {tab.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="divide-y divide-neutral-800 border border-neutral-800 rounded-lg bg-[#0d0d0d]">
-                    {filteredLivePrompts.map((row) => {
-                      const urlsOpen = Boolean(expandedUrlIds[row.id]);
-                      return (
-                        <div key={row.id} className="p-3.5 text-xs space-y-2">
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div className="flex flex-wrap items-center gap-2 min-w-0">
-                              <span className="font-mono text-neutral-500 font-bold">P{row.id}</span>
-                              {renderStatusPill(row.status)}
-                              <span className="font-mono text-[10px] text-neutral-500">{row.origin}</span>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => togglePromptUrls(row.id)}
-                              className="self-start sm:self-auto font-mono text-[11px] text-[#3eeba3] hover:underline cursor-pointer shrink-0"
-                            >
-                              {urlsOpen ? `Hide ${row.sources.length} URLs` : `+ ${row.sources.length} cited URLs`}
-                            </button>
-                          </div>
-
-                          <div className="text-white font-medium">&ldquo;{row.prompt}&rdquo;</div>
-
-                          <div className="text-neutral-400 text-[11px] leading-relaxed">
-                            <span className="text-neutral-500 font-mono">Winners:</span> {row.tools}
-                          </div>
-
-                          {row.note && (
-                            <div className="text-amber-300/90 text-[11px] font-mono bg-amber-950/30 border border-amber-800/40 rounded px-2.5 py-1">
-                              {row.note}
-                            </div>
-                          )}
-
-                          {urlsOpen && (
-                            <div className="pt-2 pl-3 border-l border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                              {row.sources.map((src) => (
-                                <a
-                                  key={src.url}
-                                  href={src.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1.5 text-[11px] font-mono text-neutral-300 hover:text-[#3eeba3] truncate no-underline"
-                                  title={src.url}
-                                >
-                                  <ExternalLink className="w-3 h-3 shrink-0 text-neutral-500" />
-                                  <span className="truncate">{src.url.replace(/^https?:\/\/(www\.)?/, "")}</span>
-                                </a>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
+                <LivePromptExplorer prompts={LIVE_30_PROMPTS} summary={LIVE_30_SUMMARY} />
               </DisclosurePanel>
 
               {/* Drawer B: 10-Prompt 5-Engine Manual Audit & Competitors */}
@@ -879,31 +756,11 @@ export default function ReplicasPage() {
                 theme="dark"
                 title="Inspect 10-prompt 5-engine AI audit (Claude, ChatGPT, Grok, Perplexity, Google)"
                 badge="5 Engines"
-                subtitle="45 commercial slots checked across 5 engines (Cursor, Devin, OpenHands, Boxes.dev, Northflank)."
+                subtitle="Prompt-by-prompt matrix across 5 engines (45 commercial slots + 5-engine brand check)."
               >
                 <div className="space-y-5 text-xs">
                   <div className="px-3 py-2 rounded bg-neutral-900 border border-neutral-800 font-mono text-[11px] text-neutral-400">
                     Method note: {LIVE_30_SUMMARY.otherEnginesStatus}.
-                  </div>
-
-                  <div>
-                    <div className="font-mono text-[11px] text-neutral-400 uppercase font-bold mb-2">
-                      Appearances Across 45 Commercial Slots (Manual P01-P09)
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono">
-                      {COMPETITOR_FREQUENCY.map((c) => (
-                        <div
-                          key={c.name}
-                          className={`px-3 py-2 rounded border flex items-center justify-between ${c.isReplicas
-                            ? "bg-[#3eeba3]/10 border-[#3eeba3]/60 text-[#3eeba3]"
-                            : "bg-neutral-900 border-neutral-800 text-neutral-200"
-                            }`}
-                        >
-                          <span className="font-semibold truncate">{c.name}</span>
-                          <span className="text-[11px] shrink-0">{c.slots}/45</span>
-                        </div>
-                      ))}
-                    </div>
                   </div>
 
                   <div className="overflow-x-auto border border-neutral-800 rounded-lg bg-[#0d0d0d]">
@@ -940,37 +797,18 @@ export default function ReplicasPage() {
                 </div>
               </DisclosurePanel>
 
-              {/* Drawer C: Top Cited Domains & Outreach Queue */}
+              {/* Drawer C: Outreach Queue */}
               <DisclosurePanel
                 theme="dark"
-                title="Inspect top cited domains & roundup outreach targets"
-                badge="Cited Domains"
-                subtitle="Where LLMs actually pull recommendations from across the 30 live prompts."
+                title="Inspect priority third-party outreach targets"
+                badge="5 Targets"
+                subtitle="High-leverage third-party surfaces where LLM citations and developer threads overlap."
               >
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-                  <div className="space-y-2">
-                    <div className="font-mono text-[11px] text-[#3eeba3] uppercase font-bold">
-                      Most Frequently Cited Root Domains (30 Prompts)
-                    </div>
-                    {TOP_CITED_DOMAINS_30.map((d, idx) => (
-                      <div key={d.domain} className="p-2.5 rounded bg-neutral-900 border border-neutral-800 flex items-center justify-between gap-2">
-                        <div className="min-w-0">
-                          <div className="font-mono font-bold text-white">
-                            #{idx + 1} {d.domain}
-                          </div>
-                          <div className="text-[11px] text-neutral-500 truncate">{d.note}</div>
-                        </div>
-                        <span className="font-mono text-[11px] text-[#3eeba3] bg-[#3eeba3]/10 px-2 py-0.5 rounded border border-[#3eeba3]/30 shrink-0">
-                          {d.prompts}/30
-                        </span>
-                      </div>
-                    ))}
+                <div className="space-y-3 text-xs">
+                  <div className="font-mono text-[11px] text-[#3eeba3] uppercase font-bold">
+                    Priority Third-Party Outreach Targets
                   </div>
-
-                  <div className="space-y-2">
-                    <div className="font-mono text-[11px] text-[#3eeba3] uppercase font-bold">
-                      Priority Third-Party Outreach Targets
-                    </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {OUTREACH_TARGETS.map((t) => (
                       <div key={t.surface} className="p-3 rounded bg-neutral-900 border border-neutral-800 space-y-1">
                         <div className="font-semibold text-white">{t.surface}</div>
