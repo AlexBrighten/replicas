@@ -95,7 +95,7 @@ export default function FooterSection({ onOpenCommandPalette }) {
               </p>
               <div className="flex items-center gap-2 mt-4 font-mono text-xs text-neutral-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Applying for Founding Growth · San Francisco (Relocation / Visa Ready)</span>
+                <span>Founding Growth · Remote start, SF community visits, ready to relocate w/ visa sponsor</span>
               </div>
             </div>
 

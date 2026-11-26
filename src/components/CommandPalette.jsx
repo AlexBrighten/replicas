@@ -35,9 +35,9 @@ export const SHEETS_DATA = [
   },
   {
     code: "SHT-04",
-    title: "Experiments & SF Fit",
-    desc: "Kill Rules, SF Dinners & Relocation",
-    keywords: ["experiments", "events", "sf", "relocation", "visa", "dinner", "architecture night"],
+    title: "Experiments & Location Fit",
+    desc: "Kill Rules, SF Meets, Remote Start & Relocation",
+    keywords: ["experiments", "events", "sf", "remote", "relocation", "visa", "dinner", "architecture night"],
     action: { type: "scroll", target: "#experiments" },
   },
   {

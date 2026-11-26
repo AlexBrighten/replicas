@@ -819,8 +819,8 @@ export default function ReplicasPage() {
                           type="button"
                           onClick={() => setLiveStatusFilter(tab.key)}
                           className={`px-2.5 py-1 rounded text-[11px] font-mono cursor-pointer transition-colors ${liveStatusFilter === tab.key
-                              ? "bg-[#3eeba3] text-black font-bold"
-                              : "bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800"
+                            ? "bg-[#3eeba3] text-black font-bold"
+                            : "bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800"
                             }`}
                         >
                           {tab.label}
@@ -839,8 +839,8 @@ export default function ReplicasPage() {
                           type="button"
                           onClick={() => setLiveBatchFilter(tab.key)}
                           className={`px-2.5 py-1 rounded text-[11px] font-mono cursor-pointer transition-colors ${liveBatchFilter === tab.key
-                              ? "bg-white text-black font-bold"
-                              : "bg-neutral-900 text-neutral-400 border border-neutral-800 hover:bg-neutral-800"
+                            ? "bg-white text-black font-bold"
+                            : "bg-neutral-900 text-neutral-400 border border-neutral-800 hover:bg-neutral-800"
                             }`}
                         >
                           {tab.label}
@@ -926,8 +926,8 @@ export default function ReplicasPage() {
                         <div
                           key={c.name}
                           className={`px-3 py-2 rounded border flex items-center justify-between ${c.isReplicas
-                              ? "bg-[#3eeba3]/10 border-[#3eeba3]/60 text-[#3eeba3]"
-                              : "bg-neutral-900 border-neutral-800 text-neutral-200"
+                            ? "bg-[#3eeba3]/10 border-[#3eeba3]/60 text-[#3eeba3]"
+                            : "bg-neutral-900 border-neutral-800 text-neutral-200"
                             }`}
                         >
                           <span className="font-semibold truncate">{c.name}</span>
@@ -1159,7 +1159,7 @@ export default function ReplicasPage() {
         </section>
 
         {/* ============================================================ */}
-        {/* 04. EXPERIMENTS, SF EVENTS & IN-PERSON FIT                   */}
+        {/* 04. EXPERIMENTS, SF EVENTS & LOCATION FIT                    */}
         {/* ============================================================ */}
         <section
           id="experiments"
@@ -1172,13 +1172,13 @@ export default function ReplicasPage() {
           <div className="max-w-5xl mx-auto space-y-8">
             <div>
               <span className="font-mono text-xs text-[#3eeba3] uppercase tracking-wider font-bold block mb-3">
-                04 · EXPERIMENTS &amp; IN-PERSON SF FIT
+                04 · EXPERIMENTS, SF MEETS &amp; LOCATION FIT
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white m-0">
-                Kill-Rule Experiments, SF Dinners &amp; Relocation Fit
+                Kill-Rule Experiments, SF Dinners &amp; Location Fit
               </h2>
               <p className="text-neutral-400 text-sm sm:text-base max-w-2xl mt-2 leading-relaxed m-0">
-                Disciplined weekly tests, curated Bay Area dinners, and full-time in-person commitment in San Francisco.
+                Disciplined weekly tests, curated Bay Area community meets, and a clear path from remote start to full-time SF relocation.
               </p>
             </div>
 
@@ -1193,10 +1193,10 @@ export default function ReplicasPage() {
               </div>
 
               <div className="bg-[#141414] border border-neutral-800 rounded-lg p-6 space-y-2">
-                <div className="font-mono text-[#3eeba3] uppercase font-bold text-[11px]">In-Person SF · Relocation Ready</div>
-                <h3 className="text-base font-bold text-white m-0">Founding Growth Fit</h3>
+                <div className="font-mono text-[#3eeba3] uppercase font-bold text-[11px]">Remote First · SF Visits + Relocation Ready</div>
+                <h3 className="text-base font-bold text-white m-0">Location &amp; Visa Ask</h3>
                 <p className="text-neutral-300 leading-relaxed m-0">
-                  Ready to relocate from Chennai to San Francisco with visa sponsorship (noted as supported on YC listing), syncing on SF Pacific hours immediately.
+                  Asking to start remote first while visa logistics settle, I can fly into San Francisco for community meets as of now, and I&apos;m ready and happy to relocate full-time in the future with visa sponsorship.
                 </p>
               </div>
             </div>
@@ -1317,8 +1317,8 @@ export default function ReplicasPage() {
                   type="button"
                   onClick={() => setSelectedDay1Option(opt.id)}
                   className={`text-left cursor-pointer rounded-lg p-5 border transition-all ${selectedDay1Option === opt.id
-                      ? "bg-emerald-900/80 border-[#3eeba3] shadow-[0_0_20px_rgba(62,235,163,0.28)] ring-1 ring-[#3eeba3]"
-                      : "bg-[#063e1e]/60 border-emerald-700/60 hover:border-emerald-500 hover:bg-[#063e1e]"
+                    ? "bg-emerald-900/80 border-[#3eeba3] shadow-[0_0_20px_rgba(62,235,163,0.28)] ring-1 ring-[#3eeba3]"
+                    : "bg-[#063e1e]/60 border-emerald-700/60 hover:border-emerald-500 hover:bg-[#063e1e]"
                     }`}
                 >
                   <div className="flex items-center justify-between mb-2">
@@ -1381,34 +1381,26 @@ export default function ReplicasPage() {
 
             <DisclosurePanel
               theme="emerald"
-              title="Applicant background & Day-1 access needed"
+              title="Applicant background"
               subtitle="Built Hope (43-tool FastMCP agent w/ lock-screen approvals), co-founded Hackhive, closed Hackfinity sponsors & co-led ops for 3,000+ SRMIST attendees."
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-emerald-100/90 leading-relaxed">
-                <div className="space-y-1.5">
-                  <div className="font-mono text-[#3eeba3] uppercase text-[11px] font-bold">Builder + Community</div>
-                  <p className="m-0">
-                    Built <strong>Hope</strong> (Cloud Gemini + Edge Ollama executive agent operating 43 FastMCP tools with lock-screen approvals), <strong>Portman</strong> (VS Code port manager), and <strong>JobPulse</strong> (Chrome MV3 funnel extension). Co-founded <strong>Hackhive</strong>, served as Livewires VP (40+ members), closed 3 sponsors for Hackfinity 1.0, and co-managed 350+ volunteers for 3,000+ attendees at SRMIST Symposium.{" "}
-                    <a
-                      href="https://alexjobbrighten.vercel.app"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#3eeba3] underline hover:text-white"
-                    >
-                      View full portfolio ↗
-                    </a>
-                  </p>
-                </div>
-                <div>
-                  <div className="font-mono text-[#3eeba3] uppercase text-[11px] font-bold mb-1">Minimal Day-1 Setup</div>
-                  <p className="m-0">
-                    Shared Slack, read-only Search Console &amp; PostHog, docs PR access, and a test org with Mobile v2 + Gemini enabled.
-                  </p>
-                </div>
+              <div className="space-y-1.5 text-xs text-emerald-100/90 leading-relaxed">
+                <div className="font-mono text-[#3eeba3] uppercase text-[11px] font-bold">Builder + Community</div>
+                <p className="m-0">
+                  Built <strong>Hope</strong> (Cloud Gemini + Edge Ollama executive agent operating 43 FastMCP tools with lock-screen approvals), <strong>Portman</strong> (VS Code port manager), and <strong>JobPulse</strong> (Chrome MV3 funnel extension). Co-founded <strong>Hackhive</strong>, served as Livewires VP (40+ members), closed 3 sponsors for Hackfinity 1.0, and co-managed 350+ volunteers for 3,000+ attendees at SRMIST Symposium.{" "}
+                  <a
+                    href="https://alexjobbrighten.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#3eeba3] underline hover:text-white"
+                  >
+                    View full portfolio ↗
+                  </a>
+                </p>
               </div>
               <div className="mt-4 pt-3 border-t border-emerald-800/60 text-xs text-emerald-200/85 italic leading-relaxed">
                 <span className="not-italic font-mono text-[#3eeba3] font-bold uppercase text-[10px] mr-2">P.S. on Shipping Speed:</span>
-                Every time I thought this page was ready to ship, you dropped Mobile v2 (Nov 12), Manager texting (Nov 18), or cloud Gemini (Nov 24) and turned my drafts into yesterday&rsquo;s news. Trying to keep distribution ahead of a moving target like that is the exact fast-moving startup chaos I want to join.
+                Every time I thought this page was ready to ship, you dropped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity & Gemini (Nov 25) and turned my drafts into yesterday&rsquo;s news. Trying to keep distribution ahead of a moving target like that is the exact fast-moving startup chaos I want to join.
               </div>
             </DisclosurePanel>
           </div>
