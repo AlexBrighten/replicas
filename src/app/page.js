@@ -124,102 +124,77 @@ const DEFAULT_ACTIVE_AGENT_TILES = {
 };
 
 /* =============================================================================
-   SECTION 01: FIVE FOUNDING GROWTH PRIORITIES
+   GROWTH PRIORITIES DATA
    ============================================================================= */
 const OWNERSHIP_AREAS = [
   {
     id: "gemini-jules",
-    rank: 1,
-    tag: "TIMELY CAPTURE",
-    title: "Gemini (Antigravity CLI) & Jules Sunset Capture",
+    title: "Catch teams leaving Google Jules before Dec 31",
     summary:
-      "Google shuts down Jules on Dec 31 and pushes teams to local Antigravity. Replicas launched cloud agy on Nov 24, yet /resources/jules-alternatives still omits Gemini and docs lack a migration guide.",
-    pill: "Dec 31 window",
+      "Google shuts down Jules on Dec 31 and tells teams to use Antigravity locally. Replicas shipped cloud agy on Nov 24, yet /resources/jules-alternatives still omits Gemini and docs don't have a Jules migration guide.",
+    pill: "Gemini & Jules · Dec 31",
     observedProblem:
-      "Replicas shipped Google Antigravity CLI (agy) in cloud VMs on Nov 24, but your Nov 7 /resources/jules-alternatives page still says Antigravity is local-only and omits Gemini. docs.replicas.dev also has a Conductor migration guide with no Jules guide yet.",
+      "Replicas launched Google Antigravity CLI (agy) in cloud VMs on Nov 24, but your Nov 7 /resources/jules-alternatives page still says Antigravity CLI only runs on a developer's machine and leaves out Gemini. Your docs also have a Conductor migration page with no Jules equivalent yet.",
     firstBet:
-      "Update /resources/jules-alternatives for cloud agy + Gemini 4 Neon, ship docs/migrate/jules before Dec 31, amplify the Nov 25 T3Code 'bring your Google subs' X thread (@connortbot), and pitch roundups already answering P5 & P7.",
-    metric: "Roundup inclusion + Jules-to-Replicas migration signups before Dec 31",
-    week1Deliverable: "Updated Jules copy, migrate/jules spec, and pitches to cited roundup authors.",
-    accessNeeded: "Docs PR access + sign-off on official Jules migration path.",
-    effort: 2,
-    impact: 5,
+      "Update /resources/jules-alternatives for cloud agy and Gemini 4 Neon, ship docs/migrate/jules before Dec 31, push @connortbot's Nov 25 'bring your Google subs' X post further, and reply to the roundups already ranking for P5 and P7.",
+    metric: "Roundup inclusion + Jules migration signups before Dec 31",
+    week1Deliverable: "Updated Jules comparison copy, migrate/jules draft, and outreach notes to cited roundup authors.",
     icon: Sparkles,
   },
   {
     id: "geo-competitors",
-    rank: 2,
-    tag: "GEO & CONSENSUS",
-    title: "Win AI Discovery Beyond Google (30 Live Prompts + 5-Engine Audit)",
+    title: "Show up in AI recommendations outside Google",
     summary:
-      "Replicas appears in answer text on 7 of 30 live Google prompts (missing 21/30) and 0 of 18 commercial slots on Claude & ChatGPT, losing seats to Cursor, Devin, OpenHands, Boxes.dev & Northflank.",
-    pill: "7/30 Google · 0/18 Claude & GPT",
+      "Replicas shows up in answer text on 7 of 30 live Google prompts (missing 21 of 30) and 0 of 18 commercial slots on Claude and ChatGPT, losing seats to Cursor, Devin, OpenHands, Boxes.dev, and Northflank.",
+    pill: "AI Discovery · 7/30 Google",
     observedProblem:
-      "Google Grounded Search names Replicas in 7/30 buyer prompts (missing workflow queries like iMessage texting, GitLab MRs, OpenCode/Pi cloud VMs, CI auto-fix, and API/MCP). In a manual 10-prompt check across 5 AI engines (45 commercial slots), Replicas gets 6/45 slots vs. Cursor (30), Devin (21), OpenHands (12), Murmur (7), Boxes.dev (6), and Northflank (6).",
+      "Google Grounded Search names Replicas in 7 of 30 buyer prompts, missing workflow searches like iMessage texting, GitLab MRs, OpenCode/Pi cloud VMs, CI auto-fix, and API/MCP. Across a 10-prompt check on 5 AI engines (45 commercial slots), Replicas gets 6 vs. Cursor (30), Devin (21), OpenHands (12), Murmur (7), Boxes.dev (6), and Northflank (6).",
     firstBet:
-      "Ship missing comparison pages (/resources/replicas-vs-boxes-dev, vs-northflank, vs-murmur) and place Replicas in the third-party domains LLMs cite most (GitHub awesome lists, Dev.to, Northflank, Macroscope, Paradev).",
-    metric: "Lift Google text mentions above 7/30 and break 0/18 across Claude & ChatGPT",
-    week1Deliverable: "Boxes.dev & Northflank comparison pages + top cited domain outreach list.",
-    accessNeeded: "Search Console + blog/resources publishing access.",
-    effort: 3,
-    impact: 5,
+      "Publish missing peer comparisons (/resources/replicas-vs-boxes-dev, vs-northflank, vs-murmur) and get Replicas into the third-party domains LLMs cite most (GitHub awesome lists, Dev.to, Northflank, Macroscope, Paradev).",
+    metric: "Move Google text hits past 7/30 and get off 0/18 on Claude and ChatGPT",
+    week1Deliverable: "Boxes.dev & Northflank comparison drafts + prioritized outreach list of cited third-party pages.",
     icon: Search,
   },
   {
     id: "voice-positioning",
-    rank: 3,
-    tag: "NARRATIVE WEDGE",
-    title: "Own 'Ship While Doing Chores or On Your Commute' via Voice + Mobile v2",
+    title: "Own 'Ship while doing chores or on your commute' with Voice + Mobile v2",
     summary:
-      "Code-aware dictation (up to 20 min, symbol-accurate), iMessage Manager texting (Nov 18), and 1-tap Face ID merges (Nov 12) are already live, yet most developers still don't know you can ship PRs during chores or a commute.",
-    pill: "Mobile v2 + Nov 18 Texting",
+      "Dictation up to 20 min that knows your repo's symbol names, iMessage/RCS Manager texting (Nov 18), and 1-tap Face ID merges (Nov 12) are already live, yet most developers still think coding from your phone requires a laptop awake at home.",
+    pill: "Voice & Mobile v2",
     observedProblem:
-      "Live Google results for phone/voice control (`P8`) explicitly warn developers 'your host computer must remain powered on and awake,' and iMessage queries (`P16`) return DIY SMS APIs like Sendblue with zero mention of Replicas.",
+      "Live Google answers for phone and voice coding (P8) still warn developers that 'your host computer must remain powered on and awake,' and iMessage queries (P16) return DIY SMS APIs like Sendblue with zero mention of Replicas.",
     firstBet:
-      "Package raw 30-second iPhone-to-PR clips framed around doing chores, walking the dog, or grabbing coffee (hands-free voice dictation + 1-tap Face ID merge) while keeping commute/transit copy across X (@replicasdev), LinkedIn, and /mobile.",
-    metric: "Mobile-triggered workspaces & video-driven signups",
-    week1Deliverable: "3 unscripted phone/voice demo scripts + updated /mobile framing.",
-    accessNeeded: "Test org with iOS v2 + Manager texting enabled.",
-    effort: 2,
-    impact: 5,
+      "Shoot unscripted 30-second iPhone-to-PR clips framed around doing chores, walking the dog, or grabbing coffee while keeping commute and transit wording in X (@replicasdev), LinkedIn, and /mobile copy.",
+    metric: "Mobile-triggered workspaces & clip-driven signups",
+    week1Deliverable: "3 unscripted phone/voice demo scripts + updated /mobile angle copy.",
     icon: Mic,
   },
   {
     id: "channels",
-    rank: 4,
-    tag: "CHANNEL EXPANSION",
-    title: "Keep X Casual & Direct; Wake Up LinkedIn & Reddit",
+    title: "Keep X casual and direct; wake up LinkedIn and Reddit",
     summary:
-      "@replicasdev, @connortbot (CEO) & @SaaiArora (CTO) crush X with honest product updates, while LinkedIn stays quiet for $200+ Team buyers and Reddit (5/30 Google citations) lacks active Replicas answers.",
-    pill: "X + LinkedIn + Reddit",
+      "@replicasdev, @connortbot (CEO), and @SaaiArora (CTO) do well on X with honest shipping notes, while LinkedIn is quiet for $200+ Team buyers and Reddit (5 of 30 Google citations) lacks active Replicas answers.",
+    pill: "X, LinkedIn & Reddit",
     observedProblem:
-      "Reddit appears in 5 of 30 live Google searches (r/ClaudeAI, r/AI_Agents, r/conductorbuild, r/cursor) with zero Replicas participation, and LinkedIn has yet to convert Knowunity, Moda, Parrot, and Vela customer proof into CTO demos.",
+      "Reddit shows up in 5 of 30 live Google searches (r/ClaudeAI, r/AI_Agents, r/conductorbuild, r/cursor) without Replicas weighing in, and LinkedIn isn't turning Knowunity, Moda, Parrot, and Vela proof into CTO conversations.",
     firstBet:
-      "Keep X unpolished and release-led; post weekly customer results on LinkedIn for CTOs; answer dev questions directly in existing Reddit threads while structuring r/replicas as a searchable FAQ hub.",
-    metric: "LinkedIn enterprise demos + organic Reddit referral signups",
-    week1Deliverable: "2 LinkedIn customer posts + 5 technical non-promotional Reddit replies.",
-    accessNeeded: "Alignment on founder voice guardrails across X/LinkedIn/Reddit.",
-    effort: 3,
-    impact: 4,
+      "Keep X fast and release-led, turn verified customer results into weekly LinkedIn posts for engineering leaders, and answer technical questions directly in live Reddit threads while keeping r/replicas useful as an FAQ hub.",
+    metric: "LinkedIn team demos + organic Reddit signups",
+    week1Deliverable: "2 LinkedIn customer posts + 5 helpful, non-promotional replies in active Reddit threads.",
     icon: MessageSquare,
   },
   {
     id: "sf-events",
-    rank: 5,
-    tag: "SF ICP & EVENTS",
-    title: "Run Monthly SF Founder Dinners for Enterprise Pipeline",
+    title: "Turn June's SF hackathon crowd into monthly founder dinners",
     summary:
-      "Replicas drew 220 registered developers to June's SF hackathon. Pair that interest with monthly 25-engineer SF dinners to build repeatable enterprise pipeline.",
-    pill: "220-dev SF proof · Monthly dinners",
+      "Replicas drew 220 registered developers to its June SF hackathon. Build on that pull with monthly 25-engineer SF dinners to turn technical curiosity into Team and Enterprise pilots.",
+    pill: "SF Dinners · 220-dev hackathon",
     observedProblem:
-      "Replicas proved strong SF pull in June (220 registered developers), but doesn't yet run a monthly curated founder/CTO dinner loop to convert technical interest into Team and Enterprise pilots.",
+      "Replicas proved strong SF pull in June with 220 registered developers, yet there isn't a recurring curated CTO/staff-engineer dinner series turning that local crowd into enterprise pipeline.",
     firstBet:
-      "Run monthly 25-person SF Agent Architecture Night dinners focused on real production failure modes and live multi-harness workflow demos.",
+      "Host monthly 25-person SF Agent Architecture Night dinners built around real production failure modes and live multi-agent demos instead of slides.",
     metric: "Qualified SF enterprise pilots per dinner",
-    week1Deliverable: "SF Agent Night Luma template, vetting prompt & run-of-show.",
-    accessNeeded: "Founder sign-off on SF co-host date & guest criteria.",
-    effort: 2,
-    impact: 4,
+    week1Deliverable: "SF Agent Night Luma template, guest vetting criteria, and run-of-show.",
     icon: Users,
   },
 ];
@@ -446,11 +421,11 @@ export default function ReplicasPage() {
     return `mailto:alexjoba.dev@gmail.com?subject=${subject}&body=${body}`;
   }, [selectedDay1Option]);
 
-  const voiceXThreadText = `Most coding agents still chain you to a laptop lid.\n\nWith Replicas mobile v2 + Antigravity CLI (Gemini 4 Neon) in the cloud:\n\n1. Dictate a task hands-free while doing chores, walking the dog, grabbing coffee, or on your commute/transit (dictation knows your repo's symbol names).\n2. Your isolated Linux VM runs tests, hits a browser, and opens the PR.\n3. Text your Manager over iMessage or use 1-tap Face ID to merge.\n\n$100 free credit, no card: replicas.dev`;
+  const voiceXThreadText = `Most coding agents still chain you to a laptop lid.\n\nWith Replicas mobile v2 + Gemini 4 Neon in a cloud VM, you can dictate a task while doing chores, walking the dog, grabbing coffee, or on your commute (dictation knows your repo's symbol names).\n\nYour isolated Linux VM runs the suite, checks a browser, and opens the PR. Text your Manager on iMessage or use 1-tap Face ID to merge.\n\n$100 free credit, no card: replicas.dev`;
 
-  const linkedinPostText = `Teams are moving off local IDE lock-in to parallel cloud coding harnesses.\n\nOn Replicas:\n• Knowunity ships 50% of its pull requests through cloud agents (2x engineering velocity)\n• Moda moved 100% of its engineering team off local IDEs (500k+ agent minutes in a single month)\n• Parrot ran 23.5k automated cloud-agent jobs in July\n\nWith Google's Antigravity CLI (Gemini 4 Neon) alongside Claude Code, Codex, and Cursor, plus SOC 2 Type I and self-hosted enterprise options, teams keep their existing models and subscriptions.\n\nIf you run an engineering org looking at cloud agents: replicas.dev`;
+  const linkedinPostText = `Teams are moving off local IDE lock-in to parallel cloud coding harnesses.\n\nKnowunity ships 50% of its pull requests through Replicas cloud agents (2x engineering velocity). Moda moved 100% of its engineering team off local IDEs (500k+ minutes, 4.7k jobs in July). Parrot ran 23.5k automated jobs in July.\n\nWith Google's Antigravity CLI (Gemini 3.8 Flash & Gemini 4 Neon) alongside Claude Code, Codex, and Cursor, plus SOC 2 Type I and HIPAA BAA options, teams keep their existing models and subscriptions.\n\nIf you run an engineering org looking at cloud agents: replicas.dev`;
 
-  const geminiJulesText = `# Run Gemini (Antigravity CLI) in cloud VMs before Jules sunsets (Dec 31)\n\nreplicas login\nreplicas gemini-auth\n\n# Start a workspace with Gemini from CLI, Slack, Linear, or Mobile\nreplicas create fix-tests -e backend -a gemini -m "Fix the failing tests"\n# Supports Gemini 3.8 Flash + Gemini 4 Neon/Carbon/Argon/Hydrogen & auto-fallback`;
+  const geminiJulesText = `# Run Gemini (Antigravity / agy) in Replicas cloud VMs before Jules shuts down Dec 31\n\nreplicas login\nreplicas gemini-auth\n\n# Spin up a sandbox with Gemini from CLI, Slack, Linear, or Mobile\nreplicas create fix-tests -e backend -a gemini -m "Fix the failing tests"\n# Supports Gemini 3.8 Flash, Gemini 4 Neon, and the other Antigravity models`;
 
   const renderStatusPill = (status) => {
     if (status === "mentioned") {
@@ -604,17 +579,17 @@ export default function ReplicasPage() {
             <div>
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
                 <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
-                <span>01 · WHAT I&rsquo;D OWN</span>
+                <span>WHAT I&rsquo;D OWN</span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-950 leading-tight m-0">
                 Five Growth Priorities
               </h2>
               <p className="text-sm sm:text-base text-neutral-600 max-w-2xl mt-2 leading-relaxed m-0">
-                The short version. Click any row for week-1 deliverables.
+                Click any row for week-1 deliverables.
               </p>
             </div>
 
-            {/* 5 Minimal Accordion Priority Cards */}
+            {/* 5 Priority Cards */}
             <div className="space-y-3">
               {OWNERSHIP_AREAS.map((area) => {
                 const Icon = area.icon;
@@ -635,14 +610,8 @@ export default function ReplicasPage() {
                           <Icon className="w-4 h-4 text-neutral-800" />
                         </div>
                         <div className="min-w-0 space-y-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-xs font-bold text-neutral-400">0{area.rank}</span>
-                            <span className="font-mono text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 uppercase">
-                              {area.tag}
-                            </span>
-                            <span className="font-mono text-[11px] text-neutral-500">
-                              {area.pill}
-                            </span>
+                          <div className="font-mono text-[11px] text-emerald-800 font-medium">
+                            {area.pill}
                           </div>
                           <h3 className="text-base sm:text-lg font-bold text-neutral-950 tracking-tight m-0">
                             {area.title}
@@ -670,19 +639,19 @@ export default function ReplicasPage() {
                         >
                           <div className="px-5 pb-5 pt-4 border-t border-neutral-100 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                             <div className="space-y-1">
-                              <div className="font-mono text-[10px] text-neutral-400 uppercase font-bold">Observed Gap</div>
+                              <div className="font-mono text-[10px] text-neutral-400 uppercase font-bold">What I noticed</div>
                               <p className="text-neutral-700 leading-relaxed m-0">{area.observedProblem}</p>
                             </div>
                             <div className="space-y-1">
-                              <div className="font-mono text-[10px] text-neutral-400 uppercase font-bold">First Bet</div>
+                              <div className="font-mono text-[10px] text-neutral-400 uppercase font-bold">First move</div>
                               <p className="text-neutral-700 leading-relaxed m-0">{area.firstBet}</p>
                             </div>
                             <div className="space-y-1.5 bg-neutral-50 p-3 rounded border border-neutral-200/80">
                               <div className="font-mono text-[10px] text-neutral-500 uppercase font-bold">
-                                Week-1 Output · Effort {area.effort}/5 · Impact {area.impact}/5
+                                Week 1 output
                               </div>
                               <p className="text-neutral-900 font-medium leading-relaxed m-0">{area.week1Deliverable}</p>
-                              <p className="text-neutral-500 font-mono text-[11px] m-0">Target: {area.metric}</p>
+                              <p className="text-neutral-500 font-mono text-[11px] m-0">Goal: {area.metric}</p>
                             </div>
                           </div>
                         </motion.div>
@@ -693,29 +662,29 @@ export default function ReplicasPage() {
               })}
             </div>
 
-            {/* Collapsed Guardrails & Calibration */}
+            {/* Guardrails & Calibration */}
             <DisclosurePanel
               theme="light"
               title="Calibration: What I already respect vs. won't touch"
-              subtitle="Live product check (Nov 26) · /llm-info, customer proof & tone guardrails"
+              subtitle="Checked replicas.dev and docs.replicas.dev on Nov 26"
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="p-4 rounded bg-emerald-50/60 border border-emerald-200 space-y-1.5">
                   <div className="flex items-center gap-1.5 font-mono font-bold text-emerald-800">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                    <span>Already Strong on Replicas</span>
+                    <span>What&rsquo;s already strong</span>
                   </div>
                   <p className="text-neutral-700 leading-relaxed m-0">
-                    Sharp <code className="text-neutral-900">/llm-info</code> disambiguation (updated Nov 24 for Gemini), hard customer proof (Knowunity 50% PRs, Moda 100% team adoption / 500k+ mins, Parrot 23.5k jobs, Vela 3x reviews), and honest founder notes on X.
+                    Clear <code className="text-neutral-900">/llm-info</code> summary (updated Nov 24 for Gemini), hard customer proof (Knowunity 50% PRs, Moda 100% team adoption and 500k+ mins, Parrot 23.5k jobs, Vela 3x reviews), and direct founder notes on X.
                   </p>
                 </div>
                 <div className="p-4 rounded bg-neutral-50 border border-neutral-200 space-y-1.5">
                   <div className="flex items-center gap-1.5 font-mono font-bold text-neutral-800">
                     <ShieldCheck className="w-4 h-4 text-neutral-600" />
-                    <span>What I Won&rsquo;t Touch</span>
+                    <span>What I wouldn&rsquo;t touch</span>
                   </div>
                   <p className="text-neutral-700 leading-relaxed m-0">
-                    Won&apos;t add corporate spin over Connor &amp; Saai&apos;s writing, won&apos;t gate the $100 free trial behind a credit card, and won&apos;t invent metrics. Internal funnel numbers wait for analytics access.
+                    Won&apos;t put corporate polish over Connor &amp; Saai&apos;s voice, won&apos;t gate the $100 free trial behind a card, and won&apos;t invent metrics. Internal funnel numbers wait until you share analytics.
                   </p>
                 </div>
               </div>
@@ -733,7 +702,7 @@ export default function ReplicasPage() {
           <div className="max-w-5xl mx-auto space-y-8">
             <div>
               <span className="font-mono text-xs text-[#3eeba3] uppercase tracking-wider font-bold block mb-3">
-                02 · SEARCH &amp; AI DISCOVERY (GEO)
+                SEARCH &amp; AI DISCOVERY
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white m-0">
                 Missing in 70% of Buyer Searches
@@ -776,11 +745,11 @@ export default function ReplicasPage() {
               </div>
             </div>
 
-            {/* Crisp 2-Column Skim Box */}
+            {/* 2-Column Skim Box */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div className="bg-[#141414] border border-neutral-800 rounded-lg p-5 space-y-2">
                 <div className="font-mono text-[#3eeba3] font-bold uppercase text-[11px]">
-                  Where Replicas Wins Today (7 Text Hits)
+                  Where Replicas Shows Up (7 Text Hits)
                 </div>
                 <p className="text-neutral-300 leading-relaxed m-0">
                   GPU sandboxes (<strong className="text-white">#1</strong> via Modal, P21), Conductor alternatives (<strong className="text-white">#3</strong>, P6), Cursor Cloud alternatives (<strong className="text-white">#4</strong>, P11), Replit prod alternatives (P26), Sentry error-to-PR (P18), Linear/Slack triggers (P9), and multi-CLI switchers (P14).
@@ -788,7 +757,7 @@ export default function ReplicasPage() {
               </div>
               <div className="bg-[#141414] border border-neutral-800 rounded-lg p-5 space-y-2">
                 <div className="font-mono text-rose-400 font-bold uppercase text-[11px]">
-                  High-Intent Wedges Missing (21 Absent)
+                  Where You&rsquo;re Missing (21 Absent)
                 </div>
                 <p className="text-neutral-300 leading-relaxed m-0">
                   Jules Dec 31 shutdown (P5), Antigravity CLI / Gemini (P7), phone/voice &amp; iMessage texting (P8, P16), CI/PR auto-fix &amp; guided diff tours (P10, P28), OpenCode/Pi cloud VMs (P20), GitLab &amp; multi-repo (P17, P23), schedules/memory/snapshots (P22, P24, P25), Mac bridge (P29), API/MCP (P30).
@@ -802,7 +771,7 @@ export default function ReplicasPage() {
               <DisclosurePanel
                 theme="dark"
                 title="Inspect all 30 live Google prompts & 240 resolved citations"
-                badge="Batch 1 + Batch 2 · Real Output"
+                badge="30 Prompts"
                 subtitle="Filter by status or batch and expand any row to inspect exact resolved source URLs."
               >
                 <div className="space-y-4">
@@ -909,7 +878,7 @@ export default function ReplicasPage() {
               <DisclosurePanel
                 theme="dark"
                 title="Inspect 10-prompt 5-engine AI audit (Claude, ChatGPT, Grok, Perplexity, Google)"
-                badge="Manual 5-Engine Check"
+                badge="5 Engines"
                 subtitle="45 commercial slots checked across 5 engines (Cursor, Devin, OpenHands, Boxes.dev, Northflank)."
               >
                 <div className="space-y-5 text-xs">
@@ -975,7 +944,7 @@ export default function ReplicasPage() {
               <DisclosurePanel
                 theme="dark"
                 title="Inspect top cited domains & roundup outreach targets"
-                badge="Top 10 Root Domains + 5 High-Leverage Targets"
+                badge="Cited Domains"
                 subtitle="Where LLMs actually pull recommendations from across the 30 live prompts."
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
@@ -1026,7 +995,7 @@ export default function ReplicasPage() {
           <div className="max-w-5xl mx-auto space-y-8">
             <div>
               <span className="font-mono text-xs text-emerald-800 uppercase tracking-wider font-bold block mb-3">
-                03 · POSITIONING, GEMINI &amp; CHANNELS
+                POSITIONING &amp; CHANNELS
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 m-0">
                 Voice Positioning, Gemini &amp; Channels
@@ -1036,27 +1005,27 @@ export default function ReplicasPage() {
               </p>
             </div>
 
-            {/* 2 Crisp Narrative Cards */}
+            {/* 2 Narrative Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold uppercase text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                    Voice &amp; Mobile v2 Wedge
+                  <span className="font-mono text-[11px] font-medium text-emerald-800">
+                    Mobile v2 + Nov 18 Texting
                   </span>
                   <Mic className="w-4 h-4 text-emerald-700" />
                 </div>
                 <h3 className="text-lg font-bold text-neutral-950 m-0">
-                  Ship While Doing Chores, Walking the Dog, or on Commute / Transit
+                  Ship While Doing Chores, Walking the Dog, or on Your Commute
                 </h3>
                 <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
-                  Symbol-accurate hands-free voice dictation (20 min, knows repo identifiers like <code className="text-neutral-900">useBillingPeriod</code>), iMessage/RCS Manager texting (Nov 18), and 1-tap Face ID PR merges (Nov 12) already ship. Frame video demos safely around doing chores, walking the dog, or grabbing coffee while keeping commute and transit in the copy.
+                  Dictation handles up to 20 minutes of voice input and knows your repo&apos;s symbol names, alongside 1-tap Face ID PR merges (Nov 12) and iMessage/RCS Manager texting (Nov 18). Short 30-second clips doing chores, walking the dog, or grabbing coffee (plus commute and transit copy) make that pitch land right away.
                 </p>
               </div>
 
               <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold uppercase text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                    Nov 24-25 Launch · Dec 31 Hook
+                  <span className="font-mono text-[11px] font-medium text-emerald-800">
+                    Nov 24 Antigravity Launch · Dec 31 Sunset
                   </span>
                   <Sparkles className="w-4 h-4 text-emerald-700" />
                 </div>
@@ -1064,7 +1033,16 @@ export default function ReplicasPage() {
                   Antigravity CLI (agy) in Cloud VMs + Jules Capture
                 </h3>
                 <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
-                  <code className="text-neutral-900">replicas gemini-auth</code> runs Google&apos;s <code className="text-neutral-900">agy</code> (<code className="text-neutral-900">Gemini 3.8 Flash</code> &amp; <code className="text-neutral-900">Gemini 4 Neon/Carbon/Argon/Hydrogen</code>) on your existing Google subs, as{" "}
+                  <code className="text-neutral-900">replicas gemini-auth</code> runs Google&apos;s <code className="text-neutral-900">agy</code> CLI with{" "}
+                  <a
+                    href="https://docs.replicas.dev/features/coding-agents/gemini"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-800 underline hover:text-emerald-950"
+                  >
+                    Gemini 3.8 Flash, Gemini 4 Neon, and the other Antigravity models
+                  </a>{" "}
+                  on your Google subscription, as{" "}
                   <a
                     href="https://x.com/connortbot/status/2125462881215070292"
                     target="_blank"
@@ -1072,8 +1050,8 @@ export default function ReplicasPage() {
                     className="text-emerald-800 underline hover:text-emerald-950"
                   >
                     @connortbot noted Nov 25
-                  </a>{" "}
-                  during the T3Code debate. Update Nov 7 <code className="text-neutral-900">jules-alternatives</code> &amp; ship <code className="text-neutral-900">migrate/jules</code> before Dec 31.
+                  </a>
+                  . The Nov 7 <code className="text-neutral-900">jules-alternatives</code> comparison still marks Antigravity CLI as local-only, so updating that page and shipping a <code className="text-neutral-900">migrate/jules</code> guide catches teams leaving before Dec 31.
                 </p>
               </div>
             </div>
@@ -1096,13 +1074,13 @@ export default function ReplicasPage() {
               <DisclosurePanel
                 theme="light"
                 title="Expand 3 ready-to-ship drafts (X post · LinkedIn CTO post · Gemini/Jules CLI)"
-                badge="Copy-Ready"
+                badge="3 Drafts"
                 subtitle="Tuned to verified metrics, exact handles (@replicasdev, @connortbot, @SaaiArora, linkedin.com/company/replicas), and live CLI commands."
               >
                 <div className="space-y-4 text-xs">
                   <div className="p-4 rounded border border-neutral-200 bg-neutral-50 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono font-bold text-neutral-800">ASSET 1 · X (@replicasdev)</span>
+                      <span className="font-mono font-bold text-neutral-800">X Draft (@replicasdev)</span>
                       <CopyButton text={voiceXThreadText} label="Copy X Post" />
                     </div>
                     <div className="text-neutral-800 whitespace-pre-line leading-relaxed">{voiceXThreadText}</div>
@@ -1110,7 +1088,7 @@ export default function ReplicasPage() {
 
                   <div className="p-4 rounded border border-neutral-200 bg-neutral-50 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono font-bold text-neutral-800">ASSET 2 · LINKEDIN (company/replicas)</span>
+                      <span className="font-mono font-bold text-neutral-800">LinkedIn Draft (company/replicas)</span>
                       <CopyButton text={linkedinPostText} label="Copy LinkedIn" />
                     </div>
                     <div className="text-neutral-800 whitespace-pre-line leading-relaxed">{linkedinPostText}</div>
@@ -1118,7 +1096,7 @@ export default function ReplicasPage() {
 
                   <div className="p-4 rounded border border-neutral-800 bg-neutral-900 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono font-bold text-[#3eeba3]">ASSET 3 · GEMINI (AGY) &amp; JULES CLI</span>
+                      <span className="font-mono font-bold text-[#3eeba3]">Gemini (agy) &amp; Jules CLI</span>
                       <CopyButton text={geminiJulesText} label="Copy CLI" />
                     </div>
                     <pre className="font-mono text-[11px] text-neutral-200 whitespace-pre-wrap m-0 leading-relaxed">{geminiJulesText}</pre>
@@ -1172,7 +1150,7 @@ export default function ReplicasPage() {
           <div className="max-w-5xl mx-auto space-y-8">
             <div>
               <span className="font-mono text-xs text-[#3eeba3] uppercase tracking-wider font-bold block mb-3">
-                04 · EXPERIMENTS, SF MEETS &amp; LOCATION FIT
+                EXPERIMENTS &amp; LOGISTICS
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white m-0">
                 Experiments, SF Dinners &amp; Location Fit
@@ -1182,13 +1160,12 @@ export default function ReplicasPage() {
               </p>
             </div>
 
-            {/* 2 Clean Pillar Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
               <div className="bg-[#141414] border border-neutral-800 rounded-lg p-6 space-y-2">
-                <div className="font-mono text-[#3eeba3] uppercase font-bold text-[11px]">Experiments &amp; SF Events</div>
-                <h3 className="text-base font-bold text-white m-0">Kill Rules + 25-Dev Dinners</h3>
+                <div className="font-mono text-[#3eeba3] uppercase font-bold text-[11px]">Experiments &amp; SF Dinners</div>
+                <h3 className="text-base font-bold text-white m-0">Cutoffs + 25-Dev Dinners</h3>
                 <p className="text-neutral-300 leading-relaxed m-0">
-                  Every test has a cutoff rule before launch. Run weekly online experiments alongside monthly 25-engineer SF dinners (building on June&apos;s 220-dev hackathon).
+                  Every test has a cutoff rule before launch. Run weekly online experiments alongside monthly 25-engineer SF dinners, building on June&apos;s 220-dev hackathon.
                 </p>
               </div>
 
@@ -1206,7 +1183,7 @@ export default function ReplicasPage() {
               <DisclosurePanel
                 theme="dark"
                 title="Expand 4 ranked experiments with decision / kill rules"
-                badge="No Vanity Metrics"
+                badge="Weekly Cadence"
                 subtitle="Each experiment ships with an explicit owner, primary metric, and kill criterion."
               >
                 <div className="overflow-x-auto border border-neutral-800 rounded-lg">
@@ -1281,7 +1258,7 @@ export default function ReplicasPage() {
           <div className="max-w-5xl mx-auto space-y-8">
             <div>
               <span className="font-mono text-xs text-[#3eeba3] uppercase tracking-wider font-bold block mb-3">
-                05 · PRO BONO TRIAL TASK · FOUNDING GROWTH
+                PRO BONO TRIAL TASK
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white m-0">
                 Give Me a Pro Bono Trial Task
@@ -1295,20 +1272,20 @@ export default function ReplicasPage() {
               {[
                 {
                   id: "A",
-                  tag: "GEO + JULES WINDOW",
-                  title: "Option A: Jules/Gemini & Peer Comparisons",
+                  tag: "Option A",
+                  title: "Jules/Gemini & Peer Comparisons",
                   desc: "Update /resources/jules-alternatives for agy, draft docs/migrate/jules before Dec 31, and ship Boxes.dev & Northflank comparisons.",
                 },
                 {
                   id: "B",
-                  tag: "VOICE + CHANNELS",
-                  title: "Option B: Voice Clips, LinkedIn & Reddit",
+                  tag: "Option B",
+                  title: "Voice Clips, LinkedIn & Reddit",
                   desc: "3 hands-free 'chores, walking the dog & coffee run' clips (with commute/transit copy + Gemini 4 Neon) for @replicasdev, LinkedIn CTO posts, and Reddit replies.",
                 },
                 {
                   id: "C",
-                  tag: "COMMUNITY + SF ICP",
-                  title: "Option C: SF Agent Architecture Night Kit",
+                  tag: "Option C",
+                  title: "SF Agent Architecture Night Kit",
                   desc: "Complete SF Agent Architecture Night Luma kit (25 vetted engineering leaders, table discussion prompts, and run-of-show).",
                 },
               ].map((opt) => (
@@ -1384,10 +1361,9 @@ export default function ReplicasPage() {
               title="Applicant background"
               subtitle="Built Hope (43-tool FastMCP agent w/ lock-screen approvals), co-founded Hackhive, closed Hackfinity sponsors & co-led ops for 3,000+ SRMIST attendees."
             >
-              <div className="space-y-1.5 text-xs text-emerald-100/90 leading-relaxed">
-                <div className="font-mono text-[#3eeba3] uppercase text-[11px] font-bold">Builder + Community</div>
+              <div className="space-y-3 text-xs text-emerald-100/90 leading-relaxed">
                 <p className="m-0">
-                  Built <strong>Hope</strong> (Cloud Gemini + Edge Ollama executive agent operating 43 FastMCP tools with lock-screen approvals), <strong>Portman</strong> (VS Code port manager), and <strong>JobPulse</strong> (Chrome MV3 funnel extension). Co-founded <strong>Hackhive</strong>, served as Livewires VP (40+ members), closed 3 sponsors for Hackfinity 1.0, and co-managed 350+ volunteers for 3,000+ attendees at SRMIST Symposium.{" "}
+                  I built <strong>Hope</strong> (Cloud Gemini + Edge Ollama agent with 43 FastMCP tools and lock-screen approvals), <strong>Portman</strong> (VS Code port manager), and <strong>JobPulse</strong> (Chrome MV3 extension). On the community side, I co-founded <strong>Hackhive</strong>, served as Livewires VP (40+ members), closed 3 sponsors for Hackfinity 1.0, and co-managed 350+ volunteers for 3,000+ attendees at SRMIST Symposium.{" "}
                   <a
                     href="https://alexjobbrighten.vercel.app"
                     target="_blank"
@@ -1397,10 +1373,9 @@ export default function ReplicasPage() {
                     View full portfolio ↗
                   </a>
                 </p>
-              </div>
-              <div className="mt-4 pt-3 border-t border-emerald-800/60 text-xs text-emerald-200/85 italic leading-relaxed">
-                <span className="not-italic font-mono text-[#3eeba3] font-bold uppercase text-[10px] mr-2">P.S. on Shipping Speed:</span>
-                Every time I thought this page was done, you dropped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity &amp; Gemini (Nov 24) and dated half my drafts. Trying to market for a team that ships this fast is the exact kind of startup I want to join.
+                <p className="m-0 pt-3 border-t border-emerald-800/60 text-emerald-200/85 italic">
+                  Side note: every time I thought this page was finished, you dropped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity &amp; Gemini (Nov 24) and dated half my drafts. Trying to do growth for a team that ships this fast is the exact startup I want to join.
+                </p>
               </div>
             </DisclosurePanel>
           </div>

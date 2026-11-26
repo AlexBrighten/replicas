@@ -5,7 +5,7 @@ export const siteConfig = {
   title: "Alex Job A | Founding Growth Application for Replicas",
   shortTitle: "Alex Job A | Founding Growth (Replicas)",
   description:
-    "Unprompted Founding Growth teardown for Replicas (YC P26): GEO against Cursor, Devin, OpenHands & cloud-VM peers (Boxes.dev, Northflank, Murmur), Gemini (Antigravity CLI) & Jules capture, X/LinkedIn/Reddit distribution, and voice-first positioning.",
+    "An unprompted Founding Growth memo for Replicas covering AI search visibility, Gemini in cloud VMs before Jules shuts down Dec 31, and voice/mobile workflows.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL

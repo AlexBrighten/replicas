@@ -7,11 +7,11 @@ const FOOTER_COLUMNS = [
   {
     title: "Sections",
     links: [
-      { label: "01 What I'd Own", href: "#what-i-would-own" },
-      { label: "02 AI Discovery (30 Prompts)", href: "#search-and-ai-discovery" },
-      { label: "03 Launches, Voice & Channels", href: "#launches" },
-      { label: "04 Experiments & SF Fit", href: "#experiments" },
-      { label: "05 Pro Bono Trial Task", href: "#offer" },
+      { label: "What I'd Own", href: "#what-i-would-own" },
+      { label: "AI Discovery (30 Prompts)", href: "#search-and-ai-discovery" },
+      { label: "Launches & Channels", href: "#launches" },
+      { label: "Experiments & Location", href: "#experiments" },
+      { label: "Pro Bono Trial", href: "#offer" },
     ],
   },
   {
@@ -89,11 +89,11 @@ export default function FooterSection({ onOpenCommandPalette }) {
                 </span>
               </div>
               <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed max-w-md font-normal m-0">
-                An unprompted Founding Growth application for Replicas covering GEO vs. Cursor, Devin, OpenHands &amp; Boxes.dev/Northflank, Gemini (Antigravity CLI) capture, X/LinkedIn/Reddit distribution, and voice-first positioning.
+                An unprompted Founding Growth note for Connor and Saai covering AI search gaps, Google&apos;s Dec 31 Jules window, X/LinkedIn/Reddit distribution, and phone-first coding clips.
               </p>
               <div className="flex items-center gap-2 mt-4 font-mono text-xs text-neutral-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Founding Growth · Remote start, SF community visits, ready to relocate w/ visa sponsor</span>
+                <span>Remote first, SF visits now, ready to relocate w/ visa sponsor</span>
               </div>
             </div>
 
@@ -158,16 +158,14 @@ export default function FooterSection({ onOpenCommandPalette }) {
 
         </div>
 
-        {/* Verification Metadata & Method Strip */}
-        <div className="pt-6 mt-8 border-t border-white/10 text-xs text-neutral-400 font-mono flex flex-col md:flex-row md:items-center justify-between gap-3">
+        {/* Audit note */}
+        <div className="pt-6 mt-8 border-t border-white/10 text-xs text-neutral-400 flex flex-col md:flex-row md:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#3eeba3]" />
-            <span>Last Checked: <strong className="text-white">November 26, 2026</strong></span>
-            <span className="text-neutral-600">·</span>
-            <span>30 live Google prompts (240 unique URLs) + 10-prompt 5-engine manual audit</span>
+            <span>Checked Nov 26, 2026 against <span className="text-white">replicas.dev</span>, <span className="text-white">docs.replicas.dev</span>, and 30 Google queries.</span>
           </div>
-          <div className="text-neutral-500 text-[11px]">
-            Synced to live docs: /llm-info, Gemini (agy) Nov 24, Mobile v2 Nov 12, Texting Nov 18, Jules Dec 31 sunset
+          <div className="text-neutral-500 text-xs">
+            Built by Alex Job A. (alexjoba.dev@gmail.com)
           </div>
         </div>
 
