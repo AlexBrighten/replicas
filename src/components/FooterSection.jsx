@@ -7,10 +7,10 @@ const FOOTER_COLUMNS = [
   {
     title: "Sections",
     links: [
-      { label: "What I'd Own", href: "#what-i-would-own" },
-      { label: "AI Discovery (30 Prompts)", href: "#search-and-ai-discovery" },
-      { label: "Launches & Channels", href: "#launches" },
-      { label: "Experiments & Location", href: "#experiments" },
+      { label: "Track Record & Priorities", href: "#what-i-would-own" },
+      { label: "AI Discovery (7/30)", href: "#search-and-ai-discovery" },
+      { label: "Distribution & Channels", href: "#launches" },
+      { label: "Logistics & SF Dinners", href: "#experiments" },
       { label: "Pro Bono Trial", href: "#offer" },
     ],
   },

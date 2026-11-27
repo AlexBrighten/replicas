@@ -48,12 +48,12 @@ const NAV_ITEMS = [
     icon: Search,
   },
   {
-    label: "Launches & Voice",
+    label: "Distribution",
     href: "#launches",
     icon: Rocket,
   },
   {
-    label: "Experiments & SF",
+    label: "Logistics & SF",
     href: "#experiments",
     icon: Users,
   },

@@ -15,14 +15,7 @@ import {
 } from "@/data/liveAudit30";
 import {
   ChevronDown,
-  Users,
-  Search,
-  CheckCircle2,
-  ShieldCheck,
   Mail,
-  Mic,
-  Sparkles,
-  MessageSquare,
   ExternalLink,
 } from "lucide-react";
 
@@ -129,73 +122,43 @@ const DEFAULT_ACTIVE_AGENT_TILES = {
 const OWNERSHIP_AREAS = [
   {
     id: "gemini-jules",
+    label: "Gemini & Jules · Dec 31",
     title: "Catch teams leaving Google Jules before Dec 31",
-    summary:
-      "Google shuts down Jules on Dec 31 and tells teams to use Antigravity locally. Replicas shipped cloud agy on Nov 24, yet /resources/jules-alternatives still omits Gemini and docs don't have a Jules migration guide.",
-    pill: "Gemini & Jules · Dec 31",
-    observedProblem:
-      "Replicas launched Google Antigravity CLI (agy) in cloud VMs on Nov 24, but your Nov 7 /resources/jules-alternatives page still says Antigravity CLI only runs on a developer's machine and leaves out Gemini. Your docs also have a Conductor migration page with no Jules equivalent yet.",
-    firstBet:
-      "Update /resources/jules-alternatives for cloud agy and Gemini 4 Neon, ship docs/migrate/jules before Dec 31, push @connortbot's Nov 25 'bring your Google subs' X post further, and reply to the roundups already ranking for P5 and P7.",
-    metric: "Roundup inclusion + Jules migration signups before Dec 31",
-    week1Deliverable: "Updated Jules comparison copy, migrate/jules draft, and outreach notes to cited roundup authors.",
-    icon: Sparkles,
+    action:
+      "Update your Nov 7 /resources/jules-alternatives page (still marks Antigravity CLI as local-only), ship docs/migrate/jules for cloud agy, amplify @connortbot's Nov 25 thread, and reply to ranking roundups (P5, P7).",
+    deliverable: "Updated Jules copy + migrate/jules draft",
   },
   {
     id: "geo-competitors",
-    title: "Show up in AI recommendations outside Google",
-    summary:
-      "Replicas shows up in answer text on 7 of 30 live Google prompts (missing 21 of 30) and 0 of 18 commercial slots on Claude and ChatGPT, losing seats to Cursor, Devin, OpenHands, Boxes.dev, and Northflank.",
-    pill: "AI Discovery · 7/30 Google",
-    observedProblem:
-      "Google Grounded Search names Replicas in 7 of 30 buyer prompts, missing workflow searches like iMessage texting, GitLab MRs, OpenCode/Pi cloud VMs, CI auto-fix, and API/MCP. Across a 10-prompt check on 5 AI engines (45 commercial slots), Replicas gets 6 vs. Cursor (30), Devin (21), OpenHands (12), Murmur (7), Boxes.dev (6), and Northflank (6).",
-    firstBet:
-      "Publish missing peer comparisons (/resources/replicas-vs-boxes-dev, vs-northflank, vs-murmur) and get Replicas into the third-party domains LLMs cite most (GitHub awesome lists, Dev.to, Northflank, Macroscope, Paradev).",
-    metric: "Move Google text hits past 7/30 and get off 0/18 on Claude and ChatGPT",
-    week1Deliverable: "Boxes.dev & Northflank comparison drafts + prioritized outreach list of cited third-party pages.",
-    icon: Search,
+    label: "AI Discovery · 7/30 Google · 0/18 GPT/Claude",
+    title: "Close the 21/30 prompt gap outside Google",
+    action:
+      "Publish missing comparisons (vs-boxes-dev, vs-northflank, vs-murmur) and place Replicas in the third-party domains LLMs cite most (GitHub awesome lists, Dev.to, Northflank, Macroscope, Google AI Forum).",
+    deliverable: "Boxes.dev & Northflank comparisons + outreach queue",
   },
   {
     id: "voice-positioning",
-    title: "Own 'Ship while doing chores or on your commute' with Voice + Mobile v2",
-    summary:
-      "Dictation up to 20 min that knows your repo's symbol names, iMessage/RCS Manager texting (Nov 18), and 1-tap Face ID merges (Nov 12) are already live, yet most developers still think coding from your phone requires a laptop awake at home.",
-    pill: "Voice & Mobile v2",
-    observedProblem:
-      "Live Google answers for phone and voice coding (P8) still warn developers that 'your host computer must remain powered on and awake,' and iMessage queries (P16) return DIY SMS APIs like Sendblue with zero mention of Replicas.",
-    firstBet:
-      "Shoot unscripted 30-second iPhone-to-PR clips framed around doing chores, walking the dog, or grabbing coffee while keeping commute and transit wording in X (@replicasdev), LinkedIn, and /mobile copy.",
-    metric: "Mobile-triggered workspaces & clip-driven signups",
-    week1Deliverable: "3 unscripted phone/voice demo scripts + updated /mobile angle copy.",
-    icon: Mic,
+    label: "Distribution · Chores & Commute",
+    title: "Turn 'chores & commute' mobile PRs into a repeatable distribution loop",
+    action:
+      "Google and Reddit answers (P8, P16) still warn devs to keep their laptop awake. Seed raw 30s phone-in-hand clips on @replicasdev (chores, dog walks, coffee runs + commute copy) directly into those live threads.",
+    deliverable: "3 unscripted clip scripts + live Reddit replies",
   },
   {
     id: "channels",
-    title: "Keep X casual and direct; wake up LinkedIn and Reddit",
-    summary:
-      "@replicasdev, @connortbot (CEO), and @SaaiArora (CTO) do well on X with honest shipping notes, while LinkedIn is quiet for $200+ Team buyers and Reddit (5 of 30 Google citations) lacks active Replicas answers.",
-    pill: "X, LinkedIn & Reddit",
-    observedProblem:
-      "Reddit shows up in 5 of 30 live Google searches (r/ClaudeAI, r/AI_Agents, r/conductorbuild, r/cursor) without Replicas weighing in, and LinkedIn isn't turning Knowunity, Moda, Parrot, and Vela proof into CTO conversations.",
-    firstBet:
-      "Keep X fast and release-led, turn verified customer results into weekly LinkedIn posts for engineering leaders, and answer technical questions directly in live Reddit threads while keeping r/replicas useful as an FAQ hub.",
-    metric: "LinkedIn team demos + organic Reddit signups",
-    week1Deliverable: "2 LinkedIn customer posts + 5 helpful, non-promotional replies in active Reddit threads.",
-    icon: MessageSquare,
+    label: "Channels · X, LinkedIn & Reddit",
+    title: "Keep X unpolished; wake up LinkedIn and Reddit",
+    action:
+      "Match Connor and Saai's direct release style on X, put verified Knowunity, Moda, Parrot & Vela numbers in front of CTOs on LinkedIn, and answer live questions across ranking Reddit threads + r/replicas.",
+    deliverable: "2 CTO LinkedIn posts + 5 technical Reddit replies",
   },
   {
     id: "sf-events",
-    title: "Turn June's SF hackathon crowd into monthly founder dinners",
-    summary:
-      "Replicas drew 220 registered developers to its June SF hackathon. Build on that pull with monthly 25-engineer SF dinners to turn technical curiosity into Team and Enterprise pilots.",
-    pill: "SF Dinners · 220-dev hackathon",
-    observedProblem:
-      "Replicas proved strong SF pull in June with 220 registered developers, yet there isn't a recurring curated CTO/staff-engineer dinner series turning that local crowd into enterprise pipeline.",
-    firstBet:
-      "Host monthly 25-person SF Agent Architecture Night dinners built around real production failure modes and live multi-agent demos instead of slides.",
-    metric: "Qualified SF enterprise pilots per dinner",
-    week1Deliverable: "SF Agent Night Luma template, guest vetting criteria, and run-of-show.",
-    icon: Users,
+    label: "SF Community · 220-Dev Hackathon Pull",
+    title: "Turn June's SF hackathon interest into monthly 25-dev dinners",
+    action:
+      "Run monthly 25-engineer SF Agent Architecture Night dinners around real production failures and live workflow demos instead of slides to build Team and Enterprise pipeline.",
+    deliverable: "SF Agent Night Luma template + guest filter",
   },
 ];
 
@@ -312,7 +275,7 @@ const EVENT_RUN_OF_SHOW = [
 
 export default function ReplicasPage() {
   const [heroTiles, setHeroTiles] = useState(DEFAULT_ACTIVE_AGENT_TILES);
-  const [expandedPriority, setExpandedPriority] = useState(null);
+  const [auditTab, setAuditTab] = useState("prompts");
   const [liveStatusFilter, setLiveStatusFilter] = useState("all");
   const [liveBatchFilter, setLiveBatchFilter] = useState("all");
   const [expandedUrlIds, setExpandedUrlIds] = useState({});
@@ -568,155 +531,114 @@ export default function ReplicasPage() {
         </section>
 
         {/* ============================================================ */}
-        {/* 01. WHAT I'D OWN (Minimal Skim Cards + Click-to-Expand Spec) */}
+        {/* TRACK RECORD & WHAT I'D OWN (Scannable Top Strip + 5 Bets)   */}
         {/* ============================================================ */}
         <section
           id="what-i-would-own"
-          className="w-full bg-[#fafaf9] text-neutral-900 border-t border-neutral-200 py-16 sm:py-24 scroll-mt-14 font-sans"
+          className="w-full bg-[#fafaf9] text-neutral-900 border-t border-neutral-200 py-14 sm:py-20 scroll-mt-14 font-sans"
         >
           <span id="executive-summary" className="scroll-mt-16" />
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div>
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
-                <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
-                <span>WHAT I&rsquo;D OWN</span>
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            {/* Track Record Surfaced Upfront */}
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold">
+                  <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
+                  <span>WHY I CAN SHIP THIS</span>
+                </div>
+                <a
+                  href="https://alexjobbrighten.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-xs text-emerald-800 hover:text-emerald-950 underline inline-flex items-center gap-1"
+                >
+                  <span>Full portfolio</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-950 leading-tight m-0">
-                Five Growth Priorities
-              </h2>
-              <p className="text-sm sm:text-base text-neutral-600 max-w-2xl mt-2 leading-relaxed m-0">
-                Click any row for week-1 deliverables.
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+                <div className="bg-white border border-neutral-200 rounded-lg p-4 space-y-1.5 shadow-2xs">
+                  <div className="font-mono text-[11px] text-emerald-800 font-semibold">Built Hope AI Agent &amp; Dev Tools</div>
+                  <p className="text-neutral-700 leading-relaxed m-0">
+                    Built <strong>Hope</strong> (Cloud Gemini + Edge Ollama agent running 43 FastMCP tools with lock-screen approvals), <strong>Portman</strong> (VS Code port manager), and <strong>JobPulse</strong> (Chrome extension).
+                  </p>
+                </div>
+
+                <div className="bg-white border border-neutral-200 rounded-lg p-4 space-y-1.5 shadow-2xs">
+                  <div className="font-mono text-[11px] text-emerald-800 font-semibold">Hackhive &amp; 3,000+ Attendees</div>
+                  <p className="text-neutral-700 leading-relaxed m-0">
+                    Co-founded <strong>Hackhive</strong>, closed 3 sponsors for Hackfinity 1.0, served as Livewires VP (40+ members), and co-managed 350+ volunteers for <strong>3,000+ attendees</strong> at SRMIST Symposium.
+                  </p>
+                </div>
+
+                <div className="bg-white border border-neutral-200 rounded-lg p-4 space-y-1.5 shadow-2xs">
+                  <div className="font-mono text-[11px] text-emerald-800 font-semibold">Full SF Hours + Community Ops</div>
+                  <p className="text-neutral-700 leading-relaxed m-0">
+                    Starting remote first on full SF hours while visa logistics settle, available to fly into SF for community meets now, and happy to relocate full-time with visa sponsorship.
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-xs text-neutral-500 italic m-0">
+                Side note: every time I thought this note was finished, you shipped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity (Nov 24) and dated half my drafts. Trying to do growth for a team that ships that fast is why I&rsquo;m pitching.
               </p>
             </div>
 
-            {/* 5 Priority Cards */}
-            <div className="space-y-3">
-              {OWNERSHIP_AREAS.map((area) => {
-                const Icon = area.icon;
-                const isOpen = expandedPriority === area.id;
-                return (
-                  <div
-                    key={area.id}
-                    className="bg-white border border-neutral-200 rounded-lg transition-colors hover:border-[#3eeba3]/80 shadow-2xs"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setExpandedPriority(isOpen ? null : area.id)}
-                      aria-expanded={isOpen}
-                      className="w-full p-5 flex items-start justify-between gap-4 text-left cursor-pointer"
-                    >
-                      <div className="flex items-start gap-3.5 min-w-0">
-                        <div className="w-9 h-9 rounded-md bg-neutral-100 border border-neutral-200 flex items-center justify-center shrink-0 mt-0.5">
-                          <Icon className="w-4 h-4 text-neutral-800" />
-                        </div>
-                        <div className="min-w-0 space-y-1">
-                          <div className="font-mono text-[11px] text-emerald-800 font-medium">
-                            {area.pill}
-                          </div>
-                          <h3 className="text-base sm:text-lg font-bold text-neutral-950 tracking-tight m-0">
-                            {area.title}
-                          </h3>
-                          <p className="text-xs sm:text-[13px] text-neutral-600 leading-relaxed m-0">
-                            {area.summary}
-                          </p>
-                        </div>
-                      </div>
-
-                      <span className="shrink-0 inline-flex items-center gap-1 font-mono text-[11px] text-neutral-500 uppercase font-semibold pt-1">
-                        <span className="hidden sm:inline">{isOpen ? "Hide" : "Plan"}</span>
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
-                      </span>
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2, ease: "easeOut" }}
-                          className="overflow-hidden"
-                        >
-                          <div className="px-5 pb-5 pt-4 border-t border-neutral-100 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                            <div className="space-y-1">
-                              <div className="font-mono text-[10px] text-neutral-400 uppercase font-bold">What I noticed</div>
-                              <p className="text-neutral-700 leading-relaxed m-0">{area.observedProblem}</p>
-                            </div>
-                            <div className="space-y-1">
-                              <div className="font-mono text-[10px] text-neutral-400 uppercase font-bold">First move</div>
-                              <p className="text-neutral-700 leading-relaxed m-0">{area.firstBet}</p>
-                            </div>
-                            <div className="space-y-1.5 bg-neutral-50 p-3 rounded border border-neutral-200/80">
-                              <div className="font-mono text-[10px] text-neutral-500 uppercase font-bold">
-                                Week 1 output
-                              </div>
-                              <p className="text-neutral-900 font-medium leading-relaxed m-0">{area.week1Deliverable}</p>
-                              <p className="text-neutral-500 font-mono text-[11px] m-0">Goal: {area.metric}</p>
-                            </div>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Guardrails & Calibration */}
-            <DisclosurePanel
-              theme="light"
-              title="Calibration: What I already respect vs. won't touch"
-              subtitle="Checked replicas.dev and docs.replicas.dev on Nov 26"
-            >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="p-4 rounded bg-emerald-50/60 border border-emerald-200 space-y-1.5">
-                  <div className="flex items-center gap-1.5 font-mono font-bold text-emerald-800">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                    <span>What&rsquo;s already strong</span>
-                  </div>
-                  <p className="text-neutral-700 leading-relaxed m-0">
-                    Clear <code className="text-neutral-900">/llm-info</code> summary (updated Nov 24 for Gemini), hard customer proof (Knowunity 50% PRs, Moda 100% team adoption and 500k+ mins, Parrot 23.5k jobs, Vela 3x reviews), and direct founder notes on X.
-                  </p>
-                </div>
-                <div className="p-4 rounded bg-neutral-50 border border-neutral-200 space-y-1.5">
-                  <div className="flex items-center gap-1.5 font-mono font-bold text-neutral-800">
-                    <ShieldCheck className="w-4 h-4 text-neutral-600" />
-                    <span>What I wouldn&rsquo;t touch</span>
-                  </div>
-                  <p className="text-neutral-700 leading-relaxed m-0">
-                    Won&apos;t put corporate polish over Connor &amp; Saai&apos;s voice, won&apos;t gate the $100 free trial behind a card, and won&apos;t invent metrics. Internal funnel numbers wait until you share analytics.
-                  </p>
-                </div>
+            {/* Five Growth Priorities (Flat Scannable Rows, Zero Accordions) */}
+            <div className="space-y-4 pt-2 border-t border-neutral-200">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 m-0">
+                  Five Things I&rsquo;d Own First
+                </h2>
+                <p className="text-xs sm:text-sm text-neutral-600 mt-1 m-0">
+                  What moves signups fastest over the next 30 days.
+                </p>
               </div>
-            </DisclosurePanel>
+
+              <div className="divide-y divide-neutral-200 bg-white border border-neutral-200 rounded-lg shadow-2xs">
+                {OWNERSHIP_AREAS.map((area) => (
+                  <div key={area.id} className="p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-3">
+                    <div className="space-y-1 max-w-2xl">
+                      <div className="font-mono text-[11px] text-emerald-800 font-medium">{area.label}</div>
+                      <h3 className="text-sm sm:text-base font-bold text-neutral-950 m-0">{area.title}</h3>
+                      <p className="text-xs sm:text-[13px] text-neutral-600 leading-relaxed m-0">{area.action}</p>
+                    </div>
+                    <div className="shrink-0 md:text-right font-mono text-[11px] text-neutral-500 bg-neutral-50 px-2.5 py-1.5 rounded border border-neutral-200/80 self-start">
+                      Week 1: {area.deliverable}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
         {/* ============================================================ */}
-        {/* 02. SEARCH & AI DISCOVERY (Skim KPIs + Hidden 30-Prompt Audit)*/}
+        {/* SEARCH & AI DISCOVERY (Headline Stats + Single Tabbed Drawer) */}
         {/* ============================================================ */}
         <section
           id="search-and-ai-discovery"
-          className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-neutral-800 bg-[#0d0d0d] text-[#ededed] scroll-mt-14 font-sans"
+          className="w-full py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-800 bg-[#0d0d0d] text-[#ededed] scroll-mt-14 font-sans"
         >
-          <div className="max-w-5xl mx-auto space-y-8">
+          <div className="max-w-5xl mx-auto space-y-6">
             <div>
-              <span className="font-mono text-xs text-[#3eeba3] uppercase tracking-wider font-bold block mb-3">
+              <span className="font-mono text-xs text-[#3eeba3] uppercase tracking-wider font-bold block mb-2.5">
                 SEARCH &amp; AI DISCOVERY
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white m-0">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white m-0">
                 Missing in 70% of Buyer Searches
               </h2>
-              <p className="text-neutral-400 text-sm sm:text-base max-w-2xl mt-2 leading-relaxed m-0">
-                Tested across <strong className="text-white">30 brand-neutral prompts</strong> live on Google Grounded Search (240 unique URLs, Nov 26), plus a manual 10-prompt check across Claude, ChatGPT, Grok, Perplexity, and Google.
+              <p className="text-neutral-400 text-xs sm:text-sm max-w-2xl mt-1.5 leading-relaxed m-0">
+                30 brand-neutral prompts on live Google Grounded Search (Nov 26) + 10-prompt check across Claude, ChatGPT, Grok, Perplexity, and Google.
               </p>
             </div>
 
             {/* 3 Clean Headline Metrics */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-[#141414] border border-neutral-800 rounded-lg p-5">
-                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">Live Google Search (30 Prompts)</div>
-                <div className="text-3xl font-bold text-white font-mono mt-2">
+              <div className="bg-[#141414] border border-neutral-800 rounded-lg p-4">
+                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">Live Google Search</div>
+                <div className="text-2xl sm:text-3xl font-bold text-white font-mono mt-1.5">
                   {LIVE_30_SUMMARY.mentionedCount} <span className="text-sm font-normal text-neutral-500">/ {LIVE_30_SUMMARY.totalPrompts} text</span>
                 </div>
                 <div className="font-mono text-xs text-amber-400 mt-1">
@@ -724,9 +646,9 @@ export default function ReplicasPage() {
                 </div>
               </div>
 
-              <div className="bg-[#141414] border border-neutral-800 rounded-lg p-5">
-                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">Claude &amp; ChatGPT (10-Prompt Check)</div>
-                <div className="text-3xl font-bold text-rose-400 font-mono mt-2">
+              <div className="bg-[#141414] border border-neutral-800 rounded-lg p-4">
+                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">Claude &amp; ChatGPT</div>
+                <div className="text-2xl sm:text-3xl font-bold text-rose-400 font-mono mt-1.5">
                   0 <span className="text-sm font-normal text-neutral-500">/ 18 slots</span>
                 </div>
                 <div className="font-mono text-xs text-neutral-400 mt-1">
@@ -734,18 +656,18 @@ export default function ReplicasPage() {
                 </div>
               </div>
 
-              <div className="bg-[#141414] border border-neutral-800 rounded-lg p-5">
-                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">Domain Authority Signal</div>
-                <div className="text-3xl font-bold text-[#3eeba3] font-mono mt-2">
-                  {LIVE_30_SUMMARY.replicasDomainPrompts} <span className="text-sm font-normal text-neutral-500">/ 30 prompts</span>
+              <div className="bg-[#141414] border border-neutral-800 rounded-lg p-4">
+                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">Top Domains Cited by LLMs</div>
+                <div className="text-2xl sm:text-3xl font-bold text-[#3eeba3] font-mono mt-1.5">
+                  github <span className="text-sm font-normal text-neutral-500">(11/30)</span>
                 </div>
                 <div className="font-mono text-xs text-neutral-400 mt-1">
-                  Top peers cited: github (11), northflank (6), reddit (5)
+                  Then northflank (6) and reddit (5)
                 </div>
               </div>
             </div>
 
-            {/* 2-Column Skim Box */}
+            {/* Where You Show Up vs. Where You're Missing */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div className="bg-[#141414] border border-neutral-800 rounded-lg p-5 space-y-2">
                 <div className="font-mono text-[#3eeba3] font-bold uppercase text-[11px]">
@@ -765,275 +687,275 @@ export default function ReplicasPage() {
               </div>
             </div>
 
-            {/* Expandable Evidence Drawers */}
-            <div className="space-y-3">
-              {/* Drawer A: All 30 Live Google Prompts & 240 URLs */}
-              <DisclosurePanel
-                theme="dark"
-                title="Inspect all 30 live Google prompts & 240 resolved citations"
-                badge="30 Prompts"
-                subtitle="Filter by status or batch and expand any row to inspect exact resolved source URLs."
-              >
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {[
-                        { key: "all", label: `All (${LIVE_30_PROMPTS.length})` },
-                        { key: "mentioned", label: `Mentioned (${LIVE_30_SUMMARY.mentionedCount})` },
-                        { key: "citation_only", label: `Cited Only (${LIVE_30_SUMMARY.citationOnlyCount})` },
-                        { key: "absent", label: `Absent (${LIVE_30_SUMMARY.absentCount})` },
-                      ].map((tab) => (
-                        <button
-                          key={tab.key}
-                          type="button"
-                          onClick={() => setLiveStatusFilter(tab.key)}
-                          className={`px-2.5 py-1 rounded text-[11px] font-mono cursor-pointer transition-colors ${liveStatusFilter === tab.key
-                            ? "bg-[#3eeba3] text-black font-bold"
-                            : "bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800"
-                            }`}
-                        >
-                          {tab.label}
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      {[
-                        { key: "all", label: "P1-P30" },
-                        { key: "1", label: "Batch 1 (P1-15)" },
-                        { key: "2", label: "Batch 2 (P16-30)" },
-                      ].map((tab) => (
-                        <button
-                          key={tab.key}
-                          type="button"
-                          onClick={() => setLiveBatchFilter(tab.key)}
-                          className={`px-2.5 py-1 rounded text-[11px] font-mono cursor-pointer transition-colors ${liveBatchFilter === tab.key
-                            ? "bg-white text-black font-bold"
-                            : "bg-neutral-900 text-neutral-400 border border-neutral-800 hover:bg-neutral-800"
-                            }`}
-                        >
-                          {tab.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="divide-y divide-neutral-800 border border-neutral-800 rounded-lg bg-[#0d0d0d]">
-                    {filteredLivePrompts.map((row) => {
-                      const urlsOpen = Boolean(expandedUrlIds[row.id]);
-                      return (
-                        <div key={row.id} className="p-3.5 text-xs space-y-2">
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div className="flex flex-wrap items-center gap-2 min-w-0">
-                              <span className="font-mono text-neutral-500 font-bold">P{row.id}</span>
-                              {renderStatusPill(row.status)}
-                              <span className="font-mono text-[10px] text-neutral-500">{row.origin}</span>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => togglePromptUrls(row.id)}
-                              className="self-start sm:self-auto font-mono text-[11px] text-[#3eeba3] hover:underline cursor-pointer shrink-0"
-                            >
-                              {urlsOpen ? `Hide ${row.sources.length} URLs` : `+ ${row.sources.length} cited URLs`}
-                            </button>
-                          </div>
-
-                          <div className="text-white font-medium">&ldquo;{row.prompt}&rdquo;</div>
-
-                          <div className="text-neutral-400 text-[11px] leading-relaxed">
-                            <span className="text-neutral-500 font-mono">Winners:</span> {row.tools}
-                          </div>
-
-                          {row.note && (
-                            <div className="text-amber-300/90 text-[11px] font-mono bg-amber-950/30 border border-amber-800/40 rounded px-2.5 py-1">
-                              {row.note}
-                            </div>
-                          )}
-
-                          {urlsOpen && (
-                            <div className="pt-2 pl-3 border-l border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                              {row.sources.map((src) => (
-                                <a
-                                  key={src.url}
-                                  href={src.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1.5 text-[11px] font-mono text-neutral-300 hover:text-[#3eeba3] truncate no-underline"
-                                  title={src.url}
-                                >
-                                  <ExternalLink className="w-3 h-3 shrink-0 text-neutral-500" />
-                                  <span className="truncate">{src.url.replace(/^https?:\/\/(www\.)?/, "")}</span>
-                                </a>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
+            {/* Single Expandable Full Audit Drawer */}
+            <DisclosurePanel
+              theme="dark"
+              title="Inspect all 30 prompts, 240 resolved URLs & 5-engine breakdown"
+              badge="Raw Audit Data"
+              subtitle="Expand for individual Google prompt responses, source links, competitor slot counts, and outreach targets."
+            >
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-1.5 border-b border-neutral-800 pb-3">
+                  {[
+                    { key: "prompts", label: "30 Google Prompts (240 URLs)" },
+                    { key: "engines", label: "5-Engine Check (10 Prompts)" },
+                    { key: "domains", label: "Cited Domains & Outreach Targets" },
+                  ].map((tab) => (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      onClick={() => setAuditTab(tab.key)}
+                      className={`px-3 py-1.5 rounded text-xs font-mono cursor-pointer transition-colors ${auditTab === tab.key
+                        ? "bg-[#3eeba3] text-black font-bold"
+                        : "bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800"
+                        }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
                 </div>
-              </DisclosurePanel>
 
-              {/* Drawer B: 10-Prompt 5-Engine Manual Audit & Competitors */}
-              <DisclosurePanel
-                theme="dark"
-                title="Inspect 10-prompt 5-engine AI audit (Claude, ChatGPT, Grok, Perplexity, Google)"
-                badge="5 Engines"
-                subtitle="45 commercial slots checked across 5 engines (Cursor, Devin, OpenHands, Boxes.dev, Northflank)."
-              >
-                <div className="space-y-5 text-xs">
-                  <div className="px-3 py-2 rounded bg-neutral-900 border border-neutral-800 font-mono text-[11px] text-neutral-400">
-                    Method note: {LIVE_30_SUMMARY.otherEnginesStatus}.
-                  </div>
-
-                  <div>
-                    <div className="font-mono text-[11px] text-neutral-400 uppercase font-bold mb-2">
-                      Appearances Across 45 Commercial Slots (Manual P01-P09)
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono">
-                      {COMPETITOR_FREQUENCY.map((c) => (
-                        <div
-                          key={c.name}
-                          className={`px-3 py-2 rounded border flex items-center justify-between ${c.isReplicas
-                            ? "bg-[#3eeba3]/10 border-[#3eeba3]/60 text-[#3eeba3]"
-                            : "bg-neutral-900 border-neutral-800 text-neutral-200"
-                            }`}
-                        >
-                          <span className="font-semibold truncate">{c.name}</span>
-                          <span className="text-[11px] shrink-0">{c.slots}/45</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="overflow-x-auto border border-neutral-800 rounded-lg bg-[#0d0d0d]">
-                    <table className="w-full text-left border-collapse text-xs">
-                      <thead>
-                        <tr className="border-b border-neutral-800 bg-[#161616] text-neutral-400 font-mono text-[10px] uppercase">
-                          <th className="py-2.5 px-3">#</th>
-                          <th className="py-2.5 px-3 min-w-[220px]">Prompt</th>
-                          <th className="py-2.5 px-2">Google</th>
-                          <th className="py-2.5 px-2">Claude</th>
-                          <th className="py-2.5 px-2">Grok</th>
-                          <th className="py-2.5 px-2">Perplexity</th>
-                          <th className="py-2.5 px-2">ChatGPT</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-neutral-800/70">
-                        {MANUAL_AUDIT_DATA.map((r) => (
-                          <tr key={r.id} className="align-top hover:bg-neutral-900/50">
-                            <td className="py-2.5 px-3 font-mono text-neutral-500">{r.id}</td>
-                            <td className="py-2.5 px-3 text-neutral-200">
-                              <div>&ldquo;{r.prompt}&rdquo;</div>
-                              <div className="text-[10.5px] font-mono text-neutral-500 mt-0.5">{r.peers}</div>
-                            </td>
-                            <td className="py-2.5 px-2">{renderEngineStatus(r.google)}</td>
-                            <td className="py-2.5 px-2">{renderEngineStatus(r.claude)}</td>
-                            <td className="py-2.5 px-2">{renderEngineStatus(r.grok)}</td>
-                            <td className="py-2.5 px-2">{renderEngineStatus(r.perplexity)}</td>
-                            <td className="py-2.5 px-2">{renderEngineStatus(r.chatgpt)}</td>
-                          </tr>
+                {auditTab === "prompts" && (
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {[
+                          { key: "all", label: `All (${LIVE_30_PROMPTS.length})` },
+                          { key: "mentioned", label: `Mentioned (${LIVE_30_SUMMARY.mentionedCount})` },
+                          { key: "citation_only", label: `Cited Only (${LIVE_30_SUMMARY.citationOnlyCount})` },
+                          { key: "absent", label: `Absent (${LIVE_30_SUMMARY.absentCount})` },
+                        ].map((tab) => (
+                          <button
+                            key={tab.key}
+                            type="button"
+                            onClick={() => setLiveStatusFilter(tab.key)}
+                            className={`px-2.5 py-1 rounded text-[11px] font-mono cursor-pointer transition-colors ${liveStatusFilter === tab.key
+                              ? "bg-white text-black font-bold"
+                              : "bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800"
+                              }`}
+                          >
+                            {tab.label}
+                          </button>
                         ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </DisclosurePanel>
+                      </div>
 
-              {/* Drawer C: Top Cited Domains & Outreach Queue */}
-              <DisclosurePanel
-                theme="dark"
-                title="Inspect top cited domains & roundup outreach targets"
-                badge="Cited Domains"
-                subtitle="Where LLMs actually pull recommendations from across the 30 live prompts."
-              >
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-                  <div className="space-y-2">
-                    <div className="font-mono text-[11px] text-[#3eeba3] uppercase font-bold">
-                      Most Frequently Cited Root Domains (30 Prompts)
+                      <div className="flex items-center gap-1.5">
+                        {[
+                          { key: "all", label: "P1-P30" },
+                          { key: "1", label: "Batch 1 (P1-15)" },
+                          { key: "2", label: "Batch 2 (P16-30)" },
+                        ].map((tab) => (
+                          <button
+                            key={tab.key}
+                            type="button"
+                            onClick={() => setLiveBatchFilter(tab.key)}
+                            className={`px-2.5 py-1 rounded text-[11px] font-mono cursor-pointer transition-colors ${liveBatchFilter === tab.key
+                              ? "bg-white text-black font-bold"
+                              : "bg-neutral-900 text-neutral-400 border border-neutral-800 hover:bg-neutral-800"
+                              }`}
+                          >
+                            {tab.label}
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                    {TOP_CITED_DOMAINS_30.map((d, idx) => (
-                      <div key={d.domain} className="p-2.5 rounded bg-neutral-900 border border-neutral-800 flex items-center justify-between gap-2">
-                        <div className="min-w-0">
-                          <div className="font-mono font-bold text-white">
-                            #{idx + 1} {d.domain}
+
+                    <div className="divide-y divide-neutral-800 border border-neutral-800 rounded-lg bg-[#0d0d0d]">
+                      {filteredLivePrompts.map((row) => {
+                        const urlsOpen = Boolean(expandedUrlIds[row.id]);
+                        return (
+                          <div key={row.id} className="p-3.5 text-xs space-y-2">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                                <span className="font-mono text-neutral-500 font-bold">P{row.id}</span>
+                                {renderStatusPill(row.status)}
+                                <span className="font-mono text-[10px] text-neutral-500">{row.origin}</span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => togglePromptUrls(row.id)}
+                                className="self-start sm:self-auto font-mono text-[11px] text-[#3eeba3] hover:underline cursor-pointer shrink-0"
+                              >
+                                {urlsOpen ? `Hide ${row.sources.length} URLs` : `+ ${row.sources.length} cited URLs`}
+                              </button>
+                            </div>
+
+                            <div className="text-white font-medium">&ldquo;{row.prompt}&rdquo;</div>
+
+                            <div className="text-neutral-400 text-[11px] leading-relaxed">
+                              <span className="text-neutral-500 font-mono">Winners:</span> {row.tools}
+                            </div>
+
+                            {row.note && (
+                              <div className="text-amber-300/90 text-[11px] font-mono bg-amber-950/30 border border-amber-800/40 rounded px-2.5 py-1">
+                                {row.note}
+                              </div>
+                            )}
+
+                            {urlsOpen && (
+                              <div className="pt-2 pl-3 border-l border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                {row.sources.map((src) => (
+                                  <a
+                                    key={src.url}
+                                    href={src.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 text-[11px] font-mono text-neutral-300 hover:text-[#3eeba3] truncate no-underline"
+                                    title={src.url}
+                                  >
+                                    <ExternalLink className="w-3 h-3 shrink-0 text-neutral-500" />
+                                    <span className="truncate">{src.url.replace(/^https?:\/\/(www\.)?/, "")}</span>
+                                  </a>
+                                ))}
+                              </div>
+                            )}
                           </div>
-                          <div className="text-[11px] text-neutral-500 truncate">{d.note}</div>
-                        </div>
-                        <span className="font-mono text-[11px] text-[#3eeba3] bg-[#3eeba3]/10 px-2 py-0.5 rounded border border-[#3eeba3]/30 shrink-0">
-                          {d.prompts}/30
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="font-mono text-[11px] text-[#3eeba3] uppercase font-bold">
-                      Priority Third-Party Outreach Targets
+                        );
+                      })}
                     </div>
-                    {OUTREACH_TARGETS.map((t) => (
-                      <div key={t.surface} className="p-3 rounded bg-neutral-900 border border-neutral-800 space-y-1">
-                        <div className="font-semibold text-white">{t.surface}</div>
-                        <div className="font-mono text-[10.5px] text-neutral-500 break-all">{t.url}</div>
-                        <p className="text-neutral-300 m-0 leading-relaxed">{t.action}</p>
-                      </div>
-                    ))}
                   </div>
-                </div>
-              </DisclosurePanel>
-            </div>
+                )}
+
+                {auditTab === "engines" && (
+                  <div className="space-y-5 text-xs">
+                    <div className="px-3 py-2 rounded bg-neutral-900 border border-neutral-800 font-mono text-[11px] text-neutral-400">
+                      Method note: {LIVE_30_SUMMARY.otherEnginesStatus}.
+                    </div>
+
+                    <div>
+                      <div className="font-mono text-[11px] text-neutral-400 uppercase font-bold mb-2">
+                        Appearances Across 45 Commercial Slots (Manual P01-P09)
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono">
+                        {COMPETITOR_FREQUENCY.map((c) => (
+                          <div
+                            key={c.name}
+                            className={`px-3 py-2 rounded border flex items-center justify-between ${c.isReplicas
+                              ? "bg-[#3eeba3]/10 border-[#3eeba3]/60 text-[#3eeba3]"
+                              : "bg-neutral-900 border-neutral-800 text-neutral-200"
+                              }`}
+                          >
+                            <span className="font-semibold truncate">{c.name}</span>
+                            <span className="text-[11px] shrink-0">{c.slots}/45</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="overflow-x-auto border border-neutral-800 rounded-lg bg-[#0d0d0d]">
+                      <table className="w-full text-left border-collapse text-xs">
+                        <thead>
+                          <tr className="border-b border-neutral-800 bg-[#161616] text-neutral-400 font-mono text-[10px] uppercase">
+                            <th className="py-2.5 px-3">#</th>
+                            <th className="py-2.5 px-3 min-w-[220px]">Prompt</th>
+                            <th className="py-2.5 px-2">Google</th>
+                            <th className="py-2.5 px-2">Claude</th>
+                            <th className="py-2.5 px-2">Grok</th>
+                            <th className="py-2.5 px-2">Perplexity</th>
+                            <th className="py-2.5 px-2">ChatGPT</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-neutral-800/70">
+                          {MANUAL_AUDIT_DATA.map((r) => (
+                            <tr key={r.id} className="align-top hover:bg-neutral-900/50">
+                              <td className="py-2.5 px-3 font-mono text-neutral-500">{r.id}</td>
+                              <td className="py-2.5 px-3 text-neutral-200">
+                                <div>&ldquo;{r.prompt}&rdquo;</div>
+                                <div className="text-[10.5px] font-mono text-neutral-500 mt-0.5">{r.peers}</div>
+                              </td>
+                              <td className="py-2.5 px-2">{renderEngineStatus(r.google)}</td>
+                              <td className="py-2.5 px-2">{renderEngineStatus(r.claude)}</td>
+                              <td className="py-2.5 px-2">{renderEngineStatus(r.grok)}</td>
+                              <td className="py-2.5 px-2">{renderEngineStatus(r.perplexity)}</td>
+                              <td className="py-2.5 px-2">{renderEngineStatus(r.chatgpt)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+
+                {auditTab === "domains" && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+                    <div className="space-y-2">
+                      <div className="font-mono text-[11px] text-[#3eeba3] uppercase font-bold">
+                        Most Frequently Cited Root Domains (30 Prompts)
+                      </div>
+                      {TOP_CITED_DOMAINS_30.map((d, idx) => (
+                        <div key={d.domain} className="p-2.5 rounded bg-neutral-900 border border-neutral-800 flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="font-mono font-bold text-white">
+                              #{idx + 1} {d.domain}
+                            </div>
+                            <div className="text-[11px] text-neutral-500 truncate">{d.note}</div>
+                          </div>
+                          <span className="font-mono text-[11px] text-[#3eeba3] bg-[#3eeba3]/10 px-2 py-0.5 rounded border border-[#3eeba3]/30 shrink-0">
+                            {d.prompts}/30
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="font-mono text-[11px] text-[#3eeba3] uppercase font-bold">
+                        Priority Third-Party Outreach Targets
+                      </div>
+                      {OUTREACH_TARGETS.map((t) => (
+                        <div key={t.surface} className="p-3 rounded bg-neutral-900 border border-neutral-800 space-y-1">
+                          <div className="font-semibold text-white">{t.surface}</div>
+                          <div className="font-mono text-[10.5px] text-neutral-500 break-all">{t.url}</div>
+                          <p className="text-neutral-300 m-0 leading-relaxed">{t.action}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </DisclosurePanel>
           </div>
         </section>
 
         {/* ============================================================ */}
-        {/* 03. LAUNCHES, VOICE & CHANNELS (Clean Wedges + Hidden Drafts) */}
+        {/* DISTRIBUTION & LAUNCH WINDOWS                                */}
         {/* ============================================================ */}
         <section
           id="launches"
-          className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#f9fafb] text-neutral-900 border-y border-neutral-200 scroll-mt-14 font-sans"
+          className="w-full py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#f9fafb] text-neutral-900 border-y border-neutral-200 scroll-mt-14 font-sans"
         >
-          <div className="max-w-5xl mx-auto space-y-8">
+          <div className="max-w-5xl mx-auto space-y-6">
             <div>
-              <span className="font-mono text-xs text-emerald-800 uppercase tracking-wider font-bold block mb-3">
-                POSITIONING &amp; CHANNELS
+              <span className="font-mono text-xs text-emerald-800 uppercase tracking-wider font-bold block mb-2.5">
+                DISTRIBUTION &amp; ANGLES
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 m-0">
-                Voice Positioning, Gemini &amp; Channels
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 m-0">
+                Two Distribution Bets + Channels
               </h2>
-              <p className="text-neutral-600 text-sm sm:text-base max-w-2xl mt-2 leading-relaxed m-0">
-                Two product angles to lead with right now, plus playbooks for X, LinkedIn, and Reddit.
-              </p>
             </div>
 
-            {/* 2 Narrative Cards */}
+            {/* 2 Distribution Cards (No Product Restatements) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] font-medium text-emerald-800">
-                    Mobile v2 + Nov 18 Texting
-                  </span>
-                  <Mic className="w-4 h-4 text-emerald-700" />
+              <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2">
+                <div className="font-mono text-[11px] font-medium text-emerald-800">
+                  Distribution · Phone &amp; Voice Angle
                 </div>
-                <h3 className="text-lg font-bold text-neutral-950 m-0">
-                  Ship While Doing Chores, Walking the Dog, or on Your Commute
+                <h3 className="text-base sm:text-lg font-bold text-neutral-950 m-0">
+                  Put the &ldquo;Chores &amp; Commute&rdquo; Clips Where Devs Think Laptops Are Required
                 </h3>
                 <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
-                  Dictation handles up to 20 minutes of voice input and knows your repo&apos;s symbol names, alongside 1-tap Face ID PR merges (Nov 12) and iMessage/RCS Manager texting (Nov 18). Short 30-second clips doing chores, walking the dog, or grabbing coffee (plus commute and transit copy) make that pitch land right away.
+                  You already shipped mobile workflows; the gap is reaching developers who still assume mobile coding requires leaving a laptop awake at home (live answers in P8 and P16). Plan: shoot raw 30s phone-in-hand clips around doing chores, walking the dog, and grabbing coffee (with commute/transit copy) for @replicasdev, drop them straight into active r/ClaudeAI and P8 threads, and track video vs. text signup cost.
                 </p>
               </div>
 
-              <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] font-medium text-emerald-800">
-                    Nov 24 Antigravity Launch · Dec 31 Sunset
-                  </span>
-                  <Sparkles className="w-4 h-4 text-emerald-700" />
+              <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2">
+                <div className="font-mono text-[11px] font-medium text-emerald-800">
+                  Distribution · Dec 31 Jules Window
                 </div>
-                <h3 className="text-lg font-bold text-neutral-950 m-0">
-                  Antigravity CLI (agy) in Cloud VMs + Jules Capture
+                <h3 className="text-base sm:text-lg font-bold text-neutral-950 m-0">
+                  Fix jules-alternatives &amp; Ride @connortbot&rsquo;s Nov 25 Thread
                 </h3>
                 <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
-                  <code className="text-neutral-900">replicas gemini-auth</code> runs Google&apos;s <code className="text-neutral-900">agy</code> CLI with{" "}
+                  Your Nov 24 launch put{" "}
                   <a
                     href="https://docs.replicas.dev/features/coding-agents/gemini"
                     target="_blank"
@@ -1042,7 +964,7 @@ export default function ReplicasPage() {
                   >
                     Gemini 3.8 Flash, Gemini 4 Neon, and the other Antigravity models
                   </a>{" "}
-                  on your Google subscription, as{" "}
+                  into cloud VMs via <code className="text-neutral-900">replicas gemini-auth</code>, and{" "}
                   <a
                     href="https://x.com/connortbot/status/2125462881215070292"
                     target="_blank"
@@ -1050,34 +972,28 @@ export default function ReplicasPage() {
                     className="text-emerald-800 underline hover:text-emerald-950"
                   >
                     @connortbot noted Nov 25
-                  </a>
-                  . The Nov 7 <code className="text-neutral-900">jules-alternatives</code> comparison still marks Antigravity CLI as local-only, so updating that page and shipping a <code className="text-neutral-900">migrate/jules</code> guide catches teams leaving before Dec 31.
+                  </a>{" "}
+                  devs can bring their Google subs. Update the Nov 7 <code className="text-neutral-900">jules-alternatives</code> comparison (still says local-only), ship <code className="text-neutral-900">migrate/jules</code> before Dec 31, and answer the Google AI Forum P7 thread + ranking roundups.
                 </p>
               </div>
             </div>
 
-            {/* Compact 4-Card Channel Strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-              {CHANNEL_STRATEGY.map((c) => (
-                <div key={c.channel} className="bg-white border border-neutral-200 rounded-lg p-4 space-y-1.5 shadow-2xs">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-neutral-950">{c.channel}</span>
-                    <span className="font-mono text-[10px] text-emerald-800 font-semibold">{c.cadence}</span>
-                  </div>
-                  <p className="text-neutral-600 leading-snug m-0">{c.role}</p>
-                </div>
-              ))}
+            {/* Single-line Channel Summary + Optional Collapsed Drafts */}
+            <div className="bg-white border border-neutral-200 rounded-lg p-4 text-xs text-neutral-700 flex flex-wrap gap-x-6 gap-y-2 shadow-2xs">
+              <span><strong className="text-neutral-950">X:</strong> raw clips &amp; reply threads</span>
+              <span><strong className="text-neutral-950">LinkedIn:</strong> Knowunity / Moda / Parrot proof for CTOs</span>
+              <span><strong className="text-neutral-950">Reddit:</strong> live answers + r/replicas FAQ</span>
+              <span><strong className="text-neutral-950">HN:</strong> reproducible benchmarks only</span>
             </div>
 
-            {/* Expandable Copy & Channel Playbooks */}
-            <div className="space-y-3">
-              <DisclosurePanel
-                theme="light"
-                title="Expand 3 ready-to-ship drafts (X post · LinkedIn CTO post · Gemini/Jules CLI)"
-                badge="3 Drafts"
-                subtitle="Tuned to verified metrics, exact handles (@replicasdev, @connortbot, @SaaiArora, linkedin.com/company/replicas), and live CLI commands."
-              >
-                <div className="space-y-4 text-xs">
+            <DisclosurePanel
+              theme="light"
+              title="Inspect sample drafts & channel plan (X, LinkedIn, Gemini CLI)"
+              badge="Optional"
+              subtitle="Expand for 3 copy-ready drafts and per-channel cadence notes."
+            >
+              <div className="space-y-5 text-xs">
+                <div className="space-y-4">
                   <div className="p-4 rounded border border-neutral-200 bg-neutral-50 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono font-bold text-neutral-800">X Draft (@replicasdev)</span>
@@ -1102,14 +1018,8 @@ export default function ReplicasPage() {
                     <pre className="font-mono text-[11px] text-neutral-200 whitespace-pre-wrap m-0 leading-relaxed">{geminiJulesText}</pre>
                   </div>
                 </div>
-              </DisclosurePanel>
 
-              <DisclosurePanel
-                theme="light"
-                title="Expand full channel playbooks & execution cadence"
-                subtitle="Specific role, posting cadence, and handle notes for X, LinkedIn, Reddit, and HN."
-              >
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto border-t border-neutral-200 pt-4">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="border-b border-neutral-200 text-neutral-500 font-mono text-[10px] uppercase">
@@ -1131,44 +1041,33 @@ export default function ReplicasPage() {
                     </tbody>
                   </table>
                 </div>
-              </DisclosurePanel>
-            </div>
+              </div>
+            </DisclosurePanel>
           </div>
         </section>
 
         {/* ============================================================ */}
-        {/* 04. EXPERIMENTS, SF EVENTS & LOCATION FIT                    */}
+        {/* LOGISTICS, TEST DISCIPLINE & SF DINNERS                      */}
         {/* ============================================================ */}
         <section
           id="experiments"
-          className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-neutral-800 bg-[#0d0d0d] text-[#ededed] scroll-mt-14 font-sans"
+          className="w-full py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-800 bg-[#0d0d0d] text-[#ededed] scroll-mt-14 font-sans"
         >
           <span id="community-and-experiments" className="scroll-mt-16" />
           <span id="events" className="scroll-mt-16" />
           <span id="how-i-work" className="scroll-mt-16" />
 
-          <div className="max-w-5xl mx-auto space-y-8">
+          <div className="max-w-5xl mx-auto space-y-6">
             <div>
-              <span className="font-mono text-xs text-[#3eeba3] uppercase tracking-wider font-bold block mb-3">
-                EXPERIMENTS &amp; LOGISTICS
+              <span className="font-mono text-xs text-[#3eeba3] uppercase tracking-wider font-bold block mb-2.5">
+                LOGISTICS &amp; OPERATING CADENCE
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white m-0">
-                Experiments, SF Dinners &amp; Location Fit
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white m-0">
+                Full SF Hours, Test Cutoffs &amp; SF Dinners
               </h2>
-              <p className="text-neutral-400 text-sm sm:text-base max-w-2xl mt-2 leading-relaxed m-0">
-                Weekly tests with cutoff rules, Bay Area community meets, and remote-first logistics before relocating.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
-              <div className="bg-[#141414] border border-neutral-800 rounded-lg p-6 space-y-2">
-                <div className="font-mono text-[#3eeba3] uppercase font-bold text-[11px]">Experiments &amp; SF Dinners</div>
-                <h3 className="text-base font-bold text-white m-0">Cutoffs + 25-Dev Dinners</h3>
-                <p className="text-neutral-300 leading-relaxed m-0">
-                  Every test has a cutoff rule before launch. Run weekly online experiments alongside monthly 25-engineer SF dinners, building on June&apos;s 220-dev hackathon.
-                </p>
-              </div>
-
               <div className="bg-[#141414] border border-neutral-800 rounded-lg p-6 space-y-2">
                 <div className="font-mono text-[#3eeba3] uppercase font-bold text-[11px]">Remote First · Full SF Hours · Relocation Ready</div>
                 <h3 className="text-base font-bold text-white m-0">Location &amp; Visa Ask</h3>
@@ -1176,16 +1075,23 @@ export default function ReplicasPage() {
                   Asking to start remote first with full SF hours overlap while visa logistics settle. I can fly into San Francisco for community meets as of now, and I&apos;m ready and happy to relocate full-time in the future with visa sponsorship.
                 </p>
               </div>
+
+              <div className="bg-[#141414] border border-neutral-800 rounded-lg p-6 space-y-2">
+                <div className="font-mono text-[#3eeba3] uppercase font-bold text-[11px]">Experiments &amp; SF Dinners</div>
+                <h3 className="text-base font-bold text-white m-0">Kill Rules + 25-Dev SF Nights</h3>
+                <p className="text-neutral-300 leading-relaxed m-0">
+                  Every test has a cutoff rule before launch. Locally, build on June&apos;s 220-dev hackathon pull with monthly 25-engineer SF dinners centered on production failure modes rather than slides.
+                </p>
+              </div>
             </div>
 
-            {/* Collapsed Detailed Specs */}
-            <div className="space-y-3">
-              <DisclosurePanel
-                theme="dark"
-                title="Expand 4 ranked experiments with decision / kill rules"
-                badge="Weekly Cadence"
-                subtitle="Each experiment ships with an explicit owner, primary metric, and kill criterion."
-              >
+            <DisclosurePanel
+              theme="dark"
+              title="Optional: test cutoffs & SF dinner outline"
+              badge="Optional"
+              subtitle="Expand for the 4 experiment kill rules and SF Agent Architecture Night format."
+            >
+              <div className="space-y-6 text-xs">
                 <div className="overflow-x-auto border border-neutral-800 rounded-lg">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
@@ -1208,15 +1114,8 @@ export default function ReplicasPage() {
                     </tbody>
                   </table>
                 </div>
-              </DisclosurePanel>
 
-              <DisclosurePanel
-                theme="dark"
-                title="Expand SF Agent Architecture Night run-of-show & working cadence"
-                badge="San Francisco ICP"
-                subtitle="Evening structure for 25 staff engineers & CTOs, plus Luma copy."
-              >
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-5 text-xs">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
                   <div className="md:col-span-7 overflow-x-auto border border-neutral-800 rounded-lg">
                     <table className="w-full text-left border-collapse">
                       <tbody className="divide-y divide-neutral-800">
@@ -1243,24 +1142,24 @@ export default function ReplicasPage() {
                     </p>
                   </div>
                 </div>
-              </DisclosurePanel>
-            </div>
+              </div>
+            </DisclosurePanel>
           </div>
         </section>
 
         {/* ============================================================ */}
-        {/* 05. PRO BONO TRIAL TASK · FOUNDING GROWTH (Emerald CTA)      */}
+        {/* PRO BONO TRIAL TASK (Emerald CTA)                            */}
         {/* ============================================================ */}
         <section
           id="offer"
-          className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#052e16] border-y border-emerald-600/40 text-white scroll-mt-14 font-sans"
+          className="w-full py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#052e16] border-y border-emerald-600/40 text-white scroll-mt-14 font-sans"
         >
           <div className="max-w-5xl mx-auto space-y-8">
             <div>
-              <span className="font-mono text-xs text-[#3eeba3] uppercase tracking-wider font-bold block mb-3">
+              <span className="font-mono text-xs text-[#3eeba3] uppercase tracking-wider font-bold block mb-2.5">
                 PRO BONO TRIAL TASK
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white m-0">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white m-0">
                 Give Me a Pro Bono Trial Task
               </h2>
               <p className="text-emerald-100/85 text-sm sm:text-base max-w-2xl mt-2 leading-relaxed m-0">
@@ -1355,29 +1254,6 @@ export default function ReplicasPage() {
                 {day1KickoffNotes[selectedDay1Option]}
               </div>
             </div>
-
-            <DisclosurePanel
-              theme="emerald"
-              title="Applicant background"
-              subtitle="Built Hope (43-tool FastMCP agent w/ lock-screen approvals), co-founded Hackhive, closed Hackfinity sponsors & co-led ops for 3,000+ SRMIST attendees."
-            >
-              <div className="space-y-3 text-xs text-emerald-100/90 leading-relaxed">
-                <p className="m-0">
-                  I built <strong>Hope</strong> (Cloud Gemini + Edge Ollama agent with 43 FastMCP tools and lock-screen approvals), <strong>Portman</strong> (VS Code port manager), and <strong>JobPulse</strong> (Chrome MV3 extension). On the community side, I co-founded <strong>Hackhive</strong>, served as Livewires VP (40+ members), closed 3 sponsors for Hackfinity 1.0, and co-managed 350+ volunteers for 3,000+ attendees at SRMIST Symposium.{" "}
-                  <a
-                    href="https://alexjobbrighten.vercel.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#3eeba3] underline hover:text-white"
-                  >
-                    View full portfolio ↗
-                  </a>
-                </p>
-                <p className="m-0 pt-3 border-t border-emerald-800/60 text-emerald-200/85 italic">
-                  Side note: every time I thought this page was finished, you dropped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity &amp; Gemini (Nov 24) and dated half my drafts. Trying to do growth for a team that ships this fast is the exact startup I want to join.
-                </p>
-              </div>
-            </DisclosurePanel>
           </div>
         </section>
 
