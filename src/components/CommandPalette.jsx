@@ -14,9 +14,9 @@ export const SHEETS_DATA = [
   },
   {
     code: "SHT-01",
-    title: "Track Record & Priorities",
-    desc: "Hope Agent, Hackhive & 5 Growth Priorities",
-    keywords: ["own", "ownership", "priorities", "hope", "hackhive", "portfolio", "founding growth", "gemini", "jules", "summary"],
+    title: "What I'd Own",
+    desc: "5 Founding Growth Priorities",
+    keywords: ["own", "ownership", "priorities", "founding growth", "gemini", "jules", "summary"],
     action: { type: "scroll", target: "#what-i-would-own" },
   },
   {
@@ -42,9 +42,9 @@ export const SHEETS_DATA = [
   },
   {
     code: "SHT-05",
-    title: "Pro Bono Trial Task",
-    desc: "Option A/B/C & Trial Email",
-    keywords: ["offer", "pro bono", "trial", "task", "founding growth", "kickoff", "email"],
+    title: "Pro Bono Trial & Track Record",
+    desc: "Option A/B/C, Hope Agent, Hackhive & Trial Email",
+    keywords: ["offer", "pro bono", "trial", "task", "hope", "hackhive", "portfolio", "founding growth", "kickoff", "email"],
     action: { type: "scroll", target: "#offer" },
   },
   {

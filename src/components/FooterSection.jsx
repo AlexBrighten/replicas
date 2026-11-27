@@ -7,7 +7,7 @@ const FOOTER_COLUMNS = [
   {
     title: "Sections",
     links: [
-      { label: "Track Record & Priorities", href: "#what-i-would-own" },
+      { label: "What I'd Own", href: "#what-i-would-own" },
       { label: "AI Discovery (7/30)", href: "#search-and-ai-discovery" },
       { label: "Distribution & Channels", href: "#launches" },
       { label: "Logistics & SF Dinners", href: "#experiments" },

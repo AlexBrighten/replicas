@@ -531,85 +531,40 @@ export default function ReplicasPage() {
         </section>
 
         {/* ============================================================ */}
-        {/* TRACK RECORD & WHAT I'D OWN (Scannable Top Strip + 5 Bets)   */}
+        {/* WHAT I'D OWN (Flat Scannable 5 Priorities)                   */}
         {/* ============================================================ */}
         <section
           id="what-i-would-own"
           className="w-full bg-[#fafaf9] text-neutral-900 border-t border-neutral-200 py-14 sm:py-20 scroll-mt-14 font-sans"
         >
           <span id="executive-summary" className="scroll-mt-16" />
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            {/* Track Record Surfaced Upfront */}
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold">
-                  <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
-                  <span>WHY I CAN SHIP THIS</span>
-                </div>
-                <a
-                  href="https://alexjobbrighten.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-xs text-emerald-800 hover:text-emerald-950 underline inline-flex items-center gap-1"
-                >
-                  <span>Full portfolio</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div>
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-2.5">
+                <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
+                <span>WHAT I&rsquo;D OWN</span>
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
-                <div className="bg-white border border-neutral-200 rounded-lg p-4 space-y-1.5 shadow-2xs">
-                  <div className="font-mono text-[11px] text-emerald-800 font-semibold">Built Hope AI Agent &amp; Dev Tools</div>
-                  <p className="text-neutral-700 leading-relaxed m-0">
-                    Built <strong>Hope</strong> (Cloud Gemini + Edge Ollama agent running 43 FastMCP tools with lock-screen approvals), <strong>Portman</strong> (VS Code port manager), and <strong>JobPulse</strong> (Chrome extension).
-                  </p>
-                </div>
-
-                <div className="bg-white border border-neutral-200 rounded-lg p-4 space-y-1.5 shadow-2xs">
-                  <div className="font-mono text-[11px] text-emerald-800 font-semibold">Hackhive &amp; 3,000+ Attendees</div>
-                  <p className="text-neutral-700 leading-relaxed m-0">
-                    Co-founded <strong>Hackhive</strong>, closed 3 sponsors for Hackfinity 1.0, served as Livewires VP (40+ members), and co-managed 350+ volunteers for <strong>3,000+ attendees</strong> at SRMIST Symposium.
-                  </p>
-                </div>
-
-                <div className="bg-white border border-neutral-200 rounded-lg p-4 space-y-1.5 shadow-2xs">
-                  <div className="font-mono text-[11px] text-emerald-800 font-semibold">Full SF Hours + Community Ops</div>
-                  <p className="text-neutral-700 leading-relaxed m-0">
-                    Starting remote first on full SF hours while visa logistics settle, available to fly into SF for community meets now, and happy to relocate full-time with visa sponsorship.
-                  </p>
-                </div>
-              </div>
-
-              <p className="text-xs text-neutral-500 italic m-0">
-                Side note: every time I thought this note was finished, you shipped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity (Nov 24) and dated half my drafts. Trying to do growth for a team that ships that fast is why I&rsquo;m pitching.
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 m-0">
+                Five Things I&rsquo;d Own First
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-600 mt-1 m-0">
+                What moves signups fastest over the next 30 days.
               </p>
             </div>
 
-            {/* Five Growth Priorities (Flat Scannable Rows, Zero Accordions) */}
-            <div className="space-y-4 pt-2 border-t border-neutral-200">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 m-0">
-                  Five Things I&rsquo;d Own First
-                </h2>
-                <p className="text-xs sm:text-sm text-neutral-600 mt-1 m-0">
-                  What moves signups fastest over the next 30 days.
-                </p>
-              </div>
-
-              <div className="divide-y divide-neutral-200 bg-white border border-neutral-200 rounded-lg shadow-2xs">
-                {OWNERSHIP_AREAS.map((area) => (
-                  <div key={area.id} className="p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-3">
-                    <div className="space-y-1 max-w-2xl">
-                      <div className="font-mono text-[11px] text-emerald-800 font-medium">{area.label}</div>
-                      <h3 className="text-sm sm:text-base font-bold text-neutral-950 m-0">{area.title}</h3>
-                      <p className="text-xs sm:text-[13px] text-neutral-600 leading-relaxed m-0">{area.action}</p>
-                    </div>
-                    <div className="shrink-0 md:text-right font-mono text-[11px] text-neutral-500 bg-neutral-50 px-2.5 py-1.5 rounded border border-neutral-200/80 self-start">
-                      Week 1: {area.deliverable}
-                    </div>
+            <div className="divide-y divide-neutral-200 bg-white border border-neutral-200 rounded-lg shadow-2xs">
+              {OWNERSHIP_AREAS.map((area) => (
+                <div key={area.id} className="p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-3">
+                  <div className="space-y-1 max-w-2xl">
+                    <div className="font-mono text-[11px] text-emerald-800 font-medium">{area.label}</div>
+                    <h3 className="text-sm sm:text-base font-bold text-neutral-950 m-0">{area.title}</h3>
+                    <p className="text-xs sm:text-[13px] text-neutral-600 leading-relaxed m-0">{area.action}</p>
                   </div>
-                ))}
-              </div>
+                  <div className="shrink-0 md:text-right font-mono text-[11px] text-neutral-500 bg-neutral-50 px-2.5 py-1.5 rounded border border-neutral-200/80 self-start">
+                    Week 1: {area.deliverable}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -1253,6 +1208,52 @@ export default function ReplicasPage() {
               <div className="p-3.5 rounded bg-[#02180b] border border-emerald-800/80 font-mono text-xs text-emerald-100 leading-relaxed whitespace-pre-wrap">
                 {day1KickoffNotes[selectedDay1Option]}
               </div>
+            </div>
+
+            {/* Why I Can Ship This */}
+            <div className="space-y-4 pt-4 border-t border-emerald-700/40">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#3eeba3] font-semibold">
+                  <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
+                  <span>WHY I CAN SHIP THIS</span>
+                </div>
+                <a
+                  href="https://alexjobbrighten.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-xs text-[#3eeba3] hover:text-white underline inline-flex items-center gap-1"
+                >
+                  <span>Full portfolio</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+                <div className="bg-[#03200f] border border-emerald-700/60 rounded-lg p-4 space-y-1.5">
+                  <div className="font-mono text-[11px] text-[#3eeba3] font-semibold">Built Hope AI Agent &amp; Dev Tools</div>
+                  <p className="text-emerald-100/90 leading-relaxed m-0">
+                    Built <strong className="text-white">Hope</strong> (Cloud Gemini + Edge Ollama agent running 43 FastMCP tools with lock-screen approvals), <strong className="text-white">Portman</strong> (VS Code port manager), and <strong className="text-white">JobPulse</strong> (Chrome extension).
+                  </p>
+                </div>
+
+                <div className="bg-[#03200f] border border-emerald-700/60 rounded-lg p-4 space-y-1.5">
+                  <div className="font-mono text-[11px] text-[#3eeba3] font-semibold">Hackhive &amp; 3,000+ Attendees</div>
+                  <p className="text-emerald-100/90 leading-relaxed m-0">
+                    Co-founded <strong className="text-white">Hackhive</strong>, closed 3 sponsors for Hackfinity 1.0, served as Livewires VP (40+ members), and co-managed 350+ volunteers for <strong className="text-white">3,000+ attendees</strong> at SRMIST Symposium.
+                  </p>
+                </div>
+
+                <div className="bg-[#03200f] border border-emerald-700/60 rounded-lg p-4 space-y-1.5">
+                  <div className="font-mono text-[11px] text-[#3eeba3] font-semibold">Full SF Hours + Community Ops</div>
+                  <p className="text-emerald-100/90 leading-relaxed m-0">
+                    Starting remote first on full SF hours while visa logistics settle, available to fly into SF for community meets now, and happy to relocate full-time with visa sponsorship.
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-xs text-emerald-200/80 italic m-0">
+                Side note: every time I thought this note was finished, you shipped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity (Nov 24) and dated half my drafts. Trying to do growth for a team that ships that fast is why I&rsquo;m pitching.
+              </p>
             </div>
           </div>
         </section>
