@@ -892,13 +892,13 @@ export default function ReplicasPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2">
                 <div className="font-mono text-[11px] font-medium text-emerald-800">
-                  Distribution · Phone &amp; Voice Angle
+                  Distribution · Mobile-to-PR Loop
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-neutral-950 m-0">
-                  Put the &ldquo;Chores &amp; Commute&rdquo; Clips Where Devs Think Laptops Are Required
+                  Replace &ldquo;laptop awake at home&rdquo; answers with real mobile-to-PR proof
                 </h3>
                 <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
-                  You already shipped mobile workflows; the gap is reaching developers who still assume mobile coding requires leaving a laptop awake at home (live answers in P8 and P16). Plan: shoot raw 30s phone-in-hand clips around doing chores, walking the dog, and grabbing coffee (with commute/transit copy) for @replicasdev, drop them straight into active r/ClaudeAI and P8 threads, and track video vs. text signup cost.
+                  Developers searching how to code from a phone (P8, P16) still get told to SSH into an awake laptop. Pair 30s real-world clips (iMessage Manager texting, 20-min symbol dictation, Face ID merges) on @replicasdev with technical Reddit breakdowns so LLMs cite Replicas instead of SSH workarounds.
                 </p>
               </div>
 
