@@ -38,7 +38,7 @@ export function ReplicasLogo({ className = "w-4 h-4" }) {
 
 const NAV_ITEMS = [
   {
-    label: "What I'd Own",
+    label: "14-Day Plan",
     href: "#what-i-would-own",
     icon: LayoutGrid,
   },
@@ -53,7 +53,7 @@ const NAV_ITEMS = [
     icon: Rocket,
   },
   {
-    label: "Logistics & SF",
+    label: "SF & Logistics",
     href: "#experiments",
     icon: Users,
   },
