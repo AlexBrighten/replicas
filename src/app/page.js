@@ -170,27 +170,27 @@ const OWNERSHIP_AREAS = [
 const FOURTEEN_DAY_PLAN = [
   {
     window: "Days 1-3",
-    focus: "Ship the Jules diff + migrate guide",
+    focus: "PR ready for review by Day 3",
     detail:
-      "PR updated /resources/jules-alternatives for cloud agy + docs/migrate/jules; reply in live Google AI Forum P7 & Macroscope P01-P03.",
+      "Updated /resources/jules-alternatives for cloud agy + docs/migrate/jules draft, plus replies in Google AI Forum P7 & Macroscope P01-P03.",
   },
   {
     window: "Days 4-7",
-    focus: "Attack peer comparison gaps",
+    focus: "Comparisons & pitches live by Day 7",
     detail:
       "Draft vs-boxes-dev, vs-northflank & vs-murmur; submit clean placements across top cited GitHub awesome lists & Dev.to.",
   },
   {
     window: "Days 8-11",
-    focus: "Launch Mobile-to-PR & CTO clips",
+    focus: "3 clips + 2 CTO posts by Day 11",
     detail:
-      "Publish 3 raw 30s chores/commute/dog-walk clips on @replicasdev, drop into P8/P16 threads, and ship 2 Knowunity/Moda CTO posts.",
+      "Drop 3 raw Mobile-to-PR clips on @replicasdev (plus P8/P16 threads) and publish Knowunity/Moda proof for CTOs on LinkedIn.",
   },
   {
     window: "Days 12-14",
-    focus: "Lock SF dinner kit & first cutoffs",
+    focus: "Reddit + SF dinner kit by Day 14",
     detail:
-      "Prep 25-dev SF Agent Night Luma page, answer 5 live Reddit threads, and write Friday's metrics readout with kill calls.",
+      "Answer 5 live Reddit threads, prep 25-dev SF Agent Night Luma page, and run Friday's telemetry review with explicit kill calls.",
   },
 ];
 
@@ -416,7 +416,7 @@ export default function ReplicasPage() {
     return `mailto:alexjoba.dev@gmail.com?subject=${subject}&body=${body}`;
   }, [selectedDay1Option]);
 
-  const voiceXThreadText = `Most coding agents still keep you chained to your laptop lid.\n\nReplicas mobile v2 + Gemini 4 Neon in a cloud VM lets you dictate a fix while touching grass, doing chores, walking the dog, or on your commute (and dictation actually knows your repo's symbols).\n\nYour isolated Linux VM runs the suite, hits a browser, and opens the PR. Text your Manager on iMessage or Face ID tap to merge. Zero laptop heat.\n\n$100 free credit, no card: replicas.dev`;
+  const voiceXThreadText = `Most coding agents still chain you to a laptop lid.\n\nWith Replicas mobile v2 + Gemini 4 Neon in a cloud VM, you can dictate a task while doing chores, walking the dog, grabbing coffee, or on your commute (dictation knows your repo's symbol names).\n\nYour isolated Linux VM runs the suite, hits a browser, and opens the PR. Text your Manager on iMessage or use 1-tap Face ID to merge.\n\n$100 free credit, no card: replicas.dev`;
 
   const linkedinPostText = `Teams are moving off local IDE lock-in to parallel cloud coding harnesses.\n\nKnowunity ships 50% of its pull requests through Replicas cloud agents (2x engineering velocity). Moda moved 100% of its engineering team off local IDEs (500k+ minutes, 4.7k jobs in July). Parrot ran 23.5k automated jobs in July.\n\nWith Google's Antigravity CLI (Gemini 3.8 Flash & Gemini 4 Neon) alongside Claude Code, Codex, and Cursor, plus SOC 2 Type I and HIPAA BAA options, teams keep their existing models and subscriptions.\n\nIf you run an engineering org looking at cloud agents: replicas.dev`;
 
@@ -545,7 +545,7 @@ export default function ReplicasPage() {
               className="text-sm sm:text-base md:text-[17.5px] lg:text-[18.5px] text-neutral-400 font-sans leading-relaxed max-w-lg sm:max-w-xl md:max-w-2xl mx-auto font-normal text-balance"
             >
               <strong className="font-semibold italic text-white">Hi Connor and Saai, I&rsquo;m Alex.</strong>{" "}
-              Replicas is getting ghosted on 21 of 30 buyer prompts, while Google&rsquo;s Dec 31 Jules shutdown is lowkey a free layup. Here&rsquo;s the Founding Growth play to lock in both.
+              Replicas is absent from 21 of 30 buyer prompts, and Google&rsquo;s Dec 31 Jules shutdown is a free window. Here is the Founding Growth plan to win both.
             </motion.p>
           </motion.div>
 
@@ -586,8 +586,19 @@ export default function ReplicasPage() {
                 </a>
               </div>
               <p className="text-sm sm:text-[15px] text-neutral-800 leading-relaxed m-0">
-                I already audited 30 Google buyer prompts (Replicas is missing on 21), checked 5 AI engines (0/18 commercial slots on Claude &amp; ChatGPT), and caught stale copy on your Nov 7 <code className="text-neutral-900">/resources/jules-alternatives</code> page. Previously I built Hackhive&rsquo;s outbound funnel from 0 to 100+ active creators, closed 3 corporate sponsors for Hackfinity 1.0, and co-managed ops for 3,000+ SRMIST attendees. Below is the exact Jules diff, the 14-day sprint to lock in Dec 31, and three pro bono trial deliverables ready to drop next week.
+                I already audited 30 Google buyer prompts (Replicas is missing on 21), checked 5 AI engines (0/18 commercial slots on Claude &amp; ChatGPT), and caught stale copy on your Nov 7 <code className="text-neutral-900">/resources/jules-alternatives</code> page. Previously I built Hackhive&rsquo;s outbound funnel from 0 to 100+ active creators, closed 3 corporate sponsors for Hackfinity 1.0, and co-managed ops for 3,000+ SRMIST attendees. Below is the exact Jules diff, the 14-day sprint through Dec 31, and three pro bono trial deliverables ready to ship next week.
               </p>
+              <div className="pt-3 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-neutral-900">
+                  Fastest way to test me: pick <strong className="text-emerald-800">Option A, B, or C</strong> below. I&rsquo;ll ship it next week, no strings.
+                </span>
+                <a
+                  href="#offer"
+                  className="font-mono font-bold text-emerald-800 hover:text-emerald-950 hover:underline shrink-0"
+                >
+                  Pick a trial task ↓
+                </a>
+              </div>
             </div>
 
             {/* Concrete Jules Before / After Diff */}
@@ -596,7 +607,7 @@ export default function ReplicasPage() {
                 <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 m-0">
                   The Immediate Fix: Your Nov 7 <code className="text-emerald-800">/resources/jules-alternatives</code> Page
                 </h2>
-                <span className="font-mono text-xs text-neutral-500">Jules sunsets Dec 31 · free real estate fr</span>
+                <span className="font-mono text-xs text-neutral-500">Google shuts down Jules Dec 31</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -668,8 +679,12 @@ export default function ReplicasPage() {
               </div>
 
               <div className="bg-neutral-100 border border-neutral-200 rounded-lg px-4 py-3 text-xs text-neutral-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span>
-                  <strong className="text-neutral-950">How I work:</strong> weekly Friday receipts, explicit kill rules before any test launches, and zero mid calendar bloat (PRs &amp; clips over meetings).
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <strong className="text-neutral-950">How I work:</strong>
+                  <span className="font-mono text-[11px] font-semibold text-emerald-900 bg-emerald-100/80 border border-emerald-300/70 px-1.5 py-0.5 rounded">
+                    Explicit kill criteria upfront
+                  </span>
+                  <span>weekly written Friday updates, and shipping PRs/clips over status meetings.</span>
                 </span>
                 <span className="font-mono text-[11px] text-neutral-600 shrink-0">
                   Remote first · Full SF hours · SF visits + relocation ready
@@ -695,47 +710,41 @@ export default function ReplicasPage() {
                 Where Replicas Loses Seats Today
               </h2>
               <p className="text-neutral-400 text-xs sm:text-sm max-w-2xl mt-1.5 leading-relaxed m-0">
-                30 brand-neutral prompts on live Google Grounded Search (Nov 26) + 10-prompt manual check across Claude, ChatGPT, Grok, Perplexity, and Google.
+                Nov 26 snapshot: 30 brand-neutral prompts on live Google Search + 10-prompt manual check across 5 AI engines.
               </p>
             </div>
 
             {/* 3 Clean Headline Metrics */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="bg-[#141414] border border-neutral-800 rounded-lg p-4">
-                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">Live Google Search</div>
+                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">Live Google Search (Nov 26)</div>
                 <div className="text-2xl sm:text-3xl font-bold text-white font-mono mt-1.5">
                   {LIVE_30_SUMMARY.mentionedCount} <span className="text-sm font-normal text-neutral-500">/ {LIVE_30_SUMMARY.totalPrompts} text</span>
                 </div>
                 <div className="font-mono text-xs text-amber-400 mt-1">
-                  +2 citation-only · {LIVE_30_SUMMARY.absentCount}/30 absent (70%)
+                  +2 cited only · {LIVE_30_SUMMARY.absentCount}/30 absent (70%)
                 </div>
               </div>
 
               <div className="bg-[#141414] border border-neutral-800 rounded-lg p-4">
-                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">Claude &amp; ChatGPT</div>
+                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">Claude &amp; ChatGPT (9 Prompts)</div>
                 <div className="text-2xl sm:text-3xl font-bold text-rose-400 font-mono mt-1.5">
                   0 <span className="text-sm font-normal text-neutral-500">/ 18 slots</span>
                 </div>
                 <div className="font-mono text-xs text-neutral-400 mt-1">
-                  6/45 commercial slots total across 5 engines
+                  Never named in non-brand recommendations
                 </div>
               </div>
 
               <div className="bg-[#141414] border border-neutral-800 rounded-lg p-4">
-                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">Competitor Seat Share (45 Slots)</div>
+                <div className="font-mono text-xs text-neutral-400 uppercase font-semibold">5-Engine Commercial Share</div>
                 <div className="text-2xl sm:text-3xl font-bold text-[#3eeba3] font-mono mt-1.5">
-                  6 <span className="text-sm font-normal text-neutral-500">/ 45 Replicas</span>
+                  6 <span className="text-sm font-normal text-neutral-500">/ 45 commercial slots</span>
                 </div>
                 <div className="font-mono text-xs text-neutral-400 mt-1">
-                  Cursor 30 · Devin 21 · OpenHands 12 · Boxes/Northflank 6 each
+                  Nov manual check: Cursor 30 · Devin 21 · OpenHands 12 · Boxes/Northflank 6 each
                 </div>
               </div>
-            </div>
-
-            {/* Sharp Competitive Wedge Callout */}
-            <div className="bg-[#141414] border border-neutral-800 rounded-lg p-4 text-xs text-neutral-300 leading-relaxed">
-              <span className="font-mono text-[11px] font-bold text-[#3eeba3] uppercase mr-2">First Competitive Attacks:</span>
-              Replicas currently concedes category and cloud-VM comparisons to <strong className="text-white">Cursor Cloud</strong>, <strong className="text-white">Devin</strong>, <strong className="text-white">OpenHands</strong>, <strong className="text-white">Northflank</strong>, and <strong className="text-white">Boxes.dev</strong>. Week 1 attacks the fastest-to-win gaps first: shipping <code className="text-white">vs-boxes-dev</code> and <code className="text-white">vs-northflank</code> comparisons, fixing the Nov 7 <code className="text-white">jules-alternatives</code> Antigravity gap, and replying to ranking roundups (Macroscope, Dev.to, GitHub awesome lists).
             </div>
 
             {/* Where You Show Up vs. Where You're Missing */}
@@ -753,7 +762,7 @@ export default function ReplicasPage() {
                   Where You&rsquo;re Missing (21 Absent)
                 </div>
                 <p className="text-neutral-300 leading-relaxed m-0">
-                  Jules Dec 31 shutdown (P5), Antigravity CLI / Gemini (P7), phone/voice &amp; iMessage texting (P8, P16), CI/PR auto-fix &amp; guided diff tours (P10, P28), OpenCode/Pi cloud VMs (P20), GitLab &amp; multi-repo (P17, P23), schedules/memory/snapshots (P22, P24, P25), Mac bridge (P29), API/MCP (P30).
+                  Phone/voice &amp; iMessage texting (P8, P16), CI/PR auto-fix &amp; diff tours (P10, P28), OpenCode/Pi cloud VMs (P20), GitLab &amp; multi-repo (P17, P23), schedules/memory/snapshots (P22, P24, P25), Mac bridge (P29), API/MCP (P30), plus Jules/Gemini gaps above.
                 </p>
               </div>
             </div>
@@ -1020,13 +1029,13 @@ export default function ReplicasPage() {
 
               <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2">
                 <div className="font-mono text-[11px] font-medium text-emerald-800">
-                  Distribution · Dec 31 Jules Window
+                  Distribution · Cloud Gemini Hook
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-neutral-950 m-0">
-                  Fix jules-alternatives &amp; Ride @connortbot&rsquo;s Nov 25 Thread
+                  Seed @connortbot&rsquo;s Nov 25 Google-Sub Angle Into Live Threads
                 </h3>
                 <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
-                  Your Nov 24 launch put{" "}
+                  Nov 24 shipped{" "}
                   <a
                     href="https://docs.replicas.dev/features/coding-agents/gemini"
                     target="_blank"
@@ -1035,23 +1044,23 @@ export default function ReplicasPage() {
                   >
                     Gemini 3.8 Flash, Gemini 4 Neon, and the other Antigravity models
                   </a>{" "}
-                  into cloud VMs via <code className="text-neutral-900">replicas gemini-auth</code>, and{" "}
+                  inside Replicas cloud VMs via <code className="text-neutral-900">replicas gemini-auth</code>. Pair the Day-3 <code className="text-neutral-900">jules-alternatives</code> PR with{" "}
                   <a
                     href="https://x.com/connortbot/status/2125462881215070292"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-emerald-800 underline hover:text-emerald-950"
                   >
-                    @connortbot noted Nov 25
+                    @connortbot&rsquo;s Nov 25 thread
                   </a>{" "}
-                  devs can bring their Google subs. Update the Nov 7 <code className="text-neutral-900">jules-alternatives</code> comparison (still says local-only), ship <code className="text-neutral-900">migrate/jules</code> before Dec 31, and answer the Google AI Forum P7 thread + ranking roundups.
+                  to capture developers asking how to run Antigravity in the cloud (Google AI Forum P7 &amp; Jules roundups).
                 </p>
               </div>
             </div>
 
             {/* Single-line Channel Summary + Optional Collapsed Drafts */}
             <div className="bg-white border border-neutral-200 rounded-lg p-4 text-xs text-neutral-700 flex flex-wrap gap-x-6 gap-y-2 shadow-2xs">
-              <span><strong className="text-neutral-950">X:</strong> raw clips &amp; reply-thread motion</span>
+              <span><strong className="text-neutral-950">X:</strong> raw clips &amp; reply threads</span>
               <span><strong className="text-neutral-950">LinkedIn:</strong> Knowunity / Moda / Parrot proof for CTOs</span>
               <span><strong className="text-neutral-950">Reddit:</strong> live answers + r/replicas FAQ</span>
               <span><strong className="text-neutral-950">HN:</strong> reproducible benchmarks only</span>
@@ -1221,7 +1230,7 @@ export default function ReplicasPage() {
                 Pick a Pro Bono Trial Task
               </h2>
               <p className="text-emerald-100/85 text-sm sm:text-base max-w-2xl mt-2 leading-relaxed m-0">
-                Skip the endless interview vibe check. Pick a pro bono trial task below, or reply with your own, and I&apos;ll lock in the finished draft PRs, scripts, or event kit.
+                Before any interview, pick a pro bono trial task below, or reply with your own, and I&apos;ll send over the finished draft PRs, scripts, or event kit.
               </p>
             </div>
 
@@ -1337,7 +1346,7 @@ export default function ReplicasPage() {
               </div>
 
               <p className="text-xs text-emerald-200/80 italic m-0">
-                PS: every time I thought this note was locked in, you shipped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity (Nov 24) and cooked half my drafts. Trying to do growth for a team moving that fast is genuinely why I&rsquo;m pitching.
+                PS: every time I thought this note was finished, you shipped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity (Nov 24) and dated half my drafts. Trying to do growth for a team that ships that fast is why I&rsquo;m pitching.
               </p>
             </div>
           </div>
