@@ -43,7 +43,7 @@ export const SHEETS_DATA = [
   {
     code: "SHT-05",
     title: "About Me & Track Record",
-    desc: "Hope, Portman, Hackhive & Dossiers",
+    desc: "Projects Summary, Hackhive, Livewires & SRMIST",
     keywords: [
       "about",
       "alex",
@@ -54,9 +54,6 @@ export const SHEETS_DATA = [
       "hackhive",
       "livewires",
       "srmist",
-      "stoa",
-      "wefunder",
-      "latted",
       "cv",
       "sq-5",
       "android",
