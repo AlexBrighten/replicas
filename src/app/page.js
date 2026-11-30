@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import SmoothScroll from "@/components/SmoothScroll";
-import ReplicasNav from "@/components/ReplicasNav";
+import ReplicasNav, { ReplicasLogo } from "@/components/ReplicasNav";
 import DisclosurePanel from "@/components/DisclosurePanel";
 import CopyButton from "@/components/CopyButton";
 import FooterSection from "@/components/FooterSection";
@@ -1325,9 +1325,48 @@ export default function ReplicasPage() {
               </div>
             </div>
 
-            <p className="text-xs text-emerald-200/80 italic m-0 pt-4 border-t border-emerald-700/40">
-              PS: every time I thought this note was finished, you shipped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity (Nov 24) and dated half my drafts. Trying to do growth for a team that ships that fast is why I&rsquo;m pitching. (And yes, this project itself was made with the help of Replicas.)
-            </p>
+            <div className="pt-5 border-t border-emerald-700/40 space-y-4">
+              <p className="text-xs sm:text-[13px] text-emerald-100/80 italic leading-relaxed m-0">
+                PS: every time I thought this note was finished, you shipped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity (Nov 24) and dated half my drafts. Trying to do growth for a team that ships that fast is why I&rsquo;m pitching.
+              </p>
+
+              <div className="w-full rounded-lg bg-[#03200f]/90 border border-emerald-700/50 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-7 h-7 rounded bg-[#052e16] border border-emerald-700/60 flex items-center justify-center shrink-0">
+                    <ReplicasLogo className="w-4 h-4" />
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-emerald-100/90 font-sans m-0">
+                    Built by <strong className="text-white font-semibold">Alex Job A.</strong> (
+                    <a
+                      href="mailto:alexjoba.dev@gmail.com"
+                      className="text-emerald-200 hover:text-white underline decoration-emerald-500/50 underline-offset-2 transition-colors"
+                    >
+                      alexjoba.dev@gmail.com
+                    </a>
+                    ) with the help of{" "}
+                    <a
+                      href="https://replicas.dev/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#3eeba3] hover:text-white underline decoration-[#3eeba3]/50 underline-offset-2 font-semibold transition-colors"
+                    >
+                      Replicas
+                    </a>
+                    .
+                  </p>
+                </div>
+
+                <a
+                  href="https://replicas.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="self-start sm:self-auto inline-flex items-center gap-1.5 font-mono text-[11px] text-[#3eeba3] hover:text-white transition-colors shrink-0 no-underline"
+                >
+                  <span>replicas.dev</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
