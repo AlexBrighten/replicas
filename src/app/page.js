@@ -1326,7 +1326,7 @@ export default function ReplicasPage() {
             </div>
 
             <p className="text-xs text-emerald-200/80 italic m-0 pt-4 border-t border-emerald-700/40">
-              PS: every time I thought this note was finished, you shipped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity (Nov 24) and dated half my drafts. Trying to do growth for a team that ships that fast is why I&rsquo;m pitching.
+              PS: every time I thought this note was finished, you shipped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity (Nov 24) and dated half my drafts. Trying to do growth for a team that ships that fast is why I&rsquo;m pitching. (And yes, this project itself was made with the help of Replicas.)
             </p>
           </div>
         </section>
