@@ -35,13 +35,6 @@ export const SHEETS_DATA = [
   },
   {
     code: "SHT-04",
-    title: "SF Dinners & Logistics",
-    desc: "Full SF Hours Overlap, Relocation, Test Cutoffs & SF Nights",
-    keywords: ["experiments", "events", "sf", "sf hours", "pst", "timezone", "remote", "relocation", "visa", "dinner", "architecture night"],
-    action: { type: "scroll", target: "#experiments" },
-  },
-  {
-    code: "SHT-05",
     title: "About Me & Track Record",
     desc: "Projects Summary, Hackhive, Livewires & SRMIST",
     keywords: [
@@ -61,11 +54,15 @@ export const SHEETS_DATA = [
       "trading",
       "utility profit",
       "replicas",
+      "remote",
+      "relocation",
+      "sf hours",
+      "pst",
     ],
     action: { type: "scroll", target: "#about-me" },
   },
   {
-    code: "SHT-06",
+    code: "SHT-05",
     title: "Pro Bono Trial",
     desc: "Option A/B/C & Trial Email",
     keywords: ["offer", "pro bono", "trial", "task", "founding growth", "kickoff", "email"],

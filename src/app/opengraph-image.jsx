@@ -92,7 +92,7 @@ export default function OpenGraphImage() {
               color: "#a3a3a3",
             }}
           >
-            30-prompt AI search audit, Jules + Antigravity (agy) &amp; YAML Env-as-Code migration, Android + RCS Manager texting, and Dec 7 Trading Day 60 distribution.
+            30-prompt AI search audit, Jules-to-Replicas migration (agy + YAML), mobile Manager texting, and Trading Day 60 distribution.
           </div>
         </div>
 

@@ -10,7 +10,6 @@ const FOOTER_COLUMNS = [
       { label: "Jules Diff & 14-Day Plan", href: "#what-i-would-own" },
       { label: "AI Discovery (7/30)", href: "#search-and-ai-discovery" },
       { label: "Distribution & Channels", href: "#launches" },
-      { label: "SF Dinners & Logistics", href: "#experiments" },
       { label: "About Me", href: "#about-me" },
       { label: "Pro Bono Trial", href: "#offer" },
     ],
@@ -94,7 +93,7 @@ export default function FooterSection({ onOpenCommandPalette }) {
               </p>
               <div className="flex items-center gap-2 mt-4 font-mono text-xs text-neutral-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Remote first on full SF hours, SF visits now, ready to relocate w/ visa sponsor</span>
+                <span>Remote first · Full SF hours · Ready to relocate w/ visa sponsor</span>
               </div>
             </div>
 
