@@ -115,11 +115,8 @@ const DEFAULT_ACTIVE_AGENT_TILES = {
   83: HERO_TILE_POOL[13],
 };
 
-const DAY1_KICKOFF_NOTES = {
-  A: "Hi Alex, let's do Option A as a pro bono trial task. Send over the updated /resources/jules-alternatives copy for Antigravity CLI (agy), the docs/migrate/jules + YAML Environment Config as Code draft, the /llm-info refresh, and standalone vs-boxes-dev and vs-murmur comparison drafts (with Northflank covered in a secondary infrastructure comparison).",
-  B: "Hi Alex, let's do Option B as a pro bono trial task. Send over the 3 raw Android, iOS, RCS, and Apps on your Mac clips for @replicasdev, the LinkedIn CTO drafts, the Dec 7 Trading Day 60 distribution pack, and the first Reddit threads to answer.",
-  C: "Hi Alex, let's do Option C as a pro bono trial task. Send over the refreshed /llm-info draft, the 5 Reddit and Google AI Forum reply drafts, and the GitHub awesome-list PRs.",
-};
+const PRO_BONO_TRIAL_NOTE =
+  "Hi Alex, let's do the pro bono trial task. Send over the updated /resources/jules-alternatives copy for Antigravity CLI (agy), the docs/migrate/jules + YAML Environment Config as Code draft, the /llm-info refresh, and standalone vs-boxes-dev and vs-murmur comparison drafts (with Northflank covered in a secondary infrastructure comparison).";
 
 /* =============================================================================
    GROWTH PRIORITIES & 14-DAY EXECUTION DATA
@@ -269,7 +266,6 @@ export default function ReplicasPage() {
   const [liveStatusFilter, setLiveStatusFilter] = useState("all");
   const [liveBatchFilter, setLiveBatchFilter] = useState("all");
   const [expandedUrlIds, setExpandedUrlIds] = useState({});
-  const [selectedDay1Option, setSelectedDay1Option] = useState("A");
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
 
   // Randomize and rotate perimeter tiles matched to the active responsive grid
@@ -391,12 +387,12 @@ export default function ReplicasPage() {
   };
 
   const emailHref = useMemo(() => {
-    const subject = encodeURIComponent(`Replicas Pro Bono Trial Task - Option ${selectedDay1Option}`);
+    const subject = encodeURIComponent("Replicas Pro Bono Trial Task");
     const body = encodeURIComponent(
-      `${DAY1_KICKOFF_NOTES[selectedDay1Option]}\n\nWhen are you free to sync?\n\nBest,`
+      `${PRO_BONO_TRIAL_NOTE}\n\nWhen are you free to sync?\n\nBest,`
     );
     return `mailto:alexjoba.dev@gmail.com?subject=${subject}&body=${body}`;
-  }, [selectedDay1Option]);
+  }, []);
 
   const voiceXThreadText = `Most coding agents still chain you to a laptop lid or Tailscale.\n\nNow on iPhone and Replicas for Android: dictate a task while doing chores, walking the dog, or grabbing coffee—or text your Manager over iMessage or RCS.\n\nYour isolated Linux VM runs Gemini 4 Neon (agy), Claude Code, or Codex, drives a real browser, and triggers background Apps on your Mac without stealing your cursor. 1-tap review to merge.\n\n$100 free credit, no card: replicas.dev`;
 
@@ -564,21 +560,21 @@ export default function ReplicasPage() {
                   href="#offer"
                   className="font-mono text-xs font-bold text-emerald-800 hover:text-emerald-950 hover:underline inline-flex items-center gap-1"
                 >
-                  <span>Jump to Pro Bono Options ↓</span>
+                  <span>Jump to Pro Bono Trial ↓</span>
                 </a>
               </div>
               <p className="text-sm sm:text-[15px] text-neutral-800 leading-relaxed m-0">
-                I audited 30 Google buyer prompts (Replicas is absent on 21), checked 5 AI engines (0/18 slots on Claude &amp; ChatGPT), and flagged stale copy on <code className="text-neutral-900">/resources/jules-alternatives</code> and <code className="text-neutral-900">/llm-info</code>. Previously I built Hackhive&rsquo;s outbound funnel from 0 to 100+ creators, closed 3 sponsors for Hackfinity 1.0, and co-managed ops for 3,000+ SRMIST attendees. Below is the Jules fix, the 14-day growth sprint, and three pro bono trial deliverables ready to ship next week.
+                I audited 30 Google buyer prompts (Replicas is absent on 21), checked 5 AI engines (0/18 slots on Claude &amp; ChatGPT), and flagged stale copy on <code className="text-neutral-900">/resources/jules-alternatives</code> and <code className="text-neutral-900">/llm-info</code>. Previously I built Hackhive&rsquo;s outbound funnel from 0 to 100+ creators, closed 3 sponsors for Hackfinity 1.0, and co-managed ops for 3,000+ SRMIST attendees. Below is the Jules fix, the 14-day growth sprint, and a pro bono trial deliverable ready to ship next week.
               </p>
               <div className="pt-3 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-medium text-neutral-900">
-                  Fastest way to test me: pick <strong className="text-emerald-800">Option A, B, or C</strong> below. I&rsquo;ll ship it next week, no strings.
+                  Fastest way to test me: greenlight the <strong className="text-emerald-800">pro bono trial</strong> below. I&rsquo;ll ship it next week, no strings.
                 </span>
                 <a
                   href="#offer"
                   className="font-mono font-bold text-emerald-800 hover:text-emerald-950 hover:underline shrink-0"
                 >
-                  Pick a trial task ↓
+                  View trial offer ↓
                 </a>
               </div>
             </div>
@@ -1243,59 +1239,65 @@ export default function ReplicasPage() {
           <div className="max-w-5xl mx-auto space-y-8">
             <div>
               <span className="font-mono text-xs text-[#3eeba3] uppercase tracking-wider font-bold block mb-2.5">
-                PRO BONO TRIAL TASK
+                PRO BONO TRIAL OFFER
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white m-0">
-                Pick a Pro Bono Trial Task
+                Week-1 Pro Bono Trial Deliverable
               </h2>
               <p className="text-emerald-100/85 text-sm sm:text-base max-w-2xl mt-2 leading-relaxed m-0">
-                Before any interview, pick a pro bono trial task below, or reply with your own, and I&apos;ll send over the finished draft PRs, clips, or community outreach.
+                Before any interview, greenlight this trial deliverable and I&apos;ll send over the finished draft PRs next week, no strings.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {[
-                {
-                  id: "A",
-                  tag: "Option A",
-                  title: "Jules/Gemini, Env-as-Code & Comparisons",
-                  desc: "Update /resources/jules-alternatives for cloud agy, draft docs/migrate/jules with YAML Env Config as Code, refresh /llm-info, and ship standalone vs-boxes-dev & vs-murmur comparison pages (plus a secondary infrastructure comparison covering Northflank).",
-                },
-                {
-                  id: "B",
-                  tag: "Option B",
-                  title: "Mobile/Mac Clips, LinkedIn, Trading Day 60 & Reddit",
-                  desc: "3 raw Android, iOS, RCS, and Apps on your Mac clips for @replicasdev, customer-proof LinkedIn CTO posts, Dec 7 Trading Day 60 pack, and live Reddit replies.",
-                },
-                {
-                  id: "C",
-                  tag: "Option C",
-                  title: "AI Search & Community Seeding",
-                  desc: "Refresh /llm-info for recent launches, draft replies to 5 live Reddit and Google AI Forum threads, and prepare clean GitHub awesome-list PRs.",
-                },
-              ].map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setSelectedDay1Option(opt.id)}
-                  className={`text-left cursor-pointer rounded-lg p-5 border transition-all ${selectedDay1Option === opt.id
-                    ? "bg-emerald-900/80 border-[#3eeba3] shadow-[0_0_20px_rgba(62,235,163,0.28)] ring-1 ring-[#3eeba3]"
-                    : "bg-[#063e1e]/60 border-emerald-700/60 hover:border-emerald-500 hover:bg-[#063e1e]"
-                    }`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-xs text-[#3eeba3] font-bold uppercase">{opt.tag}</span>
-                    <div
-                      className={`w-4 h-4 rounded-full border flex items-center justify-center ${selectedDay1Option === opt.id ? "border-[#3eeba3] bg-[#3eeba3]" : "border-emerald-600"
-                        }`}
-                    >
-                      {selectedDay1Option === opt.id && <div className="w-1.5 h-1.5 rounded-full bg-black" />}
+            <div className="rounded-lg p-6 border bg-emerald-900/80 border-[#3eeba3] shadow-[0_0_20px_rgba(62,235,163,0.28)] ring-1 ring-[#3eeba3] space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-xs text-[#3eeba3] font-bold uppercase">
+                  Pro Bono Trial Scope
+                </span>
+                <span className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#3eeba3]/15 text-[#3eeba3] border border-[#3eeba3]/40 font-semibold">
+                  Ships next week
+                </span>
+              </div>
+              <div>
+                <h3 className="text-lg sm:text-xl font-bold text-white m-0">
+                  Jules/Gemini, Env-as-Code &amp; Comparisons
+                </h3>
+                <p className="text-emerald-100/90 text-sm mt-2 leading-relaxed m-0">
+                  Update <code className="text-[#3eeba3]">/resources/jules-alternatives</code> for cloud <code className="text-[#3eeba3]">agy</code>, draft <code className="text-[#3eeba3]">docs/migrate/jules</code> with YAML Env Config as Code, refresh <code className="text-[#3eeba3]">/llm-info</code>, and ship standalone <code className="text-[#3eeba3]">vs-boxes-dev</code> &amp; <code className="text-[#3eeba3]">vs-murmur</code> comparison pages (plus a secondary infrastructure comparison covering Northflank).
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+                {[
+                  {
+                    label: "01 · Jules Fix",
+                    text: "Updated /resources/jules-alternatives for cloud agy",
+                  },
+                  {
+                    label: "02 · Migration Guide",
+                    text: "docs/migrate/jules + YAML Env Config as Code",
+                  },
+                  {
+                    label: "03 · GEO Refresh",
+                    text: "/llm-info updated for recent launches",
+                  },
+                  {
+                    label: "04 · Comparisons",
+                    text: "Standalone vs-boxes-dev & vs-murmur (+ Northflank)",
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded bg-[#03200f]/90 border border-emerald-700/50 p-3 space-y-1"
+                  >
+                    <div className="font-mono text-[11px] font-bold text-[#3eeba3] uppercase">
+                      {item.label}
+                    </div>
+                    <div className="text-xs text-emerald-100/85 leading-snug">
+                      {item.text}
                     </div>
                   </div>
-                  <h3 className="text-base font-bold text-white m-0">{opt.title}</h3>
-                  <p className="text-emerald-200/80 text-xs mt-2 leading-relaxed m-0">{opt.desc}</p>
-                </button>
-              ))}
+                ))}
+              </div>
             </div>
 
             <div className="bg-[#03200f] border border-emerald-600/60 rounded-lg p-5 sm:p-6 shadow-xl space-y-4">
@@ -1307,7 +1309,7 @@ export default function ReplicasPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <CopyButton text={DAY1_KICKOFF_NOTES[selectedDay1Option]} label="Copy Note" />
+                  <CopyButton text={PRO_BONO_TRIAL_NOTE} label="Copy Note" />
                   <a
                     href={emailHref}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#3eeba3] text-black font-bold text-xs font-mono hover:bg-[#34d399] transition-colors no-underline shadow-md"
@@ -1319,7 +1321,7 @@ export default function ReplicasPage() {
               </div>
 
               <div className="p-3.5 rounded bg-[#02180b] border border-emerald-800/80 font-mono text-xs text-emerald-100 leading-relaxed whitespace-pre-wrap">
-                {DAY1_KICKOFF_NOTES[selectedDay1Option]}
+                {PRO_BONO_TRIAL_NOTE}
               </div>
             </div>
 
