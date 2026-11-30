@@ -14,43 +14,16 @@ import {
 } from "lucide-react";
 
 const PROOF_METRICS = [
-  { value: "43 Tools", label: "Hope Dual-Brain AI", sub: "Gemini + Edge Ollama FastMCP" },
+  { value: "43 Tools", label: "Dual-Brain AI Agent", sub: "Gemini + Edge Ollama FastMCP" },
   { value: "100+ Builders", label: "Hackhive 0-to-1", sub: "Outbound community funnel" },
   { value: "14 Mos", label: "Contributor → VP", sub: "Livewires (40+ members)" },
   { value: "3,000+ / 350+", label: "Attendees / Volunteers", sub: "SRMIST SDG 04 & 3 sponsors" },
 ];
 
-const PROJECTS_SUMMARY = [
-  {
-    name: "Hope",
-    meta: "Dual-Brain AI · 43 FastMCP Tools",
-    url: "https://github.com/AlexBrighten/Hope",
-    summary: "Cloud Gemini + Edge Ollama agent with a mobile PWA & lock-screen approvals across Gmail, Calendar, Docs, Sheets, GitHub, and Puppeteer.",
-  },
-  {
-    name: "Portman",
-    meta: "VS Code Extension · 40+ Frameworks",
-    url: "https://github.com/AlexBrighten/portman",
-    summary: "Sidebar port manager that detects 40+ frameworks, watches EADDRINUSE collisions, and kills zombie processes in 1 click.",
-  },
-  {
-    name: "JobPulse",
-    meta: "Chrome MV3 + Next.js Analytics",
-    url: "https://github.com/AlexBrighten/JobPulse",
-    summary: "1-click LinkedIn/Indeed/Ashby scraper with encrypted IndexedDB resume vaults, Cloud Firestore sync, and A/B callback analytics.",
-  },
-  {
-    name: "Spidey Tracker",
-    meta: "Offline-First Deep Work PWA",
-    url: "https://github.com/AlexBrighten/Alex-Spidey-Tracker-",
-    summary: "Web Worker blob timer on an isolated thread with Page Visibility auto-abort anti-distraction enforcement.",
-  },
-  {
-    name: "npm CLI Scaffolder",
-    meta: "170+ GitHub Stars",
-    url: "https://alexjobbrighten.vercel.app/cv",
-    summary: "Open-source developer CLI scaffolding tooling listed on CV.",
-  },
+const BUILT_HIGHLIGHTS = [
+  "AI Agents & 43 FastMCP Tools",
+  "Dev CLI (170+ ★) & IDE Tooling",
+  "Chrome MV3 & Full-Stack PWAs",
 ];
 
 const TRACK_RECORD = [
@@ -258,35 +231,49 @@ export default function AboutAlexSection() {
             </a>
           </div>
 
-          {/* Concise Summary of Projects */}
-          <div className="bg-white border border-neutral-200 rounded-lg divide-y divide-neutral-200 shadow-2xs">
-            {PROJECTS_SUMMARY.map((proj) => (
-              <a
-                key={proj.name}
-                href={proj.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-neutral-50 transition-colors no-underline"
-              >
-                <div className="space-y-0.5 max-w-3xl">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-bold text-neutral-950 group-hover:text-emerald-800 transition-colors">
-                      {proj.name}
-                    </span>
-                    <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
-                      {proj.meta}
-                    </span>
-                  </div>
-                  <p className="text-xs text-neutral-700 leading-relaxed m-0">
-                    {proj.summary}
-                  </p>
+          {/* Concise Summary of Shipped Projects */}
+          <div className="bg-white border border-neutral-200 rounded-lg p-5 sm:p-6 shadow-2xs space-y-4">
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+              <div className="space-y-2 max-w-3xl">
+                <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                  Shipped Systems Summary
                 </div>
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-neutral-500 group-hover:text-emerald-800 shrink-0">
-                  <span>View</span>
+                <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
+                  I build and ship production AI agents, developer tools, and full-stack web apps end to end rather than decks. Across my open-source and product work, I&rsquo;ve shipped a dual-brain cloud/edge AI agent (43 FastMCP tools with a mobile lock-screen approval PWA), developer CLI &amp; IDE tooling (including a 170+ star npm scaffolder and a 40+ framework port manager), and Chrome MV3 analytics and offline-first productivity apps.
+                </p>
+              </div>
+              <div className="flex flex-wrap md:flex-col items-start md:items-end gap-2 shrink-0">
+                <a
+                  href="https://alexjobbrighten.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-emerald-800 hover:text-emerald-950 hover:underline no-underline"
+                >
+                  <span>Explore All Projects</span>
                   <ExternalLink className="w-3 h-3" />
+                </a>
+                <a
+                  href="https://github.com/AlexBrighten"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] text-neutral-600 hover:text-emerald-800 hover:underline no-underline"
+                >
+                  <span>Browse Source on GitHub</span>
+                  <ArrowUpRight className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-neutral-100">
+              {BUILT_HIGHLIGHTS.map((item) => (
+                <span
+                  key={item}
+                  className="font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200"
+                >
+                  {item}
                 </span>
-              </a>
-            ))}
+              ))}
+            </div>
           </div>
 
           {/* Leadership & Growth Track Record */}

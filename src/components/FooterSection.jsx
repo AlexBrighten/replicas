@@ -165,8 +165,17 @@ export default function FooterSection({ onOpenCommandPalette }) {
             <span className="w-2 h-2 rounded-full bg-[#3eeba3]" />
             <span>Checked Nov 26, 2026 against <span className="text-white">replicas.dev</span>, <span className="text-white">docs.replicas.dev</span>, and 30 Google queries.</span>
           </div>
-          <div className="text-neutral-500 text-xs">
-            Built by Alex Job A. (alexjoba.dev@gmail.com)
+          <div className="text-neutral-400 text-xs">
+            Built by Alex Job A. (alexjoba.dev@gmail.com) with the help of{" "}
+            <a
+              href="https://replicas.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#3eeba3] hover:underline font-medium"
+            >
+              Replicas
+            </a>
+            .
           </div>
         </div>
 
