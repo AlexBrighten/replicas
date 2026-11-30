@@ -125,43 +125,43 @@ const OWNERSHIP_AREAS = [
     label: "Jules Dec 31 Window",
     title: "Capture teams leaving Google Jules before Dec 31",
     whyNow:
-      "Your Nov 7 /resources/jules-alternatives page still says Antigravity runs on your own machine, even though Nov 24 brought cloud agy via replicas gemini-auth.",
+      "Your Nov 7 /resources/jules-alternatives page still says Antigravity runs on your own machine, even though Nov 24 brought cloud agy via replicas gemini-auth (Personal Google AI + GCP --gcp --billing subscription) and Nov 27 shipped YAML/Git Environment Config as Code.",
     metricOwned: "Metric owned: Top-3 Google share on Jules prompts + migration signups",
-    deliverable: "Week 1: jules-alternatives diff PR + docs/migrate/jules draft",
+    deliverable: "Week 1: jules-alternatives diff PR + docs/migrate/jules YAML guide",
   },
   {
     id: "geo-competitors",
     label: "Competitive Discovery",
-    title: "Close the 21/30 prompt gap vs. Cursor, Devin, OpenHands, Boxes & Northflank",
+    title: "Close the 21/30 prompt gap vs. Cursor, Devin, OpenHands, Boxes, Northflank & Murmur",
     whyNow:
-      "In manual multi-engine checks Replicas gets 6/45 commercial slots (0/18 on Claude & GPT) vs. Cursor (30), Devin (21), and OpenHands (12), and has no vs-boxes-dev or vs-northflank pages.",
+      "replicas.dev/llm-info (Nov 24) validates the GEO thesis, but still misses Nov 26-30 launches (Android/RCS, Env Config as Code, Managers vs. Grok Bot) and lacks vs-boxes-dev, vs-northflank, and vs-murmur anchors; meanwhile Replicas gets 6/45 manual slots (0/18 on Claude & GPT).",
     metricOwned: "Metric owned: Lift Google 7/30 -> 15/30 and break 0/18 on Claude/GPT",
-    deliverable: "Week 1: vs-boxes-dev & vs-northflank drafts + cited-domain pitches",
+    deliverable: "Week 1: llm-info refresh + vs-boxes/northflank/murmur drafts",
   },
   {
     id: "voice-positioning",
-    label: "Mobile-to-PR Loop",
-    title: "Replace 'awake laptop + SSH' answers with real mobile-to-PR proof",
+    label: "Mobile-to-PR + Mac Loop",
+    title: "Replace 'awake laptop + SSH' answers with Android, iOS, RCS & Apps on your Mac proof",
     whyNow:
-      "Live phone-coding searches (P8, P16) still point developers to DIY SSH bridges; Replicas already shipped mobile features, so the bottleneck is distribution.",
-    metricOwned: "Metric owned: Clip-driven signups & mobile workspace starts",
-    deliverable: "Week 1: 3 raw 30s clips on @replicasdev + live P8/P16 Reddit answers",
+      "Live phone-coding & Mac-bridge searches (P8, P16, P29) still push DIY SSH/Tailscale bridges—even though Replicas shipped Android on Google Play (live Nov 30), RCS + iMessage Manager texting, Face ID merges, and background Apps on your Mac.",
+    metricOwned: "Metric owned: Clip-driven signups & mobile/Mac workspace starts",
+    deliverable: "Week 1: 3 raw 30s clips on @replicasdev + live P8/P16/P29 answers",
   },
   {
     id: "channels",
-    label: "CTO & Reddit Channels",
-    title: "Keep X unpolished; wake up LinkedIn and LLM-indexed Reddit threads",
+    label: "CTO, Managers & Trading Day 60",
+    title: "Wake up LinkedIn CTO proof, Managers vs. bots framing, and Dec 7 Trading Day 60",
     whyNow:
-      "Connor and Saai's X works, but LinkedIn misses $200+ Team CTOs and Reddit ranks in 5/30 Google searches (r/ClaudeAI, r/conductorbuild) with zero Replicas participation.",
-    metricOwned: "Metric owned: LinkedIn $200+ ICP impressions/demos + Reddit LLM citations",
-    deliverable: "Week 1: 2 Knowunity/Moda CTO posts + 5 technical Reddit replies",
+      "Utility Profit (5th customer story), Proxied Secrets, and setup approval gates unlock $200+ Team CTOs on LinkedIn; Saai's Nov 30 Grok Bot framing + Dec 7 Trading Day 60 give X, HN, and Dev.to concrete proof while Reddit sits at 5/30 Google hits.",
+    metricOwned: "Metric owned: LinkedIn $200+ ICP demos + Trading Day 60 / Reddit citations",
+    deliverable: "Days 8-14: Trading Day 60 sprint + CTO posts + 5 Reddit replies",
   },
   {
     id: "sf-events",
     label: "SF Community Loop",
     title: "Turn June's 220-dev SF hackathon crowd into monthly founder dinners",
     whyNow:
-      "You already proved local pull in June; recurring 25-engineer dinners built around failure modes turn that audience into Team and Enterprise pilots.",
+      "You already proved local pull in June; recurring 25-engineer dinners built around failure modes (like killing Mothership in 2 days -> Managers) turn that audience into Team and Enterprise pilots.",
     metricOwned: "Metric owned: Qualified SF Team/Enterprise pilots per dinner",
     deliverable: "Week 1: SF Agent Night Luma kit + guest filter",
   },
@@ -172,25 +172,25 @@ const FOURTEEN_DAY_PLAN = [
     window: "Days 1-3",
     focus: "PR ready for review by Day 3",
     detail:
-      "Updated /resources/jules-alternatives for cloud agy + docs/migrate/jules draft, plus replies in Google AI Forum P7 & Macroscope P01-P03.",
+      "Updated /resources/jules-alternatives (cloud agy Personal + GCP, Nov 24 benchmarks) + docs/migrate/jules paired with Nov 27 YAML/Git Env Config (replicas.json + requiredSecrets), plus Google AI Forum P7 & Macroscope P01-P03 replies.",
   },
   {
     window: "Days 4-7",
-    focus: "Comparisons & pitches live by Day 7",
+    focus: "Comparisons & llm-info refresh by Day 7",
     detail:
-      "Draft vs-boxes-dev, vs-northflank & vs-murmur; submit clean placements across top cited GitHub awesome lists & Dev.to.",
+      "Refresh /llm-info for Nov 26-30 launches; draft vs-boxes-dev, vs-northflank & vs-murmur; submit clean placements across top cited GitHub awesome lists & Dev.to.",
   },
   {
     window: "Days 8-11",
-    focus: "3 clips + 2 CTO posts by Day 11",
+    focus: "Mobile/Mac clips + Trading Day 60 (Dec 7)",
     detail:
-      "Drop 3 raw Mobile-to-PR clips on @replicasdev (plus P8/P16 threads) and publish Knowunity/Moda proof for CTOs on LinkedIn.",
+      "Ship 3 raw Android/iOS + RCS + Apps on your Mac clips on @replicasdev, Utility Profit + Proxied Secrets CTO posts on LinkedIn, and the Dec 7 Trading Day 60 X thread + HN + Dev.to cost-per-decision postmortem.",
   },
   {
     window: "Days 12-14",
-    focus: "Reddit + SF dinner kit by Day 14",
+    focus: "Reddit, Managers framing & SF dinner kit",
     detail:
-      "Answer 5 live Reddit threads, prep 25-dev SF Agent Night Luma page, and run Friday's telemetry review with explicit kill calls.",
+      "Answer 5 live Reddit threads (incl. P8/P16/P29 & Managers vs. general bots), prep 25-dev SF Agent Night Luma page, and run Friday's telemetry review with explicit kill calls.",
   },
 ];
 
@@ -226,11 +226,11 @@ const COMPETITOR_FREQUENCY = [
 ];
 
 const OUTREACH_TARGETS = [
-  { surface: "Google AI Forum (Live P7 Discovery)", url: "discuss.ai.google.dev/t/can-we-just-run-antigravity-on-the-cloud/186485", action: "Reply with cloud agy walkthrough + replicas gemini-auth workflow." },
-  { surface: "Macroscope (Cited in P01, P02, P03)", url: "macroscope.com/content/best-cloud-ai-coding-agents-2026", action: "Send updated spec (7 harnesses incl. Gemini agy, Mobile v2, SOC 2 Type I)." },
-  { surface: "Reddit Active Threads (5/30 Live Google Hits)", url: "r/ClaudeAI · r/AI_Agents · r/conductorbuild · r/cursor", action: "Answer cloud-VM, Conductor migration & multi-agent questions directly." },
-  { surface: "Dev.to & Northflank (6/30 Live Google Hits Each)", url: "dev.to · northflank.com · paradev.com · capy.ai", action: "Publish or contribute persistent VM vs. sandbox benchmarks and MCP workflows." },
-  { surface: "GitHub Awesome Lists (11/30 Live Google Hits)", url: "github.com/uhub/awesome-agent · machinae/awesome-claws", action: "Submit clean PRs adding Replicas where background cloud agents are listed." },
+  { surface: "Google AI Forum (Live P7 Discovery)", url: "discuss.ai.google.dev/t/can-we-just-run-antigravity-on-the-cloud/186485", action: "Reply with cloud agy walkthrough (Personal Google AI + GCP --gcp) & Nov 24 benchmark numbers." },
+  { surface: "Macroscope (Cited in P01, P02, P03)", url: "macroscope.com/content/best-cloud-ai-coding-agents-2026", action: "Send updated spec (7 harnesses incl. Gemini agy, Android + RCS, Env Config as Code, Managers, Sazabi, Apps on your Mac, SOC 2 Type I)." },
+  { surface: "Reddit Active Threads (5/30 Live Google Hits)", url: "r/ClaudeAI · r/AI_Agents · r/conductorbuild · r/cursor", action: "Answer cloud-VM, Android/RCS mobile, Apps on your Mac (P29), Conductor reversal & multi-agent questions directly." },
+  { surface: "Dev.to & Northflank (6/30 Live Google Hits Each)", url: "dev.to · northflank.com · paradev.com · capy.ai", action: "Publish Trading Day 60 cost-per-decision postmortem, persistent VM vs. sandbox benchmarks, and Sazabi/Sentry + MCP workflows." },
+  { surface: "GitHub Awesome Lists (11/30 Live Google Hits)", url: "github.com/uhub/awesome-agent · machinae/awesome-claws", action: "Submit clean PRs adding Replicas where background cloud agents and Managers are listed." },
 ];
 
 /* =============================================================================
@@ -241,28 +241,28 @@ const CHANNEL_STRATEGY = [
     channel: "X (@replicasdev)",
     role: "Main distribution & release velocity",
     cadence: "3-4 clips / wk",
-    playbook: "Match Connor and Saai's direct style on X: jump into live dev threads (like @connortbot's Nov 25 Gemini 4 Neon + 'bring your Google subs!' T3Code post), share honest postmortems, and post 30s chores, dog-walk, and coffee-run voice clips.",
+    playbook: "Match Connor and Saai's direct style on X: pair @connortbot's Nov 25 Gemini 4 Neon + 'bring your Google subs!' thread with Nov 24 benchmarks (59 vs. 58 at $6.86/task), Android + RCS + Apps on your Mac 30s clips, Saai's Nov 15/20 Mothership->Managers lesson, and the Dec 7 Trading Day 60 thread.",
     identity: "@replicasdev · @connortbot (CEO) & @SaaiArora (CTO)",
   },
   {
     channel: "LinkedIn",
     role: "B2B pipeline ($200+ Team & Enterprise)",
     cadence: "2-3 posts / wk",
-    playbook: "Share verified customer numbers CTOs care about (Knowunity 50% PRs, Moda 100% team adoption, Parrot 270k+ mins, Vela 3x reviews) alongside SOC 2 Type I.",
+    playbook: "Lead with Utility Profit (non-tech account managers & support ops shipping review-ready PRs in shared eng sessions) alongside Knowunity (50% PRs), Moda (100% team adoption), Parrot (270k+ mins), and Vela (3x reviews), paired with Proxied Secrets ('Keep out of workspaces'), setup approval gates, and SOC 2 Type I.",
     identity: "linkedin.com/company/replicas",
   },
   {
     channel: "Reddit",
     role: "Organic dev answers + LLM indexability",
     cadence: "Daily Q&A + hub",
-    playbook: "Answer live questions in r/ClaudeAI, r/LocalLLaMA, r/google_antigravity, r/ExperiencedDevs; keep r/replicas as an indexable FAQ & changelog hub.",
+    playbook: "Answer live questions in r/ClaudeAI, r/LocalLLaMA, r/google_antigravity, r/ExperiencedDevs (P8 phone coding, P16 iMessage/RCS, P29 Mac control without Tailscale, Managers vs. general bots); keep r/replicas as an indexable FAQ & changelog hub.",
     identity: "Transparent founder / Founding Growth",
   },
   {
-    channel: "Hacker News",
+    channel: "Hacker News + Dev.to",
     role: "Technical credibility & benchmarks",
     cadence: "Major releases",
-    playbook: "Zero hype: share reproducible harness benchmarks, persistent VM vs. local/container tradeoffs, and candid founder responses.",
+    playbook: "Zero hype: share Trading Day 60 (Dec 7) cost-per-decision postmortem across Claude, GPT/Codex, Kimi/OpenCode & GLM/Pi, Gemini 4 Neon agy harness numbers (12.8% -> 39.0% SWE-sweep), and candid engineering postmortems like killing Mothership in 2 days.",
     identity: "Founders + Founding Growth",
   },
 ];
@@ -272,21 +272,27 @@ const CHANNEL_STRATEGY = [
    ============================================================================= */
 const EXPERIMENTS_DATA = [
   {
-    hypothesis: "Update jules-alternatives with Gemini (agy) + ship docs/migrate/jules before Dec 31.",
+    hypothesis: "Update jules-alternatives with Gemini (agy Personal + GCP & Nov 24 benchmarks) + ship docs/migrate/jules paired with Nov 27 YAML Env Config before Dec 31.",
     metric: "Migration signups & roundup mentions",
     killRule: "Pivot outreach hooks by Dec 15 if 0 external roundup pickups.",
     owner: "Alex",
   },
   {
-    hypothesis: "Publish vs-Boxes.dev / vs-Northflank pages + pitch top LLM-cited domains.",
+    hypothesis: "Refresh /llm-info for Nov 26-30 launches, publish vs-Boxes.dev / vs-Northflank / vs-Murmur pages, and pitch top LLM-cited domains.",
     metric: "Google (from 7/30) & Claude/GPT (from 0/18)",
     killRule: "Rework off-site mix if Claude/GPT stays flat after 3 placements.",
     owner: "Alex",
   },
   {
-    hypothesis: "Launch 30s hands-free mobile v2 clips framed around doing chores, walking the dog, or grabbing coffee (plus commute/transit copy) on @replicasdev.",
-    metric: "Clip-to-signup & mobile workspace start rate",
+    hypothesis: "Launch 30s hands-free Android (Google Play), iOS v2, RCS/iMessage & Apps on your Mac clips framed around chores, dog walks & commutes on @replicasdev.",
+    metric: "Clip-to-signup & mobile/Mac start rate",
     killRule: "Double video cadence if clip CPA beats static text by >2x.",
+    owner: "Alex & Connor",
+  },
+  {
+    hypothesis: "Ship Trading Day 60 (Dec 7) distribution sprint: X breakdown thread + HN submission + Dev.to cost-per-decision postmortem across Claude, GPT, Kimi & GLM.",
+    metric: "Qualified engineering signups & referral traffic",
+    killRule: "Reallocate Dev.to/HN effort if Day 8-14 postmortem <50 signups within 72h.",
     owner: "Alex & Connor",
   },
   {
@@ -403,8 +409,8 @@ export default function ReplicasPage() {
   };
 
   const day1KickoffNotes = {
-    A: "Hi Alex, let's do Option A as a pro bono trial task. Send over the updated /resources/jules-alternatives copy for Antigravity CLI (agy), docs/migrate/jules draft, and /resources/replicas-vs-boxes-dev plus your Macroscope, Cloudroom, and Dev.to outreach list.",
-    B: "Hi Alex, let's do Option B as a pro bono trial task. Send over the 3 hands-free voice/mobile v2 + Gemini 4 Neon clip scripts for @replicasdev, the LinkedIn CTO drafts, and the first Reddit threads to answer.",
+    A: "Hi Alex, let's do Option A as a pro bono trial task. Send over the updated /resources/jules-alternatives copy for Antigravity CLI (agy Personal Google AI + GCP --gcp & Nov 24 benchmarks), the docs/migrate/jules + YAML Environment Config as Code (replicas.json + requiredSecrets) draft, /llm-info refresh, and /resources/replicas-vs-boxes-dev (+ vs-northflank & vs-murmur) with your Macroscope and Dev.to outreach list.",
+    B: "Hi Alex, let's do Option B as a pro bono trial task. Send over the 3 raw Android (Google Play) + iOS + RCS/iMessage + Apps on your Mac clips for @replicasdev, the LinkedIn CTO drafts (Utility Profit + Proxied Secrets + approval gates), the Dec 7 Trading Day 60 distribution pack, and the first Reddit threads to answer.",
     C: "Hi Alex, let's do Option C as a pro bono trial task. Send over the SF Agent Architecture Night Luma kit (25 vetted engineering leaders, table discussion prompts, and run-of-show).",
   };
 
@@ -416,11 +422,11 @@ export default function ReplicasPage() {
     return `mailto:alexjoba.dev@gmail.com?subject=${subject}&body=${body}`;
   }, [selectedDay1Option]);
 
-  const voiceXThreadText = `Most coding agents still chain you to a laptop lid.\n\nWith Replicas mobile v2 + Gemini 4 Neon in a cloud VM, you can dictate a task while doing chores, walking the dog, grabbing coffee, or on your commute (dictation knows your repo's symbol names).\n\nYour isolated Linux VM runs the suite, hits a browser, and opens the PR. Text your Manager on iMessage or use 1-tap Face ID to merge.\n\n$100 free credit, no card: replicas.dev`;
+  const voiceXThreadText = `Most coding agents still chain you to a laptop lid (or Tailscale).\n\nNow on both iPhone and Replicas for Android (live on Google Play): dictate a task while doing chores, walking the dog, or grabbing coffee, or text your Manager over iMessage or RCS.\n\nYour isolated Linux VM runs Gemini 4 Neon (agy), Claude Code, or Codex, drives a real browser—and with background Apps on your Mac, even triggers Xcode or local apps without stealing your cursor. 1-tap Face ID or mobile review to merge.\n\n$100 free credit, no card: replicas.dev`;
 
-  const linkedinPostText = `Teams are moving off local IDE lock-in to parallel cloud coding harnesses.\n\nKnowunity ships 50% of its pull requests through Replicas cloud agents (2x engineering velocity). Moda moved 100% of its engineering team off local IDEs (500k+ minutes, 4.7k jobs in July). Parrot ran 23.5k automated jobs in July.\n\nWith Google's Antigravity CLI (Gemini 3.8 Flash & Gemini 4 Neon) alongside Claude Code, Codex, and Cursor, plus SOC 2 Type I and HIPAA BAA options, teams keep their existing models and subscriptions.\n\nIf you run an engineering org looking at cloud agents: replicas.dev`;
+  const linkedinPostText = `Engineering orgs are moving off local IDE lock-in—and non-technical teams are shipping too.\n\nAt Utility Profit, non-technical account managers and support ops take plain-language tickets to review-ready pull requests while engineers jump into shared sessions when needed. Across Replicas: Knowunity ships 50% of PRs via cloud agents (2x velocity), Moda moved 100% of eng off local IDEs (500k+ mins in July), Parrot ran 23.5k jobs in July, and Vela cut review times 3x.\n\nSecurity keeps pace with adoption: Proxied Secrets ("Keep out of workspaces") swap placeholders only for allowlisted hosts, agents wait for human approval before changing environments or setup, plus SOC 2 Type I and HIPAA BAA.\n\nBring your Claude Code, Codex, Cursor, or Google Antigravity (Personal AI or GCP Enterprise) credentials: replicas.dev`;
 
-  const geminiJulesText = `# Run Gemini (Antigravity / agy) in Replicas cloud VMs before Jules shuts down Dec 31\n\nreplicas login\nreplicas gemini-auth\n\n# Spin up a sandbox with Gemini from CLI, Slack, Linear, or Mobile\nreplicas create fix-tests -e backend -a gemini -m "Fix the failing tests"\n# Supports Gemini 3.8 Flash, Gemini 4 Neon, and the other Antigravity models`;
+  const geminiJulesText = `# Run Gemini (Antigravity / agy) in Replicas cloud VMs before Jules shuts down Dec 31\n\nreplicas login\nreplicas gemini-auth\n# Or connect Google Cloud (Gemini Enterprise / Pay As You Go):\nreplicas gemini-auth --gcp --project my-gcp-project --region us --billing subscription\n\n# Spin up a sandbox with Gemini from CLI, Slack, Linear, Android/iOS, or RCS/iMessage\nreplicas create fix-tests -e backend -a gemini -m "Fix the failing tests"\n\n# Export Jules setup into declarative YAML + Git (Nov 27 Env Config as Code):\n# replicas.json -> { "infra": "./infra/development.yaml" } + requiredSecrets\nreplicas environment config preview "Development" --file ./infra/development.yaml\nreplicas environment config apply "Development" --file ./infra/development.yaml`;
 
   const renderStatusPill = (status) => {
     if (status === "mentioned") {
@@ -586,7 +592,7 @@ export default function ReplicasPage() {
                 </a>
               </div>
               <p className="text-sm sm:text-[15px] text-neutral-800 leading-relaxed m-0">
-                I already audited 30 Google buyer prompts (Replicas is missing on 21), checked 5 AI engines (0/18 commercial slots on Claude &amp; ChatGPT), and caught stale copy on your Nov 7 <code className="text-neutral-900">/resources/jules-alternatives</code> page. Previously I built Hackhive&rsquo;s outbound funnel from 0 to 100+ active creators, closed 3 corporate sponsors for Hackfinity 1.0, and co-managed ops for 3,000+ SRMIST attendees. Below is the exact Jules diff, the 14-day sprint through Dec 31, and three pro bono trial deliverables ready to ship next week.
+                I already audited 30 Google buyer prompts (Replicas is missing on 21), checked 5 AI engines (0/18 commercial slots on Claude &amp; ChatGPT), and caught stale copy on your Nov 7 <code className="text-neutral-900">/resources/jules-alternatives</code> page plus gaps on Nov 24 <code className="text-neutral-900">/llm-info</code>. Previously I built Hackhive&rsquo;s outbound funnel from 0 to 100+ active creators, closed 3 corporate sponsors for Hackfinity 1.0, and co-managed ops for 3,000+ SRMIST attendees. Below is the updated Jules + YAML Env-as-Code diff, the 14-day sprint spanning Dec 7 Trading Day 60 through Dec 31 Jules shutdown, and three pro bono trial deliverables ready to ship next week.
               </p>
               <div className="pt-3 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-medium text-neutral-900">
@@ -625,13 +631,13 @@ export default function ReplicasPage() {
 
                 <div className="bg-emerald-50/70 border border-emerald-200 rounded-lg p-4 space-y-2">
                   <div className="font-mono text-[11px] font-bold text-emerald-800 uppercase">
-                    Updated Copy (Reflecting Nov 24 Launch)
+                    Updated Copy (Nov 24 agy + Nov 27 Env Config as Code)
                   </div>
                   <p className="text-neutral-800 leading-relaxed m-0">
-                    &ldquo;Run <strong className="text-emerald-950">Antigravity CLI (agy) inside isolated Replicas cloud VMs</strong> via <code className="text-neutral-900">replicas gemini-auth</code>. Bring your existing Google subscription for Gemini 3.8 Flash, Gemini 4 Neon, and the other Antigravity models alongside Claude Code, Codex, and Cursor.&rdquo;
+                    &ldquo;Run <strong className="text-emerald-950">Antigravity CLI (agy) inside isolated Replicas cloud VMs</strong> via <code className="text-neutral-900">replicas gemini-auth</code> (Personal Google AI) or <code className="text-neutral-900">replicas gemini-auth --gcp --project ... --billing subscription</code> (Gemini Enterprise &amp; PAYG). Per Connor&rsquo;s Nov 24 post, Gemini 4 Neon on <code className="text-neutral-900">agy</code> scores <strong className="text-emerald-950">59</strong> on Artificial Analysis Coding Agent Index (vs. Claude Opus 5.5 &amp; Fable 5.2 at <strong className="text-emerald-950">58</strong>) at <strong className="text-emerald-950">$6.86/task vs. $12.61 &amp; $15.47</strong>, hits <strong className="text-emerald-950">39.0%</strong> SWE-sweep vs. <strong className="text-emerald-950">12.8%</strong> minimal harness, and drew <strong className="text-emerald-950">1,070 pts / 775 comments</strong> on HN.&rdquo;
                   </p>
                   <p className="text-emerald-900 font-mono text-[11px] m-0">
-                    Pair with <code className="text-emerald-950">docs.replicas.dev/migrate/jules</code> alongside your Conductor guide.
+                    Pair <code className="text-emerald-950">docs.replicas.dev/migrate/jules</code> with Nov 27 Environment Config as Code (<code className="text-emerald-950">YAML/JSON</code> + <code className="text-emerald-950">replicas.json</code> + <code className="text-emerald-950">requiredSecrets</code> + Git auto-apply) so migrating teams export Jules setups straight into Git.
                   </p>
                 </div>
               </div>
@@ -684,7 +690,7 @@ export default function ReplicasPage() {
                   <span className="font-mono text-[11px] font-semibold text-emerald-900 bg-emerald-100/80 border border-emerald-300/70 px-1.5 py-0.5 rounded">
                     Explicit kill criteria upfront
                   </span>
-                  <span>weekly written Friday updates, and shipping PRs/clips over status meetings.</span>
+                  <span>(matching Saai&rsquo;s Nov 15/20 postmortem killing Mothership 2 days post-launch &rarr; Managers), weekly written Friday updates, and shipping PRs/clips over status meetings.</span>
                 </span>
                 <span className="font-mono text-[11px] text-neutral-600 shrink-0">
                   Remote first · Full SF hours · SF visits + relocation ready
@@ -754,7 +760,7 @@ export default function ReplicasPage() {
                   Where Replicas Shows Up (7 Text Hits)
                 </div>
                 <p className="text-neutral-300 leading-relaxed m-0">
-                  GPU sandboxes (<strong className="text-white">#1</strong> via Modal, P21), Conductor alternatives (<strong className="text-white">#3</strong>, P6), Cursor Cloud alternatives (<strong className="text-white">#4</strong>, P11), Replit prod alternatives (P26), Sentry error-to-PR (P18), Linear/Slack triggers (P9), and multi-CLI switchers (P14).
+                  GPU sandboxes (<strong className="text-white">#1</strong> via Modal, P21), Conductor alternatives (<strong className="text-white">#3</strong>, P6 — note Conductor reversed its Nov 20 shutdown on Nov 13), Cursor Cloud alternatives (<strong className="text-white">#4</strong>, P11), Replit prod alternatives (P26), Sentry error-to-PR (P18 — now joined by <strong className="text-white">Sazabi</strong> issue-to-PR handoff + MCP), Linear/Slack triggers (P9), and multi-CLI switchers (P14).
                 </p>
               </div>
               <div className="bg-[#141414] border border-neutral-800 rounded-lg p-5 space-y-2">
@@ -762,9 +768,29 @@ export default function ReplicasPage() {
                   Where You&rsquo;re Missing (21 Absent)
                 </div>
                 <p className="text-neutral-300 leading-relaxed m-0">
-                  Phone/voice &amp; iMessage texting (P8, P16), CI/PR auto-fix &amp; diff tours (P10, P28), OpenCode/Pi cloud VMs (P20), GitLab &amp; multi-repo (P17, P23), schedules/memory/snapshots (P22, P24, P25), Mac bridge (P29), API/MCP (P30), plus Jules/Gemini gaps above.
+                  Phone/voice, Android &amp; iMessage/RCS texting (P8, P16), CI/PR auto-fix &amp; diff tours (P10, P28), OpenCode/Pi cloud VMs (P20), GitLab &amp; multi-repo (P17, P23), schedules/memory/snapshots (P22, P24, P25), Mac bridge (P29 — directly solved by background <strong className="text-white">Apps on your Mac</strong> via <code className="text-neutral-200">replicas computer mac</code> without Tailscale/SSH), API/MCP (P30), plus Jules/Gemini gaps above.
                 </p>
               </div>
+            </div>
+
+            {/* llm-info GEO Validation + Gap Note */}
+            <div className="bg-[#141414] border border-neutral-800 rounded-lg px-4 py-3 text-xs text-neutral-300 leading-relaxed">
+              <span className="font-mono text-[11px] font-bold text-[#3eeba3] uppercase mr-2">
+                /llm-info Check (Nov 24):
+              </span>
+              Your Nov 24{" "}
+              <a
+                href="https://replicas.dev/llm-info"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#3eeba3] underline hover:text-white"
+              >
+                replicas.dev/llm-info
+              </a>{" "}
+              validates the GEO thesis, yet still misses Nov 26–30 launches (Replicas for Android &amp; RCS texting, YAML/Git Environment Config as Code, Managers vs. Grok Bot, Apps on your Mac) and lacks dedicated{" "}
+              <code className="text-neutral-200">vs-boxes-dev</code>,{" "}
+              <code className="text-neutral-200">vs-northflank</code>, and{" "}
+              <code className="text-neutral-200">vs-murmur</code> comparison anchors.
             </div>
 
             {/* Single Expandable Full Audit Drawer */}
@@ -1009,30 +1035,48 @@ export default function ReplicasPage() {
                 DISTRIBUTION &amp; ANGLES
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 m-0">
-                Two Distribution Bets + Channels
+                Four Distribution Bets + Channels
               </h2>
             </div>
 
-            {/* 2 Distribution Cards (No Product Restatements) */}
+            {/* 4 Distribution Cards (2x2 Grid) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2">
                 <div className="font-mono text-[11px] font-medium text-emerald-800">
-                  Distribution · Mobile-to-PR Loop
+                  Distribution · Mobile-to-PR + Mac Loop
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-neutral-950 m-0">
-                  Replace &ldquo;laptop awake at home&rdquo; answers with real mobile-to-PR proof
+                  Replace &ldquo;laptop awake at home&rdquo; answers with Android, RCS &amp; Apps on your Mac
                 </h3>
                 <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
-                  Developers searching how to code from a phone (P8, P16) still get told to SSH into an awake laptop. Pair 30s real-world clips (iMessage Manager texting, 20-min symbol dictation, Face ID merges) on @replicasdev with technical Reddit breakdowns so LLMs cite Replicas instead of SSH workarounds.
+                  Developers searching how to code from a phone or bridge a local Mac (P8, P16, P29) still get told to SSH/Tailscale into an awake laptop. Pair 30s raw clips—iOS v2 +{" "}
+                  <a
+                    href="https://replicas.dev/android"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-800 underline hover:text-emerald-950"
+                  >
+                    Replicas for Android
+                  </a>{" "}
+                  (live on Google Play), RCS + iMessage Manager texting, Face ID merges, and background{" "}
+                  <a
+                    href="https://docs.replicas.dev/features/desktop-app#apps-on-your-mac"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-800 underline hover:text-emerald-950"
+                  >
+                    Apps on your Mac
+                  </a>
+                  —on @replicasdev with technical Reddit breakdowns.
                 </p>
               </div>
 
               <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2">
                 <div className="font-mono text-[11px] font-medium text-emerald-800">
-                  Distribution · Cloud Gemini Hook
+                  Distribution · Cloud Gemini + Env-as-Code Hook
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-neutral-950 m-0">
-                  Seed @connortbot&rsquo;s Nov 25 Google-Sub Angle Into Live Threads
+                  Pair @connortbot&rsquo;s Nov 24 agy Benchmarks With YAML Git Migration
                 </h3>
                 <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
                   Nov 24 shipped{" "}
@@ -1042,28 +1086,87 @@ export default function ReplicasPage() {
                     rel="noopener noreferrer"
                     className="text-emerald-800 underline hover:text-emerald-950"
                   >
-                    Gemini 3.8 Flash, Gemini 4 Neon, and the other Antigravity models
+                    Antigravity CLI (agy)
                   </a>{" "}
-                  inside Replicas cloud VMs via <code className="text-neutral-900">replicas gemini-auth</code>. Pair the Day-3 <code className="text-neutral-900">jules-alternatives</code> PR with{" "}
+                  for both Personal Google AI and Google Cloud (<code className="text-neutral-900">replicas gemini-auth --gcp --project ... --billing subscription</code>), with{" "}
                   <a
-                    href="https://x.com/connortbot/status/2125462881215070292"
+                    href="https://replicas.dev/blog/antigravity-cli-in-the-cloud"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-emerald-800 underline hover:text-emerald-950"
                   >
-                    @connortbot&rsquo;s Nov 25 thread
+                    Connor&rsquo;s Nov 24 benchmarks
                   </a>{" "}
-                  to capture developers asking how to run Antigravity in the cloud (Google AI Forum P7 &amp; Jules roundups).
+                  (<strong className="text-neutral-950">59</strong> vs. <strong className="text-neutral-950">58</strong> on Artificial Analysis at <strong className="text-neutral-950">$6.86/task vs. $12.61 &amp; $15.47</strong>; <strong className="text-neutral-950">12.8% &rarr; 39.0%</strong> SWE-sweep; HN <strong className="text-neutral-950">1,070 pts / 775 comments</strong>). Pair <code className="text-neutral-900">docs/migrate/jules</code> with{" "}
+                  <a
+                    href="https://docs.replicas.dev/features/environment-configuration"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-800 underline hover:text-emerald-950"
+                  >
+                    Nov 27 Env Config as Code
+                  </a>{" "}
+                  (<code className="text-neutral-900">YAML/JSON</code> + <code className="text-neutral-900">replicas.json</code> + <code className="text-neutral-900">requiredSecrets</code> + Git auto-apply) so teams leaving Jules export straight into Git.
+                </p>
+              </div>
+
+              <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2">
+                <div className="font-mono text-[11px] font-medium text-emerald-800">
+                  Distribution · Managers vs. General Bots
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-neutral-950 m-0">
+                  Managers Stay on PRs Until Merge (Built From Killing Mothership in 2 Days)
+                </h3>
+                <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
+                  Use Saai&rsquo;s Nov 30{" "}
+                  <a
+                    href="https://replicas.dev/resources/grok-bot-alternatives"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-800 underline hover:text-emerald-950"
+                  >
+                    /resources/grok-bot-alternatives
+                  </a>{" "}
+                  wedge—Managers split projects into parallel ships, fix CI &amp; review comments, and see PRs through to merge, unlike general Slack/Teams bots—alongside Saai&rsquo;s Nov 15/20{" "}
+                  <a
+                    href="https://replicas.dev/blog/we-killed-a-feature-2-days-after-launching-it"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-800 underline hover:text-emerald-950"
+                  >
+                    Mothership postmortem
+                  </a>{" "}
+                  (killed 2 days post-launch &rarr; Managers).
+                </p>
+              </div>
+
+              <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-2xs space-y-2">
+                <div className="font-mono text-[11px] font-medium text-emerald-800">
+                  Distribution · Trading Day 60 (Dec 7) Sprint
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-neutral-950 m-0">
+                  Turn the 60-Day AI Hedge Fund Finale Into a Day 8–14 X, HN &amp; Dev.to Postmortem
+                </h3>
+                <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed m-0">
+                  <a
+                    href="https://replicas.dev/trading"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-800 underline hover:text-emerald-950"
+                  >
+                    replicas.dev/trading
+                  </a>{" "}
+                  wraps its 60-day autonomous AI hedge fund run on <strong className="text-neutral-950">Dec 7</strong> across Claude (Claude Code), GPT (Codex), Kimi (OpenCode), and GLM (Pi), net of fees and inference. Package the Day 60 close into an immediate Day 8–14 X thread + HN submission + Dev.to cost-per-decision postmortem.
                 </p>
               </div>
             </div>
 
             {/* Single-line Channel Summary + Optional Collapsed Drafts */}
             <div className="bg-white border border-neutral-200 rounded-lg p-4 text-xs text-neutral-700 flex flex-wrap gap-x-6 gap-y-2 shadow-2xs">
-              <span><strong className="text-neutral-950">X:</strong> raw clips &amp; reply threads</span>
-              <span><strong className="text-neutral-950">LinkedIn:</strong> Knowunity / Moda / Parrot proof for CTOs</span>
+              <span><strong className="text-neutral-950">X:</strong> raw Android/iOS + RCS + Mac clips &amp; Trading Day 60</span>
+              <span><strong className="text-neutral-950">LinkedIn:</strong> Utility Profit / Knowunity / Moda / Parrot + Proxied Secrets &amp; approval gates</span>
               <span><strong className="text-neutral-950">Reddit:</strong> live answers + r/replicas FAQ</span>
-              <span><strong className="text-neutral-950">HN:</strong> reproducible benchmarks only</span>
+              <span><strong className="text-neutral-950">HN + Dev.to:</strong> Trading Day 60 cost-per-decision &amp; agy benchmarks</span>
             </div>
 
             <DisclosurePanel
@@ -1156,7 +1259,7 @@ export default function ReplicasPage() {
               theme="dark"
               title="Optional: test cutoffs & SF dinner outline"
               badge="Optional"
-              subtitle="Expand for the 4 experiment kill rules and SF Agent Architecture Night format."
+              subtitle="Expand for the 5 experiment kill rules and SF Agent Architecture Night format."
             >
               <div className="space-y-6 text-xs">
                 <div className="overflow-x-auto border border-neutral-800 rounded-lg">
@@ -1239,14 +1342,14 @@ export default function ReplicasPage() {
                 {
                   id: "A",
                   tag: "Option A",
-                  title: "Jules/Gemini & Peer Comparisons",
-                  desc: "Update /resources/jules-alternatives for agy, draft docs/migrate/jules before Dec 31, and ship Boxes.dev & Northflank comparisons.",
+                  title: "Jules/Gemini, Env-as-Code & Comparisons",
+                  desc: "Update /resources/jules-alternatives for agy (Personal + GCP & Nov 24 benchmarks), draft docs/migrate/jules paired with YAML/Git Env Config as Code, refresh /llm-info, and ship Boxes.dev, Northflank & Murmur comparisons.",
                 },
                 {
                   id: "B",
                   tag: "Option B",
-                  title: "Voice Clips, LinkedIn & Reddit",
-                  desc: "3 hands-free 'chores, walking the dog & coffee run' clips (with commute/transit copy + Gemini 4 Neon) for @replicasdev, LinkedIn CTO posts, and Reddit replies.",
+                  title: "Mobile/Mac Clips, LinkedIn, Trading Day 60 & Reddit",
+                  desc: "3 raw Android (Google Play) + iOS + RCS/iMessage + Apps on your Mac clips for @replicasdev, Utility Profit + Proxied Secrets LinkedIn CTO posts, Dec 7 Trading Day 60 pack, and Reddit replies.",
                 },
                 {
                   id: "C",

@@ -90,7 +90,7 @@ export const LIVE_30_PROMPTS = [
     "origin": "Kept (Manual P02)",
     "status": "absent",
     "statusDetail": "Absent (0 mentions, 0 citations)",
-    "tools": "Claude Code Cloud Sessions / Routines, Conductor *(still recommended despite Nov 20 cloud shutdown)*, Northflank (Cloud Harnesses), Murmur, Cursor Background Agents, DIY VPS + SSH + tmux + Tailscale.",
+    "tools": "Claude Code Cloud Sessions / Routines, Conductor (reversed its Nov 20 cloud shutdown on Nov 13; still running), Northflank (Cloud Harnesses), Murmur, Cursor Background Agents, DIY VPS + SSH + tmux + Tailscale.",
     "sources": [
       {
         "label": "northflank.com",

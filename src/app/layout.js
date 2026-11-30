@@ -49,7 +49,8 @@ export const metadata = {
   metadataBase: new URL(baseUrl),
   title: "Founding Growth for Replicas | Alex Job A.",
   description:
-    "An unprompted Founding Growth teardown for Replicas: Gemini (Antigravity CLI) & Jules capture, GEO vs. Cursor, Devin, OpenHands & Boxes.dev/Northflank, X/LinkedIn/Reddit distribution, and voice-first mobile positioning.",
+    "An unprompted Founding Growth teardown for Replicas: Gemini (agy) & YAML Env Config as Code for Jules migration, GEO vs. Cursor/Devin/Boxes/Northflank/Murmur, Android + RCS Manager texting, Managers vs. general bots, and Dec 7 Trading Day 60.",
+  keywords: siteConfig.keywords,
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -61,15 +62,24 @@ export const metadata = {
   openGraph: {
     title: "Founding Growth for Replicas | Alex Job A.",
     description:
-      "An unprompted Founding Growth teardown for Replicas: Gemini (Antigravity CLI) & Jules capture, GEO vs. Cursor, Devin, OpenHands & Boxes.dev/Northflank, X/LinkedIn/Reddit distribution, and voice-first mobile positioning.",
-    url: "/replicas",
+      "An unprompted Founding Growth teardown for Replicas: Gemini (agy) & YAML Env Config as Code for Jules migration, GEO vs. Cursor/Devin/Boxes/Northflank/Murmur, Android + RCS Manager texting, Managers vs. general bots, and Dec 7 Trading Day 60.",
+    url: "/",
     type: "website",
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Founding Growth for Replicas | Alex Job A.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Founding Growth for Replicas | Alex Job A.",
     description:
-      "Unprompted Founding Growth plan for Replicas: GEO vs. Cursor, Devin & Boxes.dev/Northflank, Gemini launch capture, X/LinkedIn/Reddit playbooks, and voice-first positioning.",
+      "Founding Growth sprint for Replicas: GEO vs. Cursor/Devin/Boxes/Northflank, Gemini (agy) + Env Config as Code, Android + RCS Manager texting, Managers vs. bots, and Dec 7 Trading Day 60.",
+    images: [siteConfig.ogImage],
   },
   robots: {
     index: false,
