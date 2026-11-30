@@ -63,7 +63,7 @@ export const SHEETS_DATA = [
   {
     code: "SHT-05",
     title: "Pro Bono Trial",
-    desc: "Option A/B/C & Trial Email",
+    desc: "Jules/Gemini, Env-as-Code & Trial Email",
     keywords: ["offer", "pro bono", "trial", "task", "founding growth", "kickoff", "email"],
     action: { type: "scroll", target: "#offer" },
   },
