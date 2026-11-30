@@ -8,6 +8,7 @@ import DisclosurePanel from "@/components/DisclosurePanel";
 import CopyButton from "@/components/CopyButton";
 import FooterSection from "@/components/FooterSection";
 import CommandPalette from "@/components/CommandPalette";
+import AboutAlexSection from "@/components/AboutAlexSection";
 import {
   LIVE_30_SUMMARY,
   TOP_CITED_DOMAINS_30,
@@ -386,6 +387,29 @@ export default function ReplicasPage() {
     };
   }, []);
 
+  // Global Cmd+K / Ctrl+K shortcut for Document Index modal
+  useEffect(() => {
+    const handleGlobalKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        const target = e.target;
+        const isEditable =
+          target instanceof HTMLElement &&
+          (target.tagName === "INPUT" ||
+            target.tagName === "TEXTAREA" ||
+            target.tagName === "SELECT" ||
+            target.isContentEditable);
+
+        if (isEditable && !commandPaletteOpen) {
+          return;
+        }
+        e.preventDefault();
+        setCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleGlobalKeyDown);
+    return () => window.removeEventListener("keydown", handleGlobalKeyDown);
+  }, [commandPaletteOpen]);
+
   const filteredLivePrompts = useMemo(() => {
     return LIVE_30_PROMPTS.filter((item) => {
       if (liveBatchFilter !== "all" && String(item.batch) !== liveBatchFilter) {
@@ -457,8 +481,8 @@ export default function ReplicasPage() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-[#0d0d0d] text-[#ededed] font-sans antialiased overflow-x-hidden selection:bg-[#3eeba3]/25 selection:text-[#3eeba3]">
-        <ReplicasNav />
+      <div className="relative min-h-screen bg-[#0d0d0d] text-[#ededed] font-sans antialiased overflow-x-clip selection:bg-[#3eeba3]/25 selection:text-[#3eeba3]">
+        <ReplicasNav onOpenCommandPalette={() => setCommandPaletteOpen(true)} />
 
         {/* ============================================================ */}
         {/* HERO SECTION (Clean editorial grid matching reference)       */}
@@ -1214,8 +1238,10 @@ export default function ReplicasPage() {
           </div>
         </section>
 
+        <AboutAlexSection />
+
         {/* ============================================================ */}
-        {/* PRO BONO TRIAL TASK (Before Footer + Why I Can Ship This)    */}
+        {/* PRO BONO TRIAL TASK (Before Footer)                          */}
         {/* ============================================================ */}
         <section
           id="offer"
@@ -1304,51 +1330,9 @@ export default function ReplicasPage() {
               </div>
             </div>
 
-            {/* Why I Can Ship This */}
-            <div className="space-y-4 pt-4 border-t border-emerald-700/40">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#3eeba3] font-semibold">
-                  <span className="w-2.5 h-2.5 bg-[#3eeba3] inline-block shadow-2xs" />
-                  <span>WHY I CAN SHIP THIS</span>
-                </div>
-                <a
-                  href="https://alexjobbrighten.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-xs text-[#3eeba3] hover:text-white underline inline-flex items-center gap-1"
-                >
-                  <span>Full portfolio</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
-                <div className="bg-[#03200f] border border-emerald-700/60 rounded-lg p-4 space-y-1.5">
-                  <div className="font-mono text-[11px] text-[#3eeba3] font-semibold">Built Hope AI Agent &amp; Dev Tools</div>
-                  <p className="text-emerald-100/90 leading-relaxed m-0">
-                    Built <strong className="text-white">Hope</strong> (Cloud Gemini + Edge Ollama agent running 43 FastMCP tools with lock-screen approvals), <strong className="text-white">Portman</strong> (VS Code port manager), and <strong className="text-white">JobPulse</strong> (Chrome extension).
-                  </p>
-                </div>
-
-                <div className="bg-[#03200f] border border-emerald-700/60 rounded-lg p-4 space-y-1.5">
-                  <div className="font-mono text-[11px] text-[#3eeba3] font-semibold">Distribution Funnel &amp; Event Proof</div>
-                  <p className="text-emerald-100/90 leading-relaxed m-0">
-                    Built <strong className="text-white">Hackhive</strong>&rsquo;s outbound funnel from 0 &rarr; onboarded <strong className="text-white">100+ active builders</strong>, pitched and closed 3 corporate sponsors for Hackfinity 1.0, and co-managed 350+ volunteers for <strong className="text-white">3,000+ attendees</strong> at SRMIST.
-                  </p>
-                </div>
-
-                <div className="bg-[#03200f] border border-emerald-700/60 rounded-lg p-4 space-y-1.5">
-                  <div className="font-mono text-[11px] text-[#3eeba3] font-semibold">Full SF Hours + Community Ops</div>
-                  <p className="text-emerald-100/90 leading-relaxed m-0">
-                    Starting remote first on full SF hours while visa logistics settle, available to fly into SF for community meets now, and happy to relocate full-time with visa sponsorship.
-                  </p>
-                </div>
-              </div>
-
-              <p className="text-xs text-emerald-200/80 italic m-0">
-                PS: every time I thought this note was finished, you shipped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity (Nov 24) and dated half my drafts. Trying to do growth for a team that ships that fast is why I&rsquo;m pitching.
-              </p>
-            </div>
+            <p className="text-xs text-emerald-200/80 italic m-0 pt-4 border-t border-emerald-700/40">
+              PS: every time I thought this note was finished, you shipped Mobile v2 (Nov 12), Manager texting (Nov 18), or Antigravity (Nov 24) and dated half my drafts. Trying to do growth for a team that ships that fast is why I&rsquo;m pitching.
+            </p>
           </div>
         </section>
 

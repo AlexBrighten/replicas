@@ -11,6 +11,7 @@ const FOOTER_COLUMNS = [
       { label: "AI Discovery (7/30)", href: "#search-and-ai-discovery" },
       { label: "Distribution & Channels", href: "#launches" },
       { label: "SF Dinners & Logistics", href: "#experiments" },
+      { label: "About Me", href: "#about-me" },
       { label: "Pro Bono Trial", href: "#offer" },
     ],
   },
