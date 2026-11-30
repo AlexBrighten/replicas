@@ -5,7 +5,7 @@ export const siteConfig = {
   title: "Alex Job A | Founding Growth Application for Replicas",
   shortTitle: "Alex Job A | Founding Growth (Replicas)",
   description:
-    "An unprompted Founding Growth memo for Replicas covering AI search visibility, Gemini (agy) & YAML Env Config as Code before Jules shuts down Dec 31, Android + RCS Manager texting, Managers vs. general bots, and Dec 7 Trading Day 60.",
+    "Founding Growth memo for Replicas covering AI search visibility vs. Boxes.dev & Murmur, Gemini (agy) & YAML Env Config as Code for Jules migration, mobile Manager texting, and Trading Day 60.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -31,8 +31,8 @@ export const siteConfig = {
     "GEO",
     "AI Search Discovery",
     "Boxes.dev vs Replicas",
-    "Northflank vs Replicas",
     "Murmur vs Replicas",
+    "Northflank vs Replicas",
     "Devin Alternatives",
     "Cursor Alternatives",
     "Grok Bot Alternatives",

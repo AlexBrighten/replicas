@@ -49,7 +49,7 @@ export const metadata = {
   metadataBase: new URL(baseUrl),
   title: "Founding Growth for Replicas | Alex Job A.",
   description:
-    "An unprompted Founding Growth teardown for Replicas: Gemini (agy) & YAML Env Config as Code for Jules migration, GEO vs. Cursor/Devin/Boxes/Northflank/Murmur, Android + RCS Manager texting, Managers vs. general bots, and Dec 7 Trading Day 60.",
+    "Founding Growth teardown for Replicas: Gemini (agy) & YAML Env Config as Code for Jules migration, GEO vs. Cursor, Devin, Boxes.dev & Murmur, mobile Manager texting, and Trading Day 60.",
   keywords: siteConfig.keywords,
   icons: {
     icon: [
@@ -62,7 +62,7 @@ export const metadata = {
   openGraph: {
     title: "Founding Growth for Replicas | Alex Job A.",
     description:
-      "An unprompted Founding Growth teardown for Replicas: Gemini (agy) & YAML Env Config as Code for Jules migration, GEO vs. Cursor/Devin/Boxes/Northflank/Murmur, Android + RCS Manager texting, Managers vs. general bots, and Dec 7 Trading Day 60.",
+      "Founding Growth teardown for Replicas: Gemini (agy) & YAML Env Config as Code for Jules migration, GEO vs. Cursor, Devin, Boxes.dev & Murmur, mobile Manager texting, and Trading Day 60.",
     url: "/",
     type: "website",
     images: [
@@ -78,7 +78,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Founding Growth for Replicas | Alex Job A.",
     description:
-      "Founding Growth sprint for Replicas: GEO vs. Cursor/Devin/Boxes/Northflank, Gemini (agy) + Env Config as Code, Android + RCS Manager texting, Managers vs. bots, and Dec 7 Trading Day 60.",
+      "Founding Growth sprint for Replicas: GEO vs. Cursor, Devin, Boxes.dev & Murmur, Gemini (agy) + Env Config as Code, mobile Manager texting, and Trading Day 60.",
     images: [siteConfig.ogImage],
   },
   robots: {

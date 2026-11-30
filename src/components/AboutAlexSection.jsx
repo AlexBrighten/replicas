@@ -187,7 +187,7 @@ export default function AboutAlexSection() {
                   Availability &amp; Logistics
                 </div>
                 <p className="text-neutral-300 leading-relaxed m-0">
-                  Remote-first with <strong className="text-white">full SF hours overlap</strong>, flying into SF for meets now, ready to <strong className="text-white">relocate full-time with visa sponsorship</strong>.
+                  Remote-first with <strong className="text-white">full SF hours overlap</strong>, ready to <strong className="text-white">relocate full-time with visa sponsorship</strong>.
                 </p>
               </div>
             </div>
