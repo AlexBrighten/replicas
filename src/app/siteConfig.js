@@ -5,7 +5,7 @@ export const siteConfig = {
   title: "Alex Job A | Founding Growth Application for Replicas",
   shortTitle: "Alex Job A | Founding Growth (Replicas)",
   description:
-    "An unprompted Founding Growth memo for Replicas covering AI search visibility, Gemini in cloud VMs before Jules shuts down Dec 31, and voice/mobile workflows.",
+    "An unprompted Founding Growth memo for Replicas covering AI search visibility, Gemini (agy) & YAML Env Config as Code before Jules shuts down Dec 31, Android + RCS Manager texting, Managers vs. general bots, and Dec 7 Trading Day 60.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -13,7 +13,7 @@ export const siteConfig = {
       : process.env.VERCEL_URL
         ? `https://${process.env.VERCEL_URL}`
         : "https://alexjobbrighten.vercel.app"),
-  ogImage: "/avatar.jpg",
+  ogImage: "/opengraph-image",
   author: {
     name: "Alex Job A",
     email: "alexjoba.dev@gmail.com",
@@ -32,10 +32,19 @@ export const siteConfig = {
     "AI Search Discovery",
     "Boxes.dev vs Replicas",
     "Northflank vs Replicas",
+    "Murmur vs Replicas",
     "Devin Alternatives",
     "Cursor Alternatives",
+    "Grok Bot Alternatives",
+    "Replicas Managers",
+    "Environment Configuration as Code",
     "Antigravity CLI",
     "Gemini Coding Agent",
+    "Replicas Android",
+    "RCS Manager Texting",
+    "Apps on your Mac",
+    "Trading Day 60",
+    "Sazabi",
     "Voice Coding Agents",
     "Developer Growth",
     "Full Stack Developer",
