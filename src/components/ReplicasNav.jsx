@@ -7,7 +7,6 @@ import {
   LayoutGrid,
   Search,
   Rocket,
-  Users,
   User,
   Sparkles,
   Menu,
@@ -52,11 +51,6 @@ const NAV_ITEMS = [
     label: "Distribution",
     href: "#launches",
     icon: Rocket,
-  },
-  {
-    label: "SF & Logistics",
-    href: "#experiments",
-    icon: Users,
   },
   {
     label: "About Me",
