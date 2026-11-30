@@ -8,6 +8,7 @@ import {
   Search,
   Rocket,
   Users,
+  User,
   Sparkles,
   Menu,
   X,
@@ -58,13 +59,18 @@ const NAV_ITEMS = [
     icon: Users,
   },
   {
+    label: "About Me",
+    href: "#about-me",
+    icon: User,
+  },
+  {
     label: "Pro Bono Trial",
     href: "#offer",
     icon: Sparkles,
   },
 ];
 
-export default function ReplicasNav() {
+export default function ReplicasNav({ onOpenCommandPalette }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -119,7 +125,7 @@ export default function ReplicasNav() {
                   href={item.href}
                   whileHover={{ y: -1 }}
                   transition={{ duration: 0.15 }}
-                  className="group flex items-center gap-1.5 px-2 xl:px-3 py-1.5 text-neutral-300 hover:text-white transition-colors no-underline whitespace-nowrap text-[12px] xl:text-[12.5px]"
+                  className="group flex items-center gap-1.5 px-1.5 xl:px-2.5 py-1.5 text-neutral-300 hover:text-white transition-colors no-underline whitespace-nowrap text-[11.5px] xl:text-[12.5px]"
                 >
                   <Icon className="hidden xl:block w-3.5 h-3.5 text-neutral-400 group-hover:text-[#3eeba3] transition-colors shrink-0" />
                   <span>{item.label}</span>
@@ -136,6 +142,20 @@ export default function ReplicasNav() {
 
         {/* Right: Action Buttons */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* ⌘K Index Trigger (Desktop) */}
+          <motion.button
+            type="button"
+            onClick={onOpenCommandPalette}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ duration: 0.15 }}
+            title="Open Document Index (⌘K or Ctrl+K)"
+            className="hidden sm:inline-flex items-center gap-1.5 border border-[#383838] hover:border-[#3eeba3]/50 bg-[#141414] hover:bg-white/[0.04] text-neutral-300 hover:text-white text-[11px] font-mono px-2.5 py-1.5 transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <kbd className="text-[#3eeba3] font-bold">⌘K</kbd>
+            <span>Index</span>
+          </motion.button>
+
           {/* PORTFOLIO */}
           <motion.a
             href="https://alexjobbrighten.vercel.app"
@@ -227,7 +247,18 @@ export default function ReplicasNav() {
               })}
             </div>
 
-            <div className="pt-3 border-t border-[#222222] flex items-center gap-2">
+            <div className="pt-3 border-t border-[#222222] flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenCommandPalette?.();
+                }}
+                className="w-full inline-flex items-center justify-center gap-2 border border-[#383838] hover:border-[#3eeba3]/50 bg-[#141414] text-neutral-200 text-xs font-mono tracking-wider font-semibold py-2 transition-colors cursor-pointer"
+              >
+                <kbd className="text-[#3eeba3] font-bold">⌘K</kbd>
+                <span>Index</span>
+              </button>
               <a
                 href="https://alexjobbrighten.vercel.app"
                 target="_blank"

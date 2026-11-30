@@ -42,9 +42,35 @@ export const SHEETS_DATA = [
   },
   {
     code: "SHT-05",
-    title: "Pro Bono Trial & Track Record",
-    desc: "Option A/B/C, Hackhive Funnel (0->100+), Hope Agent & Trial Email",
-    keywords: ["offer", "pro bono", "trial", "task", "hope", "hackhive", "portfolio", "founding growth", "kickoff", "email"],
+    title: "About Me & Track Record",
+    desc: "Hope, Portman, Hackhive & Dossiers",
+    keywords: [
+      "about",
+      "alex",
+      "hope",
+      "portman",
+      "jobpulse",
+      "spidey",
+      "hackhive",
+      "livewires",
+      "srmist",
+      "stoa",
+      "wefunder",
+      "latted",
+      "cv",
+      "sq-5",
+      "android",
+      "rcs",
+      "trading",
+      "utility profit",
+    ],
+    action: { type: "scroll", target: "#about-me" },
+  },
+  {
+    code: "SHT-06",
+    title: "Pro Bono Trial",
+    desc: "Option A/B/C & Trial Email",
+    keywords: ["offer", "pro bono", "trial", "task", "founding growth", "kickoff", "email"],
     action: { type: "scroll", target: "#offer" },
   },
   {
@@ -292,14 +318,14 @@ export default function CommandPalette({ isOpen, onClose }) {
                         ref={(el) => (itemRefs.current[idx] = el)}
                         onClick={() => executeAction(sheet)}
                         onMouseEnter={() => setSelectedIndex(idx)}
-                        className={`px-6 py-3.5 flex items-center justify-between transition-colors cursor-pointer select-none ${isSelected
+                        className={`px-6 py-3.5 flex items-center justify-between gap-3 transition-colors cursor-pointer select-none ${isSelected
                           ? "bg-[#222222] text-[#3eeba3]"
                           : "bg-transparent text-neutral-200 hover:bg-[#1a1a1a]"
                           }`}
                       >
                         {/* Left: SHT Code */}
                         <span
-                          className={`font-mono text-xs tracking-wider w-24 shrink-0 ${isSelected
+                          className={`font-mono text-xs tracking-wider w-16 sm:w-20 shrink-0 ${isSelected
                             ? "text-[#3eeba3] font-bold"
                             : "text-neutral-500 font-medium"
                             }`}
@@ -309,7 +335,7 @@ export default function CommandPalette({ isOpen, onClose }) {
 
                         {/* Center: Title */}
                         <span
-                          className={`font-sans font-bold text-sm sm:text-[15px] flex-1 text-left ${isSelected ? "text-white" : "text-neutral-200"
+                          className={`font-sans font-bold text-sm sm:text-[15px] flex-1 text-left min-w-0 ${isSelected ? "text-white" : "text-neutral-200"
                             }`}
                         >
                           {sheet.title}
@@ -317,7 +343,7 @@ export default function CommandPalette({ isOpen, onClose }) {
 
                         {/* Right: Description / Target */}
                         <span
-                          className={`font-mono text-xs text-right shrink-0 ${isSelected ? "text-[#3eeba3]" : "text-neutral-500"
+                          className={`font-mono text-xs text-right shrink-0 max-w-[240px] truncate ${isSelected ? "text-[#3eeba3]" : "text-neutral-500"
                             }`}
                         >
                           {sheet.desc}
