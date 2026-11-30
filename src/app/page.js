@@ -88,33 +88,37 @@ const PERIMETER_BY_BREAKPOINT = {
 };
 
 function getHeroGridConfig() {
-  if (typeof window === "undefined") return PERIMETER_BY_BREAKPOINT.desktop;
+  if (typeof window === "undefined") {
+    return { tier: "desktop", ...PERIMETER_BY_BREAKPOINT.desktop };
+  }
   const w = window.innerWidth;
-  if (w < 640) return PERIMETER_BY_BREAKPOINT.mobile;
-  if (w < 1024) return PERIMETER_BY_BREAKPOINT.tablet;
-  if (w < 1280) return PERIMETER_BY_BREAKPOINT.laptop;
-  return PERIMETER_BY_BREAKPOINT.desktop;
+  if (w < 640) return { tier: "mobile", ...PERIMETER_BY_BREAKPOINT.mobile };
+  if (w < 1024) return { tier: "tablet", ...PERIMETER_BY_BREAKPOINT.tablet };
+  if (w < 1280) return { tier: "laptop", ...PERIMETER_BY_BREAKPOINT.laptop };
+  return { tier: "desktop", ...PERIMETER_BY_BREAKPOINT.desktop };
 }
 
 const DEFAULT_ACTIVE_AGENT_TILES = {
   0: HERO_TILE_POOL[0],
   1: HERO_TILE_POOL[1],
-  4: HERO_TILE_POOL[2],
-  10: HERO_TILE_POOL[3],
-  11: HERO_TILE_POOL[4],
-  12: HERO_TILE_POOL[5],
-  23: HERO_TILE_POOL[6],
-  24: HERO_TILE_POOL[7],
-  35: HERO_TILE_POOL[8],
-  48: HERO_TILE_POOL[9],
-  59: HERO_TILE_POOL[10],
-  60: HERO_TILE_POOL[11],
-  61: HERO_TILE_POOL[12],
-  70: HERO_TILE_POOL[13],
-  71: HERO_TILE_POOL[14],
-  72: HERO_TILE_POOL[15],
-  82: HERO_TILE_POOL[16],
-  83: HERO_TILE_POOL[17],
+  23: HERO_TILE_POOL[2],
+  24: HERO_TILE_POOL[3],
+  47: HERO_TILE_POOL[4],
+  48: HERO_TILE_POOL[5],
+  59: HERO_TILE_POOL[6],
+  60: HERO_TILE_POOL[7],
+  71: HERO_TILE_POOL[8],
+  72: HERO_TILE_POOL[9],
+  73: HERO_TILE_POOL[10],
+  81: HERO_TILE_POOL[11],
+  82: HERO_TILE_POOL[12],
+  83: HERO_TILE_POOL[13],
+};
+
+const DAY1_KICKOFF_NOTES = {
+  A: "Hi Alex, let's do Option A as a pro bono trial task. Send over the updated /resources/jules-alternatives copy for Antigravity CLI (agy Personal Google AI + GCP --gcp & Nov 24 benchmarks), the docs/migrate/jules + YAML Environment Config as Code (replicas.json + requiredSecrets) draft, /llm-info refresh, and /resources/replicas-vs-boxes-dev (+ vs-northflank & vs-murmur) with your Macroscope and Dev.to outreach list.",
+  B: "Hi Alex, let's do Option B as a pro bono trial task. Send over the 3 raw Android (Google Play) + iOS + RCS/iMessage + Apps on your Mac clips for @replicasdev, the LinkedIn CTO drafts (Utility Profit + Proxied Secrets + approval gates), the Dec 7 Trading Day 60 distribution pack, and the first Reddit threads to answer.",
+  C: "Hi Alex, let's do Option C as a pro bono trial task. Send over the SF Agent Architecture Night Luma kit (25 vetted engineering leaders, table discussion prompts, and run-of-show).",
 };
 
 /* =============================================================================
@@ -343,12 +347,19 @@ export default function ReplicasPage() {
       return nextTiles;
     };
 
+    let activeTier = getHeroGridConfig().tier;
+
     const rafId = requestAnimationFrame(() => {
+      activeTier = getHeroGridConfig().tier;
       setHeroTiles(shufflePerimeter());
     });
 
     const handleResize = () => {
-      setHeroTiles(shufflePerimeter());
+      const nextTier = getHeroGridConfig().tier;
+      if (nextTier !== activeTier) {
+        activeTier = nextTier;
+        setHeroTiles(shufflePerimeter());
+      }
     };
     window.addEventListener("resize", handleResize);
 
@@ -396,7 +407,7 @@ export default function ReplicasPage() {
   // Global Cmd+K / Ctrl+K shortcut for Document Index modal
   useEffect(() => {
     const handleGlobalKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if ((e.metaKey || e.ctrlKey) && e.key?.toLowerCase() === "k") {
         const target = e.target;
         const isEditable =
           target instanceof HTMLElement &&
@@ -432,16 +443,10 @@ export default function ReplicasPage() {
     setExpandedUrlIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const day1KickoffNotes = {
-    A: "Hi Alex, let's do Option A as a pro bono trial task. Send over the updated /resources/jules-alternatives copy for Antigravity CLI (agy Personal Google AI + GCP --gcp & Nov 24 benchmarks), the docs/migrate/jules + YAML Environment Config as Code (replicas.json + requiredSecrets) draft, /llm-info refresh, and /resources/replicas-vs-boxes-dev (+ vs-northflank & vs-murmur) with your Macroscope and Dev.to outreach list.",
-    B: "Hi Alex, let's do Option B as a pro bono trial task. Send over the 3 raw Android (Google Play) + iOS + RCS/iMessage + Apps on your Mac clips for @replicasdev, the LinkedIn CTO drafts (Utility Profit + Proxied Secrets + approval gates), the Dec 7 Trading Day 60 distribution pack, and the first Reddit threads to answer.",
-    C: "Hi Alex, let's do Option C as a pro bono trial task. Send over the SF Agent Architecture Night Luma kit (25 vetted engineering leaders, table discussion prompts, and run-of-show).",
-  };
-
   const emailHref = useMemo(() => {
     const subject = encodeURIComponent(`Replicas Pro Bono Trial Task - Option ${selectedDay1Option}`);
     const body = encodeURIComponent(
-      `${day1KickoffNotes[selectedDay1Option]}\n\nWhen are you free to sync?\n\nBest,`
+      `${DAY1_KICKOFF_NOTES[selectedDay1Option]}\n\nWhen are you free to sync?\n\nBest,`
     );
     return `mailto:alexjoba.dev@gmail.com?subject=${subject}&body=${body}`;
   }, [selectedDay1Option]);
@@ -891,57 +896,63 @@ export default function ReplicasPage() {
                     </div>
 
                     <div className="divide-y divide-neutral-800 border border-neutral-800 rounded-lg bg-[#0d0d0d]">
-                      {filteredLivePrompts.map((row) => {
-                        const urlsOpen = Boolean(expandedUrlIds[row.id]);
-                        return (
-                          <div key={row.id} className="p-3.5 text-xs space-y-2">
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                              <div className="flex flex-wrap items-center gap-2 min-w-0">
-                                <span className="font-mono text-neutral-500 font-bold">P{row.id}</span>
-                                {renderStatusPill(row.status)}
-                                <span className="font-mono text-[10px] text-neutral-500">{row.origin}</span>
+                      {filteredLivePrompts.length === 0 ? (
+                        <div className="p-6 text-center font-mono text-xs text-neutral-500">
+                          No prompts match the selected status and batch filters.
+                        </div>
+                      ) : (
+                        filteredLivePrompts.map((row) => {
+                          const urlsOpen = Boolean(expandedUrlIds[row.id]);
+                          return (
+                            <div key={row.id} className="p-3.5 text-xs space-y-2">
+                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                                  <span className="font-mono text-neutral-500 font-bold">P{row.id}</span>
+                                  {renderStatusPill(row.status)}
+                                  <span className="font-mono text-[10px] text-neutral-500">{row.origin}</span>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => togglePromptUrls(row.id)}
+                                  className="self-start sm:self-auto font-mono text-[11px] text-[#3eeba3] hover:underline cursor-pointer shrink-0"
+                                >
+                                  {urlsOpen ? `Hide ${row.sources.length} URLs` : `+ ${row.sources.length} cited URLs`}
+                                </button>
                               </div>
-                              <button
-                                type="button"
-                                onClick={() => togglePromptUrls(row.id)}
-                                className="self-start sm:self-auto font-mono text-[11px] text-[#3eeba3] hover:underline cursor-pointer shrink-0"
-                              >
-                                {urlsOpen ? `Hide ${row.sources.length} URLs` : `+ ${row.sources.length} cited URLs`}
-                              </button>
+
+                              <div className="text-white font-medium">&ldquo;{row.prompt}&rdquo;</div>
+
+                              <div className="text-neutral-400 text-[11px] leading-relaxed">
+                                <span className="text-neutral-500 font-mono">Winners:</span> {row.tools}
+                              </div>
+
+                              {row.note && (
+                                <div className="text-amber-300/90 text-[11px] font-mono bg-amber-950/30 border border-amber-800/40 rounded px-2.5 py-1">
+                                  {row.note}
+                                </div>
+                              )}
+
+                              {urlsOpen && (
+                                <div className="pt-2 pl-3 border-l border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                  {row.sources.map((src) => (
+                                    <a
+                                      key={src.url}
+                                      href={src.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-1.5 text-[11px] font-mono text-neutral-300 hover:text-[#3eeba3] truncate no-underline"
+                                      title={src.url}
+                                    >
+                                      <ExternalLink className="w-3 h-3 shrink-0 text-neutral-500" />
+                                      <span className="truncate">{src.url.replace(/^https?:\/\/(www\.)?/, "")}</span>
+                                    </a>
+                                  ))}
+                                </div>
+                              )}
                             </div>
-
-                            <div className="text-white font-medium">&ldquo;{row.prompt}&rdquo;</div>
-
-                            <div className="text-neutral-400 text-[11px] leading-relaxed">
-                              <span className="text-neutral-500 font-mono">Winners:</span> {row.tools}
-                            </div>
-
-                            {row.note && (
-                              <div className="text-amber-300/90 text-[11px] font-mono bg-amber-950/30 border border-amber-800/40 rounded px-2.5 py-1">
-                                {row.note}
-                              </div>
-                            )}
-
-                            {urlsOpen && (
-                              <div className="pt-2 pl-3 border-l border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                                {row.sources.map((src) => (
-                                  <a
-                                    key={src.url}
-                                    href={src.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 text-[11px] font-mono text-neutral-300 hover:text-[#3eeba3] truncate no-underline"
-                                    title={src.url}
-                                  >
-                                    <ExternalLink className="w-3 h-3 shrink-0 text-neutral-500" />
-                                    <span className="truncate">{src.url.replace(/^https?:\/\/(www\.)?/, "")}</span>
-                                  </a>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
+                          );
+                        })
+                      )}
                     </div>
                   </div>
                 )}
@@ -1417,7 +1428,7 @@ export default function ReplicasPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <CopyButton text={day1KickoffNotes[selectedDay1Option]} label="Copy Note" />
+                  <CopyButton text={DAY1_KICKOFF_NOTES[selectedDay1Option]} label="Copy Note" />
                   <a
                     href={emailHref}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#3eeba3] text-black font-bold text-xs font-mono hover:bg-[#34d399] transition-colors no-underline shadow-md"
@@ -1429,7 +1440,7 @@ export default function ReplicasPage() {
               </div>
 
               <div className="p-3.5 rounded bg-[#02180b] border border-emerald-800/80 font-mono text-xs text-emerald-100 leading-relaxed whitespace-pre-wrap">
-                {day1KickoffNotes[selectedDay1Option]}
+                {DAY1_KICKOFF_NOTES[selectedDay1Option]}
               </div>
             </div>
 

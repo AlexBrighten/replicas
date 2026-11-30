@@ -12,14 +12,14 @@ const inter = Inter({
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600", "700"],
 });
 
 const bodoniModa = Bodoni_Moda({
-  variable: "--font-serif",
+  variable: "--font-bodoni-moda",
   subsets: ["latin"],
   display: "swap",
   style: ["normal", "italic"],
@@ -27,7 +27,7 @@ const bodoniModa = Bodoni_Moda({
 });
 
 const oswald = Oswald({
-  variable: "--font-display",
+  variable: "--font-oswald",
   subsets: ["latin"],
   display: "swap",
   weight: ["500", "600", "700"],

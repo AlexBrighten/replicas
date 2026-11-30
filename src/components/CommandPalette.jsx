@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -124,11 +124,14 @@ export default function CommandPalette({ isOpen, onClose }) {
   const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
   const inputRef = useRef(null);
   const itemRefs = useRef([]);
+  const copyTimerRef = useRef(null);
+  const scrollTimerRef = useRef(null);
   const router = useRouter();
 
-  // Reset search and selection when palette opens without cascading effects
+  // Reset search, copy toast, and selection when palette opens/closes without cascading effects
   if (isOpen !== prevIsOpen) {
     setPrevIsOpen(isOpen);
+    setCopyFeedback(false);
     if (isOpen) {
       setQuery("");
       setSelectedIndex(0);
@@ -149,7 +152,7 @@ export default function CommandPalette({ isOpen, onClose }) {
     });
   }, [query]);
 
-  // Focus input and lock body scroll when opened
+  // Focus input, lock body scroll, and clear pending timers when closed/unmounted
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -162,67 +165,135 @@ export default function CommandPalette({ isOpen, onClose }) {
       };
     } else {
       document.body.style.overflow = "";
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = null;
+      }
     }
   }, [isOpen]);
 
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+    };
+  }, []);
+
   // Auto scroll list item into view when navigating via arrow keys
   useEffect(() => {
-    if (itemRefs.current[selectedIndex]) {
+    if (isOpen && filteredSheets[selectedIndex] && itemRefs.current[selectedIndex]) {
       itemRefs.current[selectedIndex]?.scrollIntoView({
         block: "nearest",
         behavior: "smooth",
       });
     }
-  }, [selectedIndex]);
+  }, [isOpen, selectedIndex, filteredSheets]);
 
-  const executeAction = (sheet) => {
-    if (!sheet) return;
+  const copyText = useCallback(async (text) => {
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fall through to execCommand fallback
+      }
+    }
+    if (typeof document === "undefined") return false;
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(textarea);
+    return ok;
+  }, []);
 
-    if (sheet.action.type === "scroll") {
-      onClose();
-      setTimeout(() => {
-        const el = document.querySelector(sheet.action.target);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
+  const executeAction = useCallback(
+    async (sheet) => {
+      if (!sheet) return;
+
+      if (sheet.action.type === "scroll") {
+        onClose();
+        if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+        scrollTimerRef.current = setTimeout(() => {
+          scrollTimerRef.current = null;
+          const target = sheet.action.target;
+          const el = document.querySelector(target);
+          const lenis = typeof window !== "undefined" ? window.__lenis : null;
+          const reducedMotion =
+            typeof window !== "undefined" &&
+            window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+          if (lenis) {
+            lenis.start();
+            if (target === "#hero" || !el) {
+              lenis.scrollTo(0, { duration: 1.0, immediate: Boolean(reducedMotion) });
+            } else {
+              lenis.scrollTo(el, { offset: -56, duration: 1.0, immediate: Boolean(reducedMotion) });
+            }
+          } else if (el && target !== "#hero") {
+            el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+          } else {
+            window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+          }
+        }, 100);
+      } else if (sheet.action.type === "navigate") {
+        onClose();
+        router.push(sheet.action.href);
+      } else if (sheet.action.type === "copy") {
+        const copied = await copyText(sheet.action.text);
+        if (copied) {
+          setCopyFeedback(true);
+          if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+          copyTimerRef.current = setTimeout(() => {
+            copyTimerRef.current = null;
+            setCopyFeedback(false);
+            onClose();
+          }, 1200);
         }
-      }, 100);
-    } else if (sheet.action.type === "navigate") {
-      onClose();
-      router.push(sheet.action.href);
-    } else if (sheet.action.type === "copy") {
-      if (typeof navigator !== "undefined" && navigator.clipboard) {
-        navigator.clipboard.writeText(sheet.action.text);
-        setCopyFeedback(true);
-        setTimeout(() => {
-          setCopyFeedback(false);
-          onClose();
-        }, 1200);
+      } else if (sheet.action.type === "link") {
+        onClose();
+        window.open(sheet.action.href, "_blank", "noopener,noreferrer");
       }
-    } else if (sheet.action.type === "link") {
-      onClose();
-      window.open(sheet.action.href, "_blank", "noopener,noreferrer");
-    }
-  };
+    },
+    [copyText, onClose, router]
+  );
 
-  // Keyboard navigation inside modal
-  const handleKeyDown = (e) => {
-    if (e.key === "Escape") {
-      onClose();
-    } else if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setSelectedIndex((prev) => (prev + 1) % filteredSheets.length);
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setSelectedIndex((prev) => (prev - 1 + filteredSheets.length) % filteredSheets.length);
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      if (filteredSheets[selectedIndex]) {
-        executeAction(filteredSheets[selectedIndex]);
+  // Global keyboard navigation inside modal while open
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (filteredSheets.length === 0) return;
+        setSelectedIndex((prev) => (prev + 1) % filteredSheets.length);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (filteredSheets.length === 0) return;
+        setSelectedIndex((prev) => (prev - 1 + filteredSheets.length) % filteredSheets.length);
+      } else if (e.key === "Enter") {
+        if (filteredSheets[selectedIndex]) {
+          e.preventDefault();
+          executeAction(filteredSheets[selectedIndex]);
+        }
       }
-    }
-  };
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, filteredSheets, selectedIndex, onClose, executeAction]);
 
   return (
     <AnimatePresence>
@@ -250,7 +321,6 @@ export default function CommandPalette({ isOpen, onClose }) {
             data-lenis-prevent="true"
             onWheel={(e) => e.stopPropagation()}
             className="relative w-full max-w-[580px] bg-[#141414] text-[#ededed] rounded-[4px] shadow-[0_25px_70px_rgba(0,0,0,0.8)] border border-[#262626] z-50 overflow-hidden flex flex-col font-mono overscroll-contain"
-            onKeyDown={handleKeyDown}
           >
             {/* 1. Header Bar: DOCUMENT INDEX | ESC */}
             <div className="px-6 py-4 flex items-center justify-between border-b border-[#222222] bg-[#111111] select-none">

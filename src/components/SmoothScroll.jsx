@@ -81,18 +81,27 @@ export default function SmoothScroll({ children }) {
       lenis.stop();
     }
 
+    const isReducedMotion = () =>
+      typeof window !== "undefined" &&
+      Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
+
     // Handle hash links with smooth scroll safely
     const handleAnchorClick = (e) => {
       const target = e.target.closest("a");
       if (!target) return;
       const href = target.getAttribute("href");
+      if (href === "#") {
+        e.preventDefault();
+        lenis.scrollTo(0, { duration: 1.1, immediate: isReducedMotion() });
+        return;
+      }
       if (href && href.startsWith("#") && href.length > 1) {
         try {
           const id = decodeURIComponent(href.slice(1));
           const element = document.getElementById(id) || document.querySelector(href);
           if (element) {
             e.preventDefault();
-            lenis.scrollTo(element, { offset: -80, duration: 1.1 });
+            lenis.scrollTo(element, { offset: -56, duration: 1.1, immediate: isReducedMotion() });
           }
         } catch {
           // Gracefully ignore selector syntax errors if any
@@ -103,12 +112,13 @@ export default function SmoothScroll({ children }) {
     document.addEventListener("click", handleAnchorClick);
 
     // Initial hash navigation
+    let hashTimer = null;
     if (typeof window !== "undefined" && window.location.hash) {
-      setTimeout(() => {
+      hashTimer = setTimeout(() => {
         try {
           const id = decodeURIComponent(window.location.hash.slice(1));
           const el = document.getElementById(id);
-          if (el) lenis.scrollTo(el, { offset: -60, duration: 1.0 });
+          if (el) lenis.scrollTo(el, { offset: -56, duration: 1.0, immediate: isReducedMotion() });
         } catch {}
       }, 350);
     }
@@ -122,6 +132,7 @@ export default function SmoothScroll({ children }) {
     rafId = requestAnimationFrame(raf);
 
     return () => {
+      if (hashTimer) clearTimeout(hashTimer);
       cancelAnimationFrame(rafId);
       document.removeEventListener("click", handleAnchorClick);
       observer.disconnect();
